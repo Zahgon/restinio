@@ -46,7 +46,7 @@ enum class schedule_result_t
  */
 [[nodiscard]]
 inline constexpr schedule_result_t
-ok() noexcept { return schedule_result_t::ok; }
+ok() noexcept { return {}; }
 
 /*!
  * @brief Helper function to be used if scheduling failed.
@@ -69,7 +69,7 @@ ok() noexcept { return schedule_result_t::ok; }
  */
 [[nodiscard]]
 inline constexpr schedule_result_t
-failure() noexcept { return schedule_result_t::failure; }
+failure() noexcept { return {}; }
 
 // Just a forward declaration.
 template< typename Extra_Data_Factory = no_extra_data_factory_t >
@@ -218,9 +218,7 @@ namespace impl
 template< typename Request_Handle >
 void
 make_not_implemented_response( const Request_Handle & req )
-{
-	req->create_response( status_not_found() ).done();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper to make a negative response with "Internal Server Error" status.
@@ -235,9 +233,7 @@ make_not_implemented_response( const Request_Handle & req )
 template< typename Request_Handle >
 void
 make_internal_server_error_response( const Request_Handle & req )
-{
-	req->create_response( status_internal_server_error() ).done();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper type to be used as handler of variant values in std::visit.
@@ -258,31 +254,12 @@ struct on_next_result_visitor_t
 	void
 	operator()(
 		const generic_async_request_scheduler_t< Extra_Data_Factory > & handler ) const
-	{
-		// We have to store request_handle before further processing because
-		// m_controller becomes empty after passing to the `handler`.
-		const auto req = m_controller->request_handle();
-		const auto schedule_result = handler( std::move(m_controller) );
-		switch( schedule_result )
-		{
-		case schedule_result_t::ok:
-			/* nothing to do */
-			// It's assumed that handler will call next() when it'll be
-			// appropriate.
-		break;
-
-		case schedule_result_t::failure:
-			make_internal_server_error_response( req );
-		break;
-		}
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	void
 	operator()(
 		const no_more_schedulers_t & ) const
-	{
-		make_not_implemented_response( m_controller->request_handle() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace impl */
@@ -325,11 +302,7 @@ struct on_next_result_visitor_t
 template< typename Extra_Data_Factory >
 void
 next( unique_async_handling_controller_t< Extra_Data_Factory > controller )
-{
-	std::visit(
-			impl::on_next_result_visitor_t< Extra_Data_Factory >{ controller },
-			controller->on_next() );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace restinio::async_chain */
 

@@ -39,18 +39,14 @@ template< typename T, typename Storage_Type >
 [[nodiscard]]
 typename std::enable_if< std::is_signed<T>::value, bool >::type
 is_greater_than_maximum( Storage_Type v, Storage_Type maximum )
-{
-	return v > maximum;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // If T is unsigned type then this comparison has no sense.
 template< typename T, typename Storage_Type >
 [[nodiscard]]
 typename std::enable_if< !std::is_signed<T>::value, bool >::type
 is_greater_than_maximum( Storage_Type, Storage_Type )
-{
-	return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // extremum_value
@@ -154,36 +150,17 @@ public :
 	 */
 	void
 	next_digit( T digit ) noexcept
-	{
-		using namespace overflow_controlled_integer_accumulator_details;
-
-		constexpr storage_type multiplier{
-				static_cast<storage_type>(Multiplier)
-		};
-
-		const storage_type updated_value = m_current * multiplier +
-				static_cast<storage_type>(digit);
-
-		if( updated_value < m_current ||
-				is_greater_than_maximum<T>( updated_value, extremum_value::value ) )
-			m_overflow_detected = true;
-		else
-			m_current = updated_value;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Is overflow detected during previous call to next_digit?
 	bool
 	overflow_detected() const noexcept
-	{
-		return m_overflow_detected;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the current accumulator value.
 	T
 	value() const noexcept
-	{
-		return static_cast<T>(m_current);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace restinio */

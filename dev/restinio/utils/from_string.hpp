@@ -32,51 +32,35 @@ namespace utils
 
 inline void
 read_value( std::int64_t & v, const char * data, std::size_t size )
-{
-	v = details::parse_integer< details::int64_parse_traits_t >( data, data + size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline void
 read_value( std::uint64_t & v, const char * data, std::size_t size )
-{
-	v = details::parse_integer< details::uint64_parse_traits_t >( data, data + size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline void
 read_value( std::int32_t & v, const char * data, std::size_t size )
-{
-	v = details::parse_integer< details::int32_parse_traits_t >( data, data + size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline void
 read_value( std::uint32_t & v, const char * data, std::size_t size )
-{
-	v = details::parse_integer< details::uint32_parse_traits_t >( data, data + size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline void
 read_value( std::int16_t & v, const char * data, std::size_t size )
-{
-	v = details::parse_integer< details::int16_parse_traits_t >( data, data + size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline void
 read_value( std::uint16_t & v, const char * data, std::size_t size )
-{
-	v = details::parse_integer< details::uint16_parse_traits_t >( data, data + size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline void
 read_value( std::int8_t & v, const char * data, std::size_t size )
-{
-	v = details::parse_integer< details::int8_parse_traits_t >( data, data + size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline void
 read_value( std::uint8_t & v, const char * data, std::size_t size )
-{
-	v = details::parse_integer< details::uint8_parse_traits_t >( data, data + size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 //! \}
 
 
@@ -84,48 +68,30 @@ read_value( std::uint8_t & v, const char * data, std::size_t size )
 //! \{
 inline void
 read_value( float & v, const char * data, std::size_t size )
-{
-	std::string buf{ data, size };
-
-	v = std::stof( buf );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline void
 read_value( double & v, const char * data, std::size_t size )
-{
-	std::string buf{ data, size };
-
-	v = std::stod( buf );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 //! \}
 
 //! Get a value from string.
 template < typename Value_Type >
 Value_Type
 from_string( string_view_t s )
-{
-	Value_Type result;
-
-	read_value( result, s.data(), s.length() );
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Get a value from string.
 template <>
 inline std::string
 from_string< std::string >( string_view_t s )
-{
-	return std::string{ s.data(), s.size() };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Get a value from string_view.
 template <>
 inline string_view_t
 from_string< string_view_t >( string_view_t s )
-{
-	return s;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // //! Get a value from string.
 // template < typename Value_Type >

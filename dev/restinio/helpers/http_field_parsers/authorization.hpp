@@ -44,16 +44,7 @@ struct is_token68_char_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return base_type_t::operator()(actual)
-				|| '-' == actual
-				|| '.' == actual
-				|| '_' == actual
-				|| '~' == actual
-				|| '+' == actual
-				|| '/' == actual
-				;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -62,10 +53,7 @@ struct is_token68_char_predicate_t
 [[nodiscard]]
 inline auto
 token68_symbol_p()
-{
-	return restinio::easy_parser::impl::symbol_producer_template_t<
-			is_token68_char_predicate_t >{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // token68_t
@@ -85,9 +73,7 @@ struct token68_t
 
 inline std::ostream &
 operator<<( std::ostream & to, const token68_t & v )
-{
-	return (to << v.value);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // token68_p
@@ -95,14 +81,7 @@ operator<<( std::ostream & to, const token68_t & v )
 [[nodiscard]]
 inline auto
 token68_p()
-{
-	return produce< token68_t >(
-			produce< std::string >(
-				repeat( 1, N, token68_symbol_p() >> to_container() ),
-				repeat( 0, N, symbol_p('=') >> to_container() )
-			) >> &token68_t::value
-		);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* authorization_details */
 
@@ -183,48 +162,7 @@ struct authorization_value_t
 	[[nodiscard]]
 	static auto
 	make_parser()
-	{
-		using namespace authorization_details;
-
-		auto token_to_v = []( std::string v ) -> param_value_t {
-			return { std::move(v), value_form_t::token };
-		};
-		auto qstring_to_v = []( std::string v ) -> param_value_t {
-			return { std::move(v), value_form_t::quoted_string };
-		};
-
-		// NOTE: token68 should consume all input.
-		// So there should not be any symbols after the value.
-		auto token68_seq = sequence(
-				token68_p() >> as_result(),
-				not_clause( any_symbol_p() >> skip() ) );
-		// Parameters list can be empty.
-		auto params_seq = maybe_empty_comma_separated_list_p< param_container_t >(
-				produce< param_t >(
-					token_p() >> to_lower() >> &param_t::name,
-					ows(),
-					symbol('='),
-					ows(),
-					produce< param_value_t >(
-						alternatives(
-							token_p() >> convert( token_to_v ) >> as_result(),
-							quoted_string_p() >> convert( qstring_to_v )
-									>> as_result()
-						)
-					) >> &param_t::value
-				)
-			) >> as_result();
-
-		return produce< authorization_value_t >(
-				token_p() >> to_lower() >> &authorization_value_t::auth_scheme,
-				maybe(
-					repeat( 1, N, space() ),
-					produce< auth_param_t >(
-							alternatives( token68_seq, params_seq )
-					) >> &authorization_value_t::auth_param
-				)
-		);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief An attempt to parse Authorization HTTP-field.
@@ -236,9 +174,7 @@ struct authorization_value_t
 			authorization_value_t,
 			restinio::easy_parser::parse_error_t >
 	try_parse( string_view_t what )
-	{
-		return restinio::easy_parser::try_parse( what, make_parser() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -248,67 +184,25 @@ inline std::ostream &
 operator<<(
 	std::ostream & to,
 	const authorization_value_t::param_value_t & v )
-{
-	if(authorization_value_t::value_form_t::token == v.form)
-		to << v.value;
-	else
-		to << '"' << v.value << '"';
-	return to;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline std::ostream &
 operator<<(
 	std::ostream & to,
 	const authorization_value_t::param_t & v )
-{
-	return (to << v.name << '=' << v.value);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline std::ostream &
 operator<<(
 	std::ostream & to,
 	const authorization_value_t::auth_param_t & p )
-{
-	struct printer_t
-	{
-		std::ostream & to;
-
-		void
-		operator()( const authorization_value_t::token68_t & t ) const
-		{
-			to << t;
-		}
-
-		void
-		operator()( const authorization_value_t::param_container_t & c ) const
-		{
-			bool first = true;
-			to << '{';
-			for( const auto & param : c )
-			{
-				if( !first )
-					to << ", ";
-				else
-					first = false;
-
-				to << param;
-			}
-			to << '}';
-		}
-	};
-
-	std::visit( printer_t{ to }, p );
-
-	return to;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline std::ostream &
 operator<<(
 	std::ostream & to,
 	const authorization_value_t & v )
-{
-	return (to << v.auth_scheme << ' ' << v.auth_param);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace http_field_parsers */
 

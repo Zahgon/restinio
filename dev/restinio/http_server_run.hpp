@@ -54,9 +54,7 @@ enum class break_signal_handling_t
  */
 inline constexpr break_signal_handling_t
 use_break_signal_handling() noexcept
-{
-	return break_signal_handling_t::used;
-}
+{ return {}; }
 
 /*!
  * @brief Make the indicator for absence of break signal handler.
@@ -73,9 +71,7 @@ use_break_signal_handling() noexcept
  */
 inline constexpr break_signal_handling_t
 skip_break_signal_handling() noexcept
-{
-	return break_signal_handling_t::skipped;
-}
+{ return {}; }
 
 //
 // run_on_this_thread_settings_t
@@ -126,7 +122,7 @@ public:
  */
 template<typename Traits = default_single_thread_traits_t>
 run_on_this_thread_settings_t<Traits>
-on_this_thread() { return run_on_this_thread_settings_t<Traits>{}; }
+on_this_thread() { __builtin_trap() /* STUB: not implemented */; }
 
 //
 // run_on_thread_pool_settings_t
@@ -154,11 +150,11 @@ public:
 		//! Size of the pool.
 		std::size_t pool_size )
 		:	m_pool_size(pool_size)
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the pool size.
 	std::size_t
-	pool_size() const { return m_pool_size; }
+	pool_size() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -189,9 +185,7 @@ run_on_thread_pool_settings_t<Traits>
 on_thread_pool(
 	//! Size of the pool.
 	std::size_t pool_size )
-{
-	return run_on_thread_pool_settings_t<Traits>( pool_size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // run()
@@ -225,53 +219,7 @@ run(
 	asio_ns::io_context & ioctx,
 	//! Settings for that server instance.
 	run_on_this_thread_settings_t<Traits> && settings )
-{
-	using settings_t = run_on_this_thread_settings_t<Traits>;
-	using server_t = http_server_t<Traits>;
-
-	server_t server{
-		restinio::external_io_context( ioctx ),
-		std::forward<settings_t>(settings) };
-
-	std::exception_ptr exception_caught;
-
-	asio_ns::signal_set break_signals{
-			server.io_context(),
-			RESTINIO_DEFAULT_BREAK_SIGNALS_LIST
-		};
-	break_signals.async_wait(
-		[&]( const asio_ns::error_code & ec, int ){
-			if( !ec )
-			{
-				server.close_async(
-					[&]{
-						// Stop running io_service.
-						ioctx.stop();
-					},
-					[&exception_caught]( std::exception_ptr ex ){
-						// We can't throw an exception here!
-						// Store it to rethrow later.
-						exception_caught = ex;
-					} );
-			}
-		} );
-
-	server.open_async(
-		[]{ /* Ok. */},
-		[&ioctx, &exception_caught]( std::exception_ptr ex ){
-			// Stop running io_service.
-			// We can't throw an exception here!
-			// Store it to rethrow later.
-			ioctx.stop();
-			exception_caught = ex;
-		} );
-
-	ioctx.run();
-
-	// If an error was detected it should be propagated.
-	if( exception_caught )
-		std::rethrow_exception( exception_caught );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Helper function for running http server until ctrl+c is hit.
 /*!
@@ -291,10 +239,7 @@ template<typename Traits>
 inline void
 run(
 	run_on_this_thread_settings_t<Traits> && settings )
-{
-	asio_ns::io_context io_context;
-	run( io_context, std::move(settings) );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 namespace impl {
 
@@ -312,54 +257,7 @@ void
 run(
 	ioctx_on_thread_pool_t<Io_Context_Holder> & pool,
 	run_on_thread_pool_settings_t<Traits> && settings )
-{
-	using settings_t = run_on_thread_pool_settings_t<Traits>;
-	using server_t = http_server_t<Traits>;
-
-	server_t server{
-		restinio::external_io_context( pool.io_context() ),
-		std::forward<settings_t>(settings) };
-
-	std::exception_ptr exception_caught;
-
-	asio_ns::signal_set break_signals{
-			server.io_context(),
-			RESTINIO_DEFAULT_BREAK_SIGNALS_LIST
-		};
-	break_signals.async_wait(
-		[&]( const asio_ns::error_code & ec, int ){
-			if( !ec )
-			{
-				server.close_async(
-					[&]{
-						// Stop running io_service.
-						pool.stop();
-					},
-					[&exception_caught]( std::exception_ptr ex ){
-						// We can't throw an exception here!
-						// Store it to rethrow later.
-						exception_caught = ex;
-					} );
-			}
-		} );
-
-	server.open_async(
-		[]{ /* Ok. */},
-		[&pool, &exception_caught]( std::exception_ptr ex ){
-			// Stop running io_service.
-			// We can't throw an exception here!
-			// Store it to rethrow later.
-			pool.stop();
-			exception_caught = ex;
-		} );
-
-	pool.start();
-	pool.wait();
-
-	// If an error was detected it should be propagated.
-	if( exception_caught )
-		std::rethrow_exception( exception_caught );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace impl */
 
@@ -380,14 +278,7 @@ run(
 template<typename Traits>
 inline void
 run( run_on_thread_pool_settings_t<Traits> && settings )
-{
-	using thread_pool_t = impl::ioctx_on_thread_pool_t<
-			impl::own_io_context_for_thread_pool_t >;
-
-	thread_pool_t pool( settings.pool_size() );
-
-	impl::run( pool, std::move(settings) );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Helper function for running http server until ctrl+c is hit.
 /*!
@@ -416,14 +307,7 @@ run(
 	asio_ns::io_context & ioctx,
 	//! Settings for that server instance.
 	run_on_thread_pool_settings_t<Traits> && settings )
-{
-	using thread_pool_t = impl::ioctx_on_thread_pool_t<
-			impl::external_io_context_for_thread_pool_t >;
-
-	thread_pool_t pool{ settings.pool_size(), ioctx };
-
-	impl::run( pool, std::move(settings) );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // run_existing_server_on_thread_pool_t
@@ -464,16 +348,16 @@ public:
 		:	m_pool_size{ pool_size }
 		,	m_break_handling{ break_handling }
 		,	m_server{ &server }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	std::size_t
-	pool_size() const noexcept { return m_pool_size; }
+	pool_size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	break_signal_handling_t
-	break_handling() const noexcept { return m_break_handling; }
+	break_handling() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	http_server_t<Traits> &
-	server() const noexcept { return *m_server; }
+	server() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -507,9 +391,7 @@ on_thread_pool(
 	std::size_t pool_size,
 	break_signal_handling_t break_handling,
 	http_server_t<Traits> & server )
-{
-	return { pool_size, break_handling, server };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 namespace impl {
 
@@ -532,47 +414,7 @@ void
 run_with_break_signal_handling(
 	ioctx_on_thread_pool_t<Io_Context_Holder> & pool,
 	http_server_t<Traits> & server )
-{
-	std::exception_ptr exception_caught;
-
-	asio_ns::signal_set break_signals{
-			server.io_context(),
-			RESTINIO_DEFAULT_BREAK_SIGNALS_LIST
-		};
-	break_signals.async_wait(
-		[&]( const asio_ns::error_code & ec, int ){
-			if( !ec )
-			{
-				server.close_async(
-					[&]{
-						// Stop running io_service.
-						pool.stop();
-					},
-					[&exception_caught]( std::exception_ptr ex ){
-						// We can't throw an exception here!
-						// Store it to rethrow later.
-						exception_caught = ex;
-					} );
-			}
-		} );
-
-	server.open_async(
-		[]{ /* Ok. */},
-		[&pool, &exception_caught]( std::exception_ptr ex ){
-			// Stop running io_service.
-			// We can't throw an exception here!
-			// Store it to rethrow later.
-			pool.stop();
-			exception_caught = ex;
-		} );
-
-	pool.start();
-	pool.wait();
-
-	// If an error was detected it should be propagated.
-	if( exception_caught )
-		std::rethrow_exception( exception_caught );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * \brief An implementation of run-function for thread pool case
@@ -592,26 +434,7 @@ void
 run_without_break_signal_handling(
 	ioctx_on_thread_pool_t<Io_Context_Holder> & pool,
 	http_server_t<Traits> & server )
-{
-	std::exception_ptr exception_caught;
-
-	server.open_async(
-		[]{ /* Ok. */},
-		[&pool, &exception_caught]( std::exception_ptr ex ){
-			// Stop running io_service.
-			// We can't throw an exception here!
-			// Store it to rethrow later.
-			pool.stop();
-			exception_caught = ex;
-		} );
-
-	pool.start();
-	pool.wait();
-
-	// If an error was detected it should be propagated.
-	if( exception_caught )
-		std::rethrow_exception( exception_caught );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace impl */
 
@@ -645,17 +468,7 @@ run_without_break_signal_handling(
 template<typename Traits>
 inline void
 run( run_existing_server_on_thread_pool_t<Traits> && params )
-{
-	using thread_pool_t = impl::ioctx_on_thread_pool_t<
-			impl::external_io_context_for_thread_pool_t >;
-
-	thread_pool_t pool{ params.pool_size(), params.server().io_context() };
-
-	if( break_signal_handling_t::used == params.break_handling() )
-		impl::run_with_break_signal_handling( pool, params.server() );
-	else
-		impl::run_without_break_signal_handling( pool, params.server() );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // initiate_shutdown
@@ -694,14 +507,7 @@ run( run_existing_server_on_thread_pool_t<Traits> && params )
 template<typename Traits>
 inline void
 initiate_shutdown( http_server_t<Traits> & server )
-{
-	asio_ns::post(
-		server.io_context(),
-		[&server] {
-			server.close_sync();
-			server.io_context().stop();
-		} );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Type of a function to be used as the default on_error-callback.
@@ -735,9 +541,7 @@ struct abort_app_in_error_callback_t
 	[[noreturn]]
 	void
 	operator()( std::exception_ptr /*ex*/ ) const noexcept
-	{
-		std::abort();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -820,7 +624,7 @@ public :
 		Http_Server & server )
 		:	m_server{ server }
 		,	m_pool{ pool_size, server.io_context() }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Start the server with callbacks that will be called on
@@ -883,22 +687,7 @@ public :
 		//! example a failure to start a thread pool) then on_error
 		//! callback won't be called.
 		On_Error_Callback && on_error )
-	{
-		static_assert( noexcept(on_ok()), "On_Ok_Callback should be noexcept" );
-		static_assert( noexcept(on_error(std::declval<std::exception_ptr>())),
-				"On_Error_Callback should be noexcept" );
-
-		m_server.open_async(
-			[callback = std::move(on_ok)]() noexcept { callback(); },
-			[this, callback = std::move(on_error)]( std::exception_ptr ex ) noexcept {
-				// There is no sense to run pool.
-				m_pool.stop();
-
-				callback( std::move(ex) );
-			} );
-
-		m_pool.start();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Start the server.
 	/*!
@@ -907,15 +696,11 @@ public :
 	 */
 	void
 	start()
-	{
-		this->start(
-				[]() noexcept { /* nothing to do */ },
-				[]( std::exception_ptr ) noexcept { /* nothing to do */ } );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Is server started.
 	bool
-	started() const noexcept { return m_pool.started(); }
+	started() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Stop the server.
 	/*!
@@ -980,23 +765,7 @@ public :
 	template< typename Error_CB = abort_app_in_error_callback_t >
 	void
 	stop( Error_CB error_cb = Error_CB{} ) noexcept
-	{
-		// NOTE: m_pool.stop() call be called only inside lambda-functions
-		// because they may be executed some time later after the return
-		// from close_async().
-		m_server.close_async(
-			[this]() noexcept {
-				// Stop running io_service.
-				m_pool.stop();
-			},
-			[this, callback = std::move(error_cb)]( std::exception_ptr ex ) noexcept {
-				// Stop running io_service anyway.
-				m_pool.stop();
-
-				// We have to call error_cb in this case.
-				callback( std::move(ex) );
-			} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Wait for full stop of the server.
 	/*!
@@ -1004,7 +773,7 @@ public :
 	 * This method is noexcept since v.0.6.7
 	 */
 	void
-	wait() noexcept { m_pool.wait(); }
+	wait() noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Forward declaration.
@@ -1064,7 +833,7 @@ class running_server_instance_t
 		std::size_t thread_pool_size )
 		:	m_server{ std::move(io_context), std::move(settings) }
 		,	m_runner{ thread_pool_size, m_server }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 
 	//! Start the HTTP-server.
@@ -1077,16 +846,7 @@ class running_server_instance_t
 	 */
 	void
 	start()
-	{
-		std::promise<void> p;
-		auto f = p.get_future();
-		m_runner.start(
-				[&p]() noexcept { p.set_value(); },
-				[&p]( std::exception_ptr ex ) noexcept {
-					p.set_exception( std::move(ex) );
-				} );
-		f.get();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 public :
 	/*!
@@ -1111,9 +871,7 @@ public :
 	 */
 	void
 	stop() noexcept
-	{
-		m_runner.stop();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Wait for the shutdown of HTTP-server.
@@ -1134,9 +892,7 @@ public :
 	 */
 	void
 	wait() noexcept
-	{
-		m_runner.wait();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -1217,18 +973,7 @@ run_async(
 	io_context_holder_t io_context,
 	server_settings_t< Traits > && settings,
 	std::size_t thread_pool_size )
-{
-	running_server_handle_t< Traits > handle{
-			new running_server_instance_t< http_server_t<Traits> >{
-					std::move(io_context),
-					std::move(settings),
-					thread_pool_size }
-	};
-
-	handle->start();
-	
-	return handle;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace restinio */
 

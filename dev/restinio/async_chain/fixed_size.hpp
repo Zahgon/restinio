@@ -223,29 +223,17 @@ class fixed_size_chain_t
 			const schedulers_array_t & schedulers )
 			:	m_request{ request }
 			,	m_schedulers{ schedulers }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		[[nodiscard]]
 		const actual_request_handle_t &
-		request_handle() const noexcept override { return m_request; }
+		request_handle() const noexcept override { __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		[[nodiscard]]
 		actual_on_next_result_t
 		on_next() override
-		{
-			const auto index_to_use = m_current;
-			++m_current;
-
-			if( index_to_use >= m_schedulers.size() )
-			{
-				return { no_more_schedulers_t{} };
-			}
-			else
-			{
-				return { m_schedulers[ index_to_use ] };
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 	};
 
 	//! The array of schedulers.
@@ -261,17 +249,7 @@ class fixed_size_chain_t
 		typename... Tail >
 	void
 	store_to( std::size_t index, Head && head, Tail && ...tail )
-	{
-		m_schedulers[ index ] =
-			[scheduler = std::move(head)]
-			( unique_controller_t controller ) -> schedule_result_t
-			{
-				return scheduler( std::move(controller) );
-			};
-
-		if constexpr( 0u != sizeof...(tail) )
-			store_to( index + 1u, std::forward<Tail>(tail)... );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 public:
 	/*!
@@ -291,13 +269,7 @@ public:
 	 */
 	template< typename... Schedulers >
 	fixed_size_chain_t( Schedulers && ...schedulers )
-	{
-		static_assert( Size == sizeof...(schedulers),
-				"Wrong number of parameters for the constructor of "
-				"fixed_size_chain_t<Size>. Exact `Size` parameters expected" );
-
-		store_to( 0u, std::forward<Schedulers>(schedulers)... );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * Initiates execution of the first scheduler in the chain.
@@ -308,15 +280,7 @@ public:
 	[[nodiscard]]
 	request_handling_status_t
 	operator()( const actual_request_handle_t & req ) const
-	{
-		unique_controller_t controller =
-				std::make_unique< actual_controller_t >(
-						req,
-						m_schedulers );
-		next( std::move(controller) );
-
-		return request_accepted();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace restinio::async_chain */

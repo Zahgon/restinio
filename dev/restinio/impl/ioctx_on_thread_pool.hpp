@@ -30,7 +30,7 @@ public:
 	own_io_context_for_thread_pool_t() = default;
 
 	//! Get access to io_context object.
-	auto & io_context() noexcept { return m_ioctx; }
+	auto & io_context() noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -53,10 +53,10 @@ public:
 		//! External io_context to be used.
 		asio_ns::io_context & ioctx )
 		:	m_ioctx{ ioctx }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get access to io_context object.
-	auto & io_context() noexcept { return m_ioctx; }
+	auto & io_context() noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 namespace pool_size_checking
@@ -65,12 +65,7 @@ namespace pool_size_checking
 [[nodiscard]]
 inline std::size_t
 ensure_pool_size_non_zero( std::size_t pool_size )
-{
-	if( !pool_size )
-		throw exception_t{ "pool_size can't be 0" };
-
-	return pool_size;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace pool_size_checking */
 
@@ -101,56 +96,15 @@ class ioctx_on_thread_pool_t
 					std::forward<Io_Context_Holder_Ctor_Args>(ioctx_holder_args)... }
 			,	m_pool( pool_size_checking::ensure_pool_size_non_zero( pool_size ) )
 			,	m_status( status_t::stopped )
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		// Makes sure the pool is stopped.
 		~ioctx_on_thread_pool_t()
-		{
-			if( started() )
-			{
-				stop();
-				wait();
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		start()
-		{
-			if( started() )
-			{
-				throw exception_t{
-					"io_context_with_thread_pool is already started" };
-			}
-
-			try
-			{
-				std::generate(
-					begin( m_pool ),
-					end( m_pool ),
-					[this]{
-						return
-							std::thread{ [this] {
-								auto work{ asio_ns::make_work_guard(
-											m_ioctx_holder.io_context() ) };
-
-								m_ioctx_holder.io_context().run();
-							} };
-					} );
-
-				// When all thread started successfully
-				// status can be changed.
-				m_status = status_t::started;
-			}
-			catch( const std::exception & )
-			{
-				io_context().stop();
-				for( auto & t : m_pool )
-					if( t.joinable() )
-						t.join();
-
-				throw;
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		// NOTE: this method is marked as noexcept in v.0.6.7.
 		// It's because this method can be called from destructors and
@@ -158,12 +112,7 @@ class ioctx_on_thread_pool_t
 		// this method.
 		void
 		stop() noexcept
-		{
-			if( started() )
-			{
-				io_context().stop();
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		// NOTE: this method is marked as noexcept in v.0.6.7.
 		// It's because this method can be called from destructors and
@@ -171,24 +120,13 @@ class ioctx_on_thread_pool_t
 		// this method.
 		void
 		wait() noexcept
-		{
-			if( started() )
-			{
-				for( auto & t : m_pool )
-					t.join();
+		{ __builtin_trap() /* STUB: not implemented */; }
 
-				// When all threads are stopped status can be changed.
-				m_status = status_t::stopped;
-			}
-		}
-
-		bool started() const noexcept { return status_t::started == m_status; }
+		bool started() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		asio_ns::io_context &
 		io_context() noexcept
-		{
-			return m_ioctx_holder.io_context();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		enum class status_t : std::uint8_t { stopped, started };

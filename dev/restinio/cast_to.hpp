@@ -25,9 +25,7 @@ namespace restinio
 template < typename Value_Type >
 Value_Type
 cast_to( string_view_t str_representation )
-{
-	return utils::from_string< Value_Type >( str_representation );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace restinio */
 

@@ -39,7 +39,7 @@ using file_size_t = std::uint64_t;
 
 //! Get file descriptor which stands for null.
 [[nodiscard]]
-constexpr file_descriptor_t null_file_descriptor(){ return nullptr; }
+constexpr file_descriptor_t null_file_descriptor(){ return {}; }
 
 //! Open file.
 /*!
@@ -53,38 +53,7 @@ constexpr file_descriptor_t null_file_descriptor(){ return nullptr; }
 [[nodiscard]]
 inline file_descriptor_t
 open_file( const char * file_path )
-{
-//NOTE: fopen_s is only used for VC++ compiler.
-#if defined(_MSC_VER)
-	file_descriptor_t file_descriptor{};
-	const auto result = fopen_s( &file_descriptor, file_path, "rb" );
-
-	if( result )
-	{
-		const auto err_code = errno;
-		throw exception_t{
-			fmt::format(
-					RESTINIO_FMT_FORMAT_STRING( "fopen_s('{}') failed; errno={}" ),
-					file_path, err_code )
-		};
-	}
-
-	return file_descriptor;
-#else
-	file_descriptor_t file_descriptor = std::fopen( file_path, "rb" );
-
-	if( null_file_descriptor() == file_descriptor )
-	{
-		throw exception_t{
-			fmt::format(
-					RESTINIO_FMT_FORMAT_STRING( "std::fopen failed: '{}'" ),
-					file_path )
-		};
-	}
-
-	return file_descriptor;
-#endif
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function that accepts std::filesystem::path.
@@ -101,71 +70,19 @@ open_file( const char * file_path )
 [[nodiscard]]
 inline file_descriptor_t
 open_file( const std::filesystem::path & file_path )
-{
-//NOTE: _wfopen_s is only used for VC++ compiler.
-#if defined(_MSC_VER)
-	file_descriptor_t file_descriptor{};
-	const auto result = _wfopen_s( &file_descriptor, file_path.c_str(), L"rb" );
-
-	if( result )
-	{
-		const auto err_code = errno;
-		throw exception_t{
-			fmt::format(
-					RESTINIO_FMT_FORMAT_STRING( "_wfopen_s failed; errno={}" ),
-					err_code )
-		};
-	}
-
-	return file_descriptor;
-#else
-	// Just delegate to ordinary open_file assuming that file_path is in UTF-8.
-	return open_file( file_path.c_str() );
-#endif
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Get file size.
 template < typename META >
 [[nodiscard]]
 META
 get_file_meta( file_descriptor_t fd )
-{
-	file_size_t fsize = 0;
-
-	if( null_file_descriptor() != fd )
-	{
-		// Obtain file size:
-		if( 0 == std::fseek( fd , 0 , SEEK_END ) )
-		{
-			const auto end_pos = std::ftell( fd );
-
-			if( -1 != end_pos )
-			{
-				fsize = static_cast< file_size_t >( end_pos );
-				std::rewind( fd );
-			}
-			else
-			{
-				throw exception_t{ "std::ftell failed" };
-			}
-		}
-		else
-		{
-			throw exception_t{ "std::fseek failed" };
-		}
-	}
-
-	// No way to get last modification,
-	// Use current time instead.
-	return META{ fsize, std::chrono::system_clock::now() };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Close file by its descriptor.
 inline void
 close_file( file_descriptor_t fd )
-{
-	std::fclose( fd );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 ///@}
 
 } /* namespace restinio */

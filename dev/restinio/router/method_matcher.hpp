@@ -85,14 +85,12 @@ public :
 	template< typename... Args >
 	allocated_matcher_proxy_t( Args && ...args )
 		:	m_matcher{ std::make_unique<Matcher>( std::forward<Args>(args)... ) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	bool
 	match( const http_method_id_t & method ) const noexcept override
-	{
-		return m_matcher->match( method );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -114,14 +112,12 @@ class simple_matcher_t : public method_matcher_t
 public :
 	simple_matcher_t( http_method_id_t method )
 		:	m_method{ std::move(method) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	bool
 	match( const http_method_id_t & method ) const noexcept override
-	{
-		return m_method == method;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -150,22 +146,12 @@ public :
 	 */
 	fixed_size_any_of_matcher_t(
 		std::initializer_list< http_method_id_t > values )
-	{
-		assert( Size == values.size() );
-
-		std::copy( values.begin(), values.end(), m_methods.begin() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	bool
 	match( const http_method_id_t & method ) const noexcept override
-	{
-		for( const auto & m : m_methods )
-			if( m == method )
-				return true;
-
-		return false;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -191,9 +177,7 @@ public :
 	[[nodiscard]]
 	bool
 	match( const http_method_id_t & method ) const noexcept override
-	{
-		return !base_type_t::match( method );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -262,30 +246,17 @@ class buffered_matcher_holder_t
 
 	void
 	cleanup()
-	{
-		if( m_matcher ) m_matcher->~method_matcher_t();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	void
 	move_from( buffered_matcher_holder_t & other )
-	{
-		if( other.m_matcher )
-		{
-			m_matcher = other.m_mover( other.m_matcher, m_buffer.data() );
-			m_mover = other.m_mover;
-			
-			other.m_matcher = nullptr;
-			other.m_mover = nullptr;
-		}
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 public :
 	buffered_matcher_holder_t() = default;
 
 	~buffered_matcher_holder_t() noexcept
-	{
-		cleanup();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	buffered_matcher_holder_t(
 		const buffered_matcher_holder_t & ) = delete;
@@ -296,21 +267,11 @@ public :
 
 	buffered_matcher_holder_t(
 		buffered_matcher_holder_t && other ) noexcept
-	{
-		move_from( other );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	buffered_matcher_holder_t &
 	operator=( buffered_matcher_holder_t && other ) noexcept
-	{
-		if( this != &other )
-		{
-			cleanup();
-			move_from( other );
-		}
-
-		return *this;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Creates an instance of Target_Type and initializes it
@@ -327,65 +288,31 @@ public :
 	template< typename Target_Type, typename... Args >
 	void
 	assign( Args &&... args )
-	{
-		static_assert( alignof(Target_Type) <= alignment,
-				"Target_Type should have appropriate alignment" );
-
-		cleanup();
-
-		if( sizeof(Target_Type) <= buffer_size )
-		{
-			m_matcher = new(m_buffer.data()) Target_Type{ std::forward<Args>(args)... };
-			m_mover = [](void * raw_what, void * dest_storage) -> method_matcher_t * {
-				auto * what = reinterpret_cast<Target_Type *>(raw_what);
-				return new(dest_storage) Target_Type{ std::move(*what) };
-			};
-		}
-		else
-		{
-			using actual_type = allocated_matcher_proxy_t<Target_Type>;
-			m_matcher = new(m_buffer.data()) actual_type{ std::forward<Args>(args)... };
-			m_mover = [](void * raw_what, void * dest_storage) -> method_matcher_t * {
-				auto * what = reinterpret_cast<actual_type *>(raw_what);
-				return new(dest_storage) actual_type{ std::move(*what) };
-			};
-		}
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the pointer to actual matcher inside the holder.
 	[[nodiscard]]
 	method_matcher_t *
-	get() const noexcept { return m_matcher; }
+	get() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the pointer to actual matcher inside the holder.
 	[[nodiscard]]
 	method_matcher_t *
-	operator->() const noexcept { return m_matcher; }
+	operator->() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get a reference to actual matcher inside the holder.
 	[[nodiscard]]
 	method_matcher_t &
-	operator*() const noexcept { return *m_matcher; }
+	operator*() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	friend void
 	assign( buffered_matcher_holder_t & holder, http_method_id_t method )
-	{
-		holder.assign< simple_matcher_t >( std::move(method) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Arg >
 	friend void
 	assign( buffered_matcher_holder_t & holder, Arg && method_matcher )
-	{
-		using pure_method_matcher_type = std::decay_t<Arg>;
-
-		static_assert( std::is_base_of<
-				method_matcher_t, pure_method_matcher_type >::value,
-				"Arg should be derived from method_matcher_t" );
-
-		holder.assign< pure_method_matcher_type >(
-				std::forward<Arg>(method_matcher) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace impl */
@@ -415,9 +342,7 @@ template< typename... Args >
 [[nodiscard]]
 impl::fixed_size_any_of_matcher_t< sizeof...(Args) >
 any_of_methods( Args && ...args )
-{
-	return { std::initializer_list<http_method_id_t>{ std::forward<Args>(args)... } };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // none_of_methods
@@ -447,9 +372,7 @@ template< typename... Args >
 [[nodiscard]]
 impl::fixed_size_none_of_matcher_t< sizeof...(Args) >
 none_of_methods( Args && ...args )
-{
-	return { std::initializer_list<http_method_id_t>{ std::forward<Args>(args)... } };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // dynamic_any_of_methods_matcher_t
@@ -482,34 +405,21 @@ public:
 	[[nodiscard]]
 	bool
 	match( const http_method_id_t & method ) const noexcept override
-	{
-		for( const auto & m : m_methods )
-			if( m == method )
-				return true;
-
-		return false;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	dynamic_any_of_methods_matcher_t &
 	add( http_method_id_t method )
-	{
-		m_methods.emplace_back( std::move(method) );
-		return *this;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	std::size_t
 	size() const noexcept
-	{
-		return m_methods.size();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	bool
 	empty() const noexcept
-	{
-		return m_methods.empty();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -543,34 +453,21 @@ public:
 	[[nodiscard]]
 	bool
 	match( const http_method_id_t & method ) const noexcept override
-	{
-		for( const auto & m : m_methods )
-			if( m == method )
-				return false;
-
-		return true;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	dynamic_none_of_methods_matcher_t &
 	add( http_method_id_t method )
-	{
-		m_methods.emplace_back( std::move(method) );
-		return *this;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	std::size_t
 	size() const noexcept
-	{
-		return m_methods.size();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	bool
 	empty() const noexcept
-	{
-		return m_methods.empty();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace router */

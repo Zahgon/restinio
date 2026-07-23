@@ -64,14 +64,7 @@ struct media_type_value_t
 	[[nodiscard]]
 	static auto
 	make_default_parser()
-	{
-		return produce< media_type_value_t >(
-			token_p() >> to_lower() >> &media_type_value_t::type,
-			symbol('/'),
-			token_p() >> to_lower() >> &media_type_value_t::subtype,
-			params_with_value_p() >> &media_type_value_t::parameters
-		);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Make a special parser that stops when weight parameter is found.
@@ -91,29 +84,7 @@ struct media_type_value_t
 	[[nodiscard]]
 	static auto
 	make_weight_aware_parser()
-	{
-		return produce< media_type_value_t >(
-			token_p() >> to_lower() >> &media_type_value_t::type,
-			symbol('/'),
-			token_p() >> to_lower() >> &media_type_value_t::subtype,
-			produce< parameter_container_t >(
-				repeat( 0, N,
-					produce< parameter_t >(
-						not_clause( weight_p() >> skip() ),
-						ows(),
-						symbol(';'),
-						ows(),
-						token_p() >> to_lower() >> &parameter_t::first,
-						symbol('='),
-						alternatives(
-							token_p() >> &parameter_t::second,
-							quoted_string_p() >> &parameter_t::second
-						)
-					) >> to_container()
-				)
-			) >> &media_type_value_t::parameters
-		);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief An attempt to parse media-type value.
@@ -126,9 +97,7 @@ struct media_type_value_t
 	[[nodiscard]]
 	static expected_t< media_type_value_t, restinio::easy_parser::parse_error_t >
 	try_parse( string_view_t what )
-	{
-		return restinio::easy_parser::try_parse( what, make_default_parser() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace http_field_parsers */

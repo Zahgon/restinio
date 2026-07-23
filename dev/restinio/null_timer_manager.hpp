@@ -29,29 +29,27 @@ struct null_timer_manager_t final
 	{
 		// Schedule timeouts check invocation.
 		template <typename... Args >
-		constexpr void schedule( Args &&... ) const noexcept {}
+		constexpr void schedule( Args &&... ) const noexcept { }
 
 		// Cancel timeout guard if any.
-		constexpr void cancel() const noexcept {}
+		constexpr void cancel() const noexcept { }
 	};
 
 	// Create guard for connection.
 	constexpr timer_guard_t
-	create_timer_guard() const noexcept { return timer_guard_t{}; }
+	create_timer_guard() const noexcept { return {}; }
 
 	//! Start/stop timer manager.
 	//! \{
-	constexpr void start() const noexcept {}
-	constexpr void stop() const noexcept {}
+	constexpr void start() const noexcept { }
+	constexpr void stop() const noexcept { }
 	//! \}
 
 	struct factory_t final
 	{
 		auto
 		create( asio_ns::io_context & ) const
-		{
-			return std::make_shared< null_timer_manager_t >();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 	};
 };
 

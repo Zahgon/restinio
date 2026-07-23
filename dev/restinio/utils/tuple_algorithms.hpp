@@ -39,10 +39,7 @@ perform_all_of(
 	Predicate && p,
 	Tuple && t,
 	std::index_sequence<I...> )
-{
-	// Use fold expression after switching to C++17.
-	return (p( std::get<I>(std::forward<Tuple>(t)) ) && ...);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Predicate, typename Tuple, std::size_t... I >
 [[nodiscard]]
@@ -51,10 +48,7 @@ perform_any_of(
 	Predicate && p,
 	Tuple && t,
 	std::index_sequence<I...> )
-{
-	// Use fold expression after switching to C++17.
-	return (p( std::get<I>(std::forward<Tuple>(t)) ) || ...);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace impl */
 
@@ -65,12 +59,7 @@ template< typename Tuple, typename Predicate >
 [[nodiscard]]
 bool
 all_of( Tuple && tuple, Predicate && predicate )
-{
-	return impl::perform_all_of(
-			std::forward<Predicate>(predicate),
-			std::forward<Tuple>(tuple),
-			typename impl::index_sequence_for_tuple<std::decay_t<Tuple>>{} );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // any_of
@@ -79,12 +68,7 @@ template< typename Tuple, typename Predicate >
 [[nodiscard]]
 bool
 any_of( Tuple && tuple, Predicate && predicate )
-{
-	return impl::perform_any_of(
-			std::forward<Predicate>(predicate),
-			std::forward<Tuple>(tuple),
-			typename impl::index_sequence_for_tuple<std::decay_t<Tuple>>{} );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace tuple_algorithms */
 

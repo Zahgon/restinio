@@ -28,27 +28,12 @@ namespace hfp_impl = restinio::http_field_parsers::impl;
 [[nodiscard]]
 inline auto
 make_language_tag_p()
-{
-	return produce<std::string>(
-			repeat(1u, 8u, alpha_symbol_p() >> to_container()),
-			repeat(0u, N,
-					symbol_p('-') >> to_container(),
-					repeat(1u, 8u, alphanum_symbol_p() >> to_container())
-			)
-	);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 [[nodiscard]]
 inline auto
 make_language_range_p()
-{
-	return produce<std::string>(
-			alternatives(
-					symbol_p('*') >> to_container(),
-					make_language_tag_p() >> as_result()
-			)
-	);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace accept_language_details */
 
@@ -93,18 +78,7 @@ struct accept_language_value_t
 	[[nodiscard]]
 	static auto
 	make_parser()
-	{
-		using namespace accept_language_details;
-
-		return produce< accept_language_value_t >(
-			non_empty_comma_separated_list_p< item_container_t >(
-				produce< item_t >(
-					make_language_range_p() >> &item_t::language_range,
-					maybe( weight_p() >> &item_t::weight )
-				)
-			) >> &accept_language_value_t::languages
-		);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief An attempt to parse Accept-Language HTTP-field.
@@ -114,9 +88,7 @@ struct accept_language_value_t
 	[[nodiscard]]
 	static expected_t< accept_language_value_t, restinio::easy_parser::parse_error_t >
 	try_parse( string_view_t what )
-	{
-		return restinio::easy_parser::try_parse( what, make_parser() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace http_field_parsers */

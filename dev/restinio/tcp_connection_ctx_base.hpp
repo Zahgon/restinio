@@ -30,12 +30,12 @@ class tcp_connection_ctx_base_t
 	public:
 		tcp_connection_ctx_base_t(connection_id_t id )
 			:	m_connection_id{ id }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		virtual ~tcp_connection_ctx_base_t() = default;
 
 		//! Get connection id.
-		connection_id_t connection_id() const noexcept { return m_connection_id; }
+		connection_id_t connection_id() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Check timeouts for all activities.
 		virtual void
@@ -49,9 +49,7 @@ class tcp_connection_ctx_base_t
 		template < typename Derived >
 		std::shared_ptr< Derived >
 		shared_from_concrete()
-		{
-			return std::static_pointer_cast< Derived >( shared_from_this() );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Id of a connection.

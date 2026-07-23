@@ -77,17 +77,17 @@ public:
 		:	m_started_at{ started_at }
 		,	m_size{ size }
 		,	m_ext_params{ std::move( ext_params ) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the starting offset of chunk.
 	[[nodiscard]]
 	std::size_t
-	started_at() const noexcept { return m_started_at; }
+	started_at() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the size of chunk.
 	[[nodiscard]]
 	std::size_t
-	size() const noexcept { return m_size; }
+	size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Extract the chunk value from the whole body.
 	/*!
@@ -99,9 +99,7 @@ public:
 	[[nodiscard]]
 	string_view_t
 	make_string_view_nonchecked( string_view_t full_body ) const noexcept
-	{
-		return full_body.substr( m_started_at, m_size );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Extract the chunk value from the whole body.
 	/*!
@@ -112,23 +110,7 @@ public:
 	[[nodiscard]]
 	string_view_t
 	make_string_view( string_view_t full_body ) const
-	{
-		if( m_started_at >= full_body.size() ||
-				m_started_at + m_size > full_body.size() )
-		{
-			throw exception_t{
-				fmt::format(
-						RESTINIO_FMT_FORMAT_STRING(
-							"unable to make a chunk (started_at:{}, size: {}) "
-							"from a body with length:{}" ),
-						m_started_at,
-						m_size,
-						full_body.size() )
-			};
-		}
-
-		return make_string_view_nonchecked( full_body );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/**
 	 * @brief Get a list of chunk extension's params.
@@ -174,9 +156,7 @@ public:
 	 */
 	[[nodiscard]] nullable_pointer_t< const chunk_ext_params_t >
 	ext_params() const noexcept
-	{
-		return m_ext_params.get();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 namespace impl
@@ -234,7 +214,7 @@ public:
 	chunked_input_info_t(
 		impl::chunked_input_info_block_t info )
 		:	m_info{ std::move(info) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the count of chunks.
 	/*!
@@ -242,7 +222,7 @@ public:
 	 */
 	[[nodiscard]]
 	std::size_t
-	chunk_count() const noexcept { return m_info.m_chunks.size(); }
+	chunk_count() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get reference to the description of a chunk by index.
 	/*!
@@ -253,9 +233,7 @@ public:
 	[[nodiscard]]
 	const chunk_info_t &
 	chunk_at_nochecked( std::size_t index ) const noexcept
-	{
-		return m_info.m_chunks[ index ];
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get reference to the description of a chunk by index.
 	/*!
@@ -264,9 +242,7 @@ public:
 	[[nodiscard]]
 	const chunk_info_t &
 	chunk_at( std::size_t index ) const
-	{
-		return m_info.m_chunks.at( index );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get access to the container with description of chunks.
 	/*!
@@ -278,9 +254,7 @@ public:
 	[[nodiscard]]
 	const auto &
 	chunks() const noexcept
-	{
-		return m_info.m_chunks;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get access to the container with trailing fields.
 	/*!
@@ -291,9 +265,7 @@ public:
 	[[nodiscard]]
 	const http_header_fields_t &
 	trailing_fields() const noexcept
-	{
-		return m_info.m_trailing_fields;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //

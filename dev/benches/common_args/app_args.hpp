@@ -21,36 +21,6 @@ struct app_args_t
 
 	static app_args_t
 	parse( int argc, const char * argv[] )
-	{
-		app_args_t result;
-
-		using namespace restinio_helpers;
-
-		process_cmd_line_args( argc, argv, result,
-				cmd_line_arg_t{
-						result.m_address,
-						"-a", "--address",
-						"address to listen (default: {})"
-					},
-				cmd_line_arg_t{
-						result.m_port,
-						"-p", "--port",
-						"port to listen (default: {})"
-					},
-				cmd_line_arg_t{
-						result.m_pool_size,
-						"-n", "--pool-size",
-						"size of a thread pool to run server (default: {})"
-					},
-				cmd_line_arg_t{
-						result.m_max_parallel_connections,
-						"-m", "--max-parallel-connections",
-						"max count of parallel connections. "
-						"Zero means that connection count limits is not used. "
-						"(default: {})"
-					} );
-
-		return result;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 

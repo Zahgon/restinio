@@ -26,11 +26,11 @@ namespace restinio
  */
 struct null_mutex_t
 {
-	constexpr void lock() const noexcept {}
+	constexpr void lock() const noexcept { }
 
-	constexpr bool try_lock() const noexcept { return true; }
+	constexpr bool try_lock() const noexcept { return {}; }
 
-	constexpr void unlock() const noexcept {}
+	constexpr void unlock() const noexcept { }
 };
 
 } /* namespace restinio */

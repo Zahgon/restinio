@@ -150,29 +150,7 @@ template< typename T >
 [[nodiscard]]
 auto
 make_byte_range_spec_parser()
-{
-	return produce< byte_range_spec_t<T> >(
-			alternatives(
-				produce< double_ended_range_t<T> >(
-						non_negative_decimal_number_p<T>()
-								>> &double_ended_range_t<T>::first,
-						symbol('-'),
-						non_negative_decimal_number_p<T>()
-								>> &double_ended_range_t<T>::last
-				) >> as_result(),
-				produce< open_ended_range_t<T> >(
-						non_negative_decimal_number_p<T>()
-								>> &open_ended_range_t<T>::first,
-						symbol('-')
-				) >> as_result(),
-				produce< suffix_length_t<T> >(
-						symbol('-'),
-						non_negative_decimal_number_p<T>()
-								>> &suffix_length_t<T>::length
-				) >> as_result()
-			)
-	);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Factory for a parser of 'bytes=' prefix.
@@ -182,9 +160,7 @@ make_byte_range_spec_parser()
 [[nodiscard]]
 inline auto
 make_bytes_prefix_parser()
-{
-	return sequence( exact( "bytes" ), symbol('=') );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Factory for creation of a parser for byte_ranges_specifier values.
@@ -209,17 +185,7 @@ template< typename T >
 [[nodiscard]]
 auto
 make_byte_ranges_specifier_parser()
-{
-	return produce< byte_ranges_specifier_t<T> >(
-			make_bytes_prefix_parser(),
-			force_only_this_alternative(
-				non_empty_comma_separated_list_p<
-								std::vector< byte_range_spec_t<T> > >(
-						make_byte_range_spec_parser<T>()
-				) >> &byte_ranges_specifier_t<T>::ranges
-			)
-	);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Factory for creation of a parser for other_ranges_specifier values.
@@ -237,17 +203,7 @@ other-range-set = 1*VCHAR
 [[nodiscard]]
 inline auto
 make_other_ranges_specifier_parser()
-{
-	return produce< other_ranges_specifier_t >(
-			token_p() >> &other_ranges_specifier_t::range_unit,
-			symbol('='),
-			force_only_this_alternative(
-				produce< std::string >(
-					repeat( 1u, N, vchar_symbol_p() >> to_container() )
-				) >> &other_ranges_specifier_t::range_set
-			)
-		);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace range_details */
 
@@ -451,18 +407,7 @@ struct range_value_t
 	[[nodiscard]]
 	static auto
 	make_parser()
-	{
-		using namespace range_details;
-
-		return produce< range_value_t >(
-				alternatives(
-						make_byte_ranges_specifier_parser<T>() >>
-								&range_value_t::value,
-						make_other_ranges_specifier_parser() >>
-								&range_value_t::value
-				)
-		);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief An attempt to parse Range HTTP-field.
@@ -472,9 +417,7 @@ struct range_value_t
 	[[nodiscard]]
 	static expected_t< range_value_t, restinio::easy_parser::parse_error_t >
 	try_parse( string_view_t what )
-	{
-		return restinio::easy_parser::try_parse( what, make_parser() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace http_field_parsers */

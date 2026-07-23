@@ -49,7 +49,7 @@ public:
 	accepted_t(
 		tls_socket_t * tls_socket )
 		:	m_tls_socket{ tls_socket }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Checks if the accepted connection is a TLS-connection.
@@ -59,7 +59,7 @@ public:
 	 */
 	[[nodiscard]]
 	bool
-	is_tls_connection() const noexcept { return nullptr != m_tls_socket; }
+	is_tls_connection() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Calls the specified lambda-function if the accepted
@@ -233,17 +233,17 @@ public :
 		:	m_conn_id{ conn_id }
 		,	m_remote_endpoint{ remote_endpoint }
 		,	m_cause{ cause }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the connection id.
 	[[nodiscard]]
 	connection_id_t
-	connection_id() const noexcept { return m_conn_id; }
+	connection_id() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the remote endpoint for the connection.
 	[[nodiscard]]
 	endpoint_t
-	remote_endpoint() const noexcept { return m_remote_endpoint; }
+	remote_endpoint() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the cause for the notification.
 	/*!
@@ -253,7 +253,7 @@ public :
 	 */
 	[[nodiscard]]
 	cause_t
-	cause() const noexcept { return m_cause; }
+	cause() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!

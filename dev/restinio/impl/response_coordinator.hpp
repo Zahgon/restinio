@@ -41,101 +41,45 @@ class response_context_t
 		//! Access write-groups container (used in unit tests)
 		friend write_groups_container_t &
 		utest_access( response_context_t & ctx )
-		{
-			return ctx.m_write_groups;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Reinitialize context.
 		void
 		reinit(
 			//! New request id.
 			request_id_t request_id ) noexcept
-		{
-			m_request_id = request_id;
-			m_response_output_flags =
-				response_output_flags_t{
-					response_parts_attr_t::not_final_parts,
-					response_connection_attr_t::connection_keepalive };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Put write group to data queue.
 		void
 		enqueue_group( write_group_t wg )
-		{
-			// There is at least one group.
-			// So we check if this group can be merged with existing (the last one).
-			if( !m_write_groups.empty() &&
-				!m_write_groups.back().has_after_write_notificator() &&
-				std::size_t{ 0 } == wg.status_line_size() )
-			{
-				m_write_groups.back().merge( std::move( wg ) );
-			}
-			else
-			{
-				m_write_groups.emplace_back( std::move( wg ) );
-			}
-
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Is context empty.
-		bool empty() const noexcept { return m_write_groups.empty(); }
+		bool empty() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Extract write group from data queue.
 		write_group_t
 		dequeue_group() noexcept
-		{
-			assert( !m_write_groups.empty() );
-
-			// Move constructor for write_group_t shouldn't throw.
-			RESTINIO_STATIC_ASSERT_NOEXCEPT(
-					write_group_t{ std::declval<write_group_t>() } );
-
-			write_group_t result{ std::move( m_write_groups.front() ) };
-
-			// Some STL implementation can have std::vector::erase that
-			// doesn't throw. So we use a kind of static if to select
-			// an appropriate behaviour.
-			if constexpr( noexcept(m_write_groups.erase(m_write_groups.begin())) )
-			{
-				// This is for the case when std::vector::erase doesn't throw.
-				m_write_groups.erase( m_write_groups.begin() );
-			}
-			else
-			{
-				// This is for the case when std::vector::erase does throw.
-				restinio::utils::suppress_exceptions_quietly( [this] {
-						m_write_groups.erase( m_write_groups.begin() );
-				} );
-			}
-
-			return result;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get id of associated request.
-		auto request_id() const noexcept { return m_request_id; }
+		auto request_id() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get flags of corrent response data flow.
 		void
 		response_output_flags( response_output_flags_t flags ) noexcept
-		{
-			m_response_output_flags = flags;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get flags of corrent response data flow.
 		auto
 		response_output_flags() const noexcept
-		{
-			return m_response_output_flags;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Is response data of a given request is complete.
 		bool
 		is_complete() const noexcept
-		{
-			return m_write_groups.empty() &&
-				response_parts_attr_t::final_parts ==
-					m_response_output_flags.m_response_parts;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		request_id_t m_request_id{ 0 };
@@ -159,86 +103,42 @@ class response_context_table_t
 {
 	public:
 		response_context_table_t( std::size_t max_elements_count )
-		{
-			m_contexts.resize( max_elements_count );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! If table is empty.
 		bool
 		empty() const noexcept
-		{
-			return !m_elements_exists;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! If table is full.
 		bool
 		is_full() const noexcept
-		{
-			return m_contexts.size() == m_elements_exists;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get first context.
 		response_context_t &
 		front() noexcept
-		{
-			return m_contexts[ m_first_element_index ];
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get last context.
 		response_context_t &
 		back() noexcept
-		{
-			return m_contexts[
-				(m_first_element_index + (m_elements_exists - 1) ) %
-					m_contexts.size() ];
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get context of specified request.
 		response_context_t *
 		get_by_req_id( request_id_t req_id ) noexcept
-		{
-			if( empty() ||
-				req_id < front().request_id() ||
-				req_id > back().request_id() )
-			{
-				return nullptr;
-			}
-
-			return &m_contexts[ get_real_index( req_id ) ];
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Insert new context into queue.
 		void
 		push_response_context( request_id_t req_id )
-		{
-			if( is_full() )
-				throw exception_t{
-					"unable to insert context because "
-					"response_context_table is full" };
-
-			auto & ctx =
-				m_contexts[
-						// Current next.
-						( m_first_element_index + m_elements_exists ) % m_contexts.size()
-					];
-
-				ctx.reinit( req_id );
-
-			// 1 more element added.
-			++m_elements_exists;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Remove the first context from queue.
 		void
 		pop_response_context()
-		{
-			if( empty() )
-				throw exception_t{
-					"unable to pop context because "
-					"response_context_table is empty" };
-
-			pop_response_context_nonchecked();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Remove the first context from queue with the check for
 		//! emptiness of the queue.
@@ -252,24 +152,12 @@ class response_context_table_t
 		 */
 		void
 		pop_response_context_nonchecked() noexcept
-		{
-			--m_elements_exists;
-			++m_first_element_index;
-			if( m_contexts.size() == m_first_element_index )
-			{
-				m_first_element_index = std::size_t{0};
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		std::size_t
 		get_real_index( request_id_t req_id ) noexcept
-		{
-			const auto distance_from_first =
-				req_id - front().request_id();
-
-			return ( m_first_element_index + distance_from_first ) % m_contexts.size();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		std::vector< response_context_t > m_contexts;
 		std::size_t m_first_element_index{0};
@@ -294,32 +182,26 @@ class response_coordinator_t
 			//! Maximum count of requests to keep track of.
 			std::size_t max_req_count )
 			:	m_context_table{ max_req_count }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/** @name Response coordinator state.
 		 * @brief Various state flags.
 		*/
 		///@{
-		bool closed() const noexcept { return m_connection_closed_response_occured; }
-		bool empty() const noexcept { return m_context_table.empty(); }
-		bool is_full() const noexcept { return m_context_table.is_full(); }
+		bool closed() const noexcept { __builtin_trap() /* STUB: not implemented */; }
+		bool empty() const noexcept { __builtin_trap() /* STUB: not implemented */; }
+		bool is_full() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		//! Check if it is possible to accept more requests.
 		bool
 		is_able_to_get_more_messages() const noexcept
-		{
-			return !closed() && !is_full();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Create a new request and reserve context for its response.
 		request_id_t
 		register_new_request()
-		{
-			m_context_table.push_response_context( m_request_id_counter );
-
-			return m_request_id_counter++;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Add outgoing data for specified request.
 		void
@@ -330,38 +212,7 @@ class response_coordinator_t
 			response_output_flags_t response_output_flags,
 			//! The parts of response.
 			write_group_t wg )
-		{
-			// Nothing to do if already closed response emitted.
-			if( closed() )
-				throw exception_t{
-					"unable to append response parts, "
-					"response coordinator is closed" };
-
-			auto * ctx = m_context_table.get_by_req_id( req_id );
-
-			if( nullptr == ctx )
-			{
-				// Request is unknown...
-				throw exception_t{
-					fmt::format(
-						RESTINIO_FMT_FORMAT_STRING(
-							"no context associated with request {}" ),
-						req_id ) };
-			}
-
-			if( response_parts_attr_t::final_parts ==
-				ctx->response_output_flags().m_response_parts )
-			{
-				// Request is already completed...
-				throw exception_t{
-					"unable to append response, "
-					"it marked as complete" };
-			}
-
-			ctx->response_output_flags( response_output_flags );
-
-			ctx->enqueue_group( std::move( wg ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Extract a portion of data available for write.
 		/*!
@@ -372,41 +223,7 @@ class response_coordinator_t
 		*/
 		std::optional< std::pair< write_group_t, request_id_t > >
 		pop_ready_buffers()
-		{
-			if( closed() )
-				throw exception_t{
-					"unable to prepare output buffers, "
-					"response coordinator is closed" };
-
-			std::optional< std::pair< write_group_t, request_id_t > > result;
-
-			// Check for custom write operation.
-			if( !m_context_table.empty() )
-			{
-				auto & current_ctx = m_context_table.front();
-
-				if( !current_ctx.empty() )
-				{
-					result =
-						std::make_pair(
-							current_ctx.dequeue_group(),
-							current_ctx.request_id() );
-
-					if( current_ctx.is_complete() )
-					{
-						m_connection_closed_response_occured =
-							( response_parts_attr_t::final_parts ==
-								current_ctx.response_output_flags().m_response_parts )
-							&&( response_connection_attr_t::connection_close ==
-								current_ctx.response_output_flags().m_response_connection );
-
-						m_context_table.pop_response_context();
-					}
-				}
-			}
-
-			return result;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Remove all contexts.
 		/*!
@@ -417,34 +234,7 @@ class response_coordinator_t
 		*/
 		void
 		reset() noexcept
-		{
-			RESTINIO_STATIC_ASSERT_NOEXCEPT(m_context_table.empty());
-			RESTINIO_STATIC_ASSERT_NOEXCEPT(
-					m_context_table.pop_response_context_nonchecked());
-			RESTINIO_STATIC_ASSERT_NOEXCEPT(m_context_table.front());
-			RESTINIO_STATIC_ASSERT_NOEXCEPT(m_context_table.front().dequeue_group());
-                                        
-			RESTINIO_STATIC_ASSERT_NOEXCEPT(make_asio_compaible_error(
-					asio_convertible_error_t::write_was_not_executed));
-
-			for(; !m_context_table.empty();
-				m_context_table.pop_response_context_nonchecked() )
-			{
-				const auto ec =
-					make_asio_compaible_error(
-						asio_convertible_error_t::write_was_not_executed );
-
-				auto & current_ctx = m_context_table.front();
-				while( !current_ctx.empty() )
-				{
-					auto wg = current_ctx.dequeue_group();
-
-					restinio::utils::suppress_exceptions_quietly( [&] {
-							wg.invoke_after_write_notificator_if_exists( ec );
-						} );
-				}
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Counter for asigining id to new requests.

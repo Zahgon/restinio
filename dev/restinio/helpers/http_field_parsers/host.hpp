@@ -46,15 +46,7 @@ struct unreserved_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return hfp_impl::is_alpha(actual)
-				|| hfp_impl::is_digit(actual)
-				|| '-' == actual
-				|| '.' == actual
-				|| '_' == actual
-				|| '~' == actual
-				;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -70,9 +62,7 @@ struct unreserved_predicate_t
 [[nodiscard]]
 inline auto
 unreserved_symbol_p()
-{
-	return ep_impl::symbol_producer_template_t< unreserved_predicate_t >{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // sub_delims_predicate_t
@@ -90,20 +80,7 @@ struct sub_delims_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return '!' == actual
-				|| '$' == actual
-				|| '&' == actual
-				|| '\'' == actual
-				|| '(' == actual
-				|| ')' == actual
-				|| '*' == actual
-				|| '+' == actual
-				|| ',' == actual
-				|| ';' == actual
-				|| '=' == actual
-				;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -119,9 +96,7 @@ struct sub_delims_predicate_t
 [[nodiscard]]
 inline auto
 sub_delims_symbol_p()
-{
-	return ep_impl::symbol_producer_template_t< sub_delims_predicate_t >{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // ipv4_address_producer
@@ -147,42 +122,7 @@ dec-octet     = DIGIT                 ; 0-9
 [[nodiscard]]
 inline auto
 ipv4_address_p()
-{
-	const auto dec_octet = produce< std::string >(
-			alternatives(
-				sequence(
-					symbol_p('2') >> to_container(),
-					symbol_p('5') >> to_container(),
-					symbol_from_range_p('0', '5') >> to_container()
-				),
-				sequence(
-					symbol_p('2') >> to_container(),
-					symbol_from_range_p('0', '4') >> to_container(),
-					digit_p() >> to_container()
-				),
-				sequence(
-					symbol_p('1') >> to_container(),
-					digit_p() >> to_container(),
-					digit_p() >> to_container()
-				),
-				sequence(
-					symbol_from_range_p('1', '9') >> to_container(),
-					digit_p() >> to_container()
-				),
-				digit_p() >> to_container()
-			)
-		);
-
-	return produce< std::string >(
-			dec_octet >> to_container(),
-			symbol_p('.') >> to_container(),
-			dec_octet >> to_container(),
-			symbol_p('.') >> to_container(),
-			dec_octet >> to_container(),
-			symbol_p('.') >> to_container(),
-			dec_octet >> to_container()
-		);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //FIXME: maybe this should be a part of easy_parser?
 #if 0
@@ -190,17 +130,13 @@ struct debug_printer : public ep_impl::clause_tag
 {
 	std::string m_tag;
 
-	debug_printer( std::string v ) noexcept : m_tag{ std::move(v) } {}
+	debug_printer( std::string v ) noexcept : m_tag{ std::move(v) } { __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type >
 	[[nodiscard]]
 	std::optional< parse_error_t >
 	try_process( ep_impl::source_t & from, Target_Type & /*target*/ )
-	{
-		std::cout << "*** debug_print: " << m_tag << std::endl;
-
-		return std::nullopt;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 #endif
 
@@ -233,99 +169,7 @@ struct debug_printer : public ep_impl::clause_tag
 [[nodiscard]]
 inline auto
 ipv6_address_p()
-{
-	const auto h16 = produce< std::string >(
-			repeat( 1u, 4u, hexdigit_p() >> to_container() )
-		);
-	const auto h16_with_colon = sequence(
-			h16 >> to_container(),
-			symbol_p(':') >> to_container(),
-			not_clause( symbol(':') )
-		);
-	const auto ls32 = produce< std::string >(
-			alternatives(
-				sequence(
-					h16 >> to_container(),
-					symbol_p(':') >> to_container(),
-					h16 >> to_container()
-				),
-				ipv4_address_p() >> as_result()
-			)
-		);
-	const auto double_colon =
-		exact_p( "::" ) >> just( std::string{ "::" } ) >> to_container()
-		;
-
-	return produce< std::string >(
-			alternatives(
-				sequence(
-					repeat( 6u, 6u, h16_with_colon ),
-					ls32 >> to_container()
-				),
-				sequence(
-					double_colon,
-					repeat( 5u, 5u, h16_with_colon ),
-					ls32 >> to_container()
-				),
-				sequence(
-					maybe( h16 >> to_container() ),
-					double_colon,
-					repeat( 4u, 4u, h16_with_colon ),
-					ls32 >> to_container()
-				),
-				sequence(
-					maybe(
-						repeat( 0u, 1u, h16_with_colon ),
-						h16 >> to_container()
-					),
-					double_colon,
-					repeat( 3u, 3u, h16_with_colon ),
-					ls32 >> to_container()
-				),
-				sequence(
-					maybe(
-						repeat( 0u, 2u, h16_with_colon ),
-						h16 >> to_container()
-					),
-					double_colon,
-					repeat( 2u, 2u, h16_with_colon ),
-					ls32 >> to_container()
-				),
-				sequence(
-					maybe(
-						repeat( 0u, 3u, h16_with_colon ),
-						h16 >> to_container()
-					),
-					double_colon,
-					h16_with_colon,
-					ls32 >> to_container()
-				),
-				sequence(
-					maybe(
-						repeat( 0u, 4u, h16_with_colon ),
-						h16 >> to_container()
-					),
-					double_colon,
-					ls32 >> to_container()
-				),
-				sequence(
-					maybe(
-						repeat( 0u, 5u, h16_with_colon ),
-						h16 >> to_container()
-					),
-					double_colon,
-					h16 >> to_container()
-				),
-				sequence(
-					maybe(
-						repeat( 0u, 6u, h16_with_colon ),
-						h16 >> to_container()
-					),
-					double_colon
-				)
-			)
-		);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // reg_name_producer
@@ -351,18 +195,7 @@ reg-name      = 1*( unreserved / pct-encoded / sub-delims )
 [[nodiscard]]
 inline auto
 reg_name_p()
-{
-	return produce< std::string >(
-			repeat( 1, N,
-				alternatives(
-					unreserved_symbol_p() >> to_container(),
-					hfp_details::pct_encoded_symbols_p()
-							>> hfp_details::pct_encoded_symbols_consumer_t{},
-					sub_delims_symbol_p() >> to_container()
-				)
-			)
-		);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace host_details */
 
@@ -391,32 +224,24 @@ struct raw_host_value_t
 		std::string v;
 
 		reg_name_t() = default;
-		explicit reg_name_t( std::string val ) noexcept : v{ std::move(val) } {}
+		explicit reg_name_t( std::string val ) noexcept : v{ std::move(val) } { __builtin_trap() /* STUB: not implemented */; }
 
 		friend bool
 		operator==( const reg_name_t & a, const reg_name_t & b ) noexcept
-		{
-			return a.v == b.v;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		friend bool
 		operator!=( const reg_name_t & a, const reg_name_t & b ) noexcept
-		{
-			return a.v != b.v;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		friend bool
 		operator<( const reg_name_t & a, const reg_name_t & b ) noexcept
-		{
-			return a.v < b.v;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		[[nodiscard]]
 		static reg_name_t
 		from_string( std::string v ) noexcept
-		{
-			return reg_name_t{ std::move(v) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 	};
 
 	struct ipv4_address_t
@@ -424,32 +249,24 @@ struct raw_host_value_t
 		std::string v;
 
 		ipv4_address_t() = default;
-		explicit ipv4_address_t( std::string val ) noexcept : v{ std::move(val) } {}
+		explicit ipv4_address_t( std::string val ) noexcept : v{ std::move(val) } { __builtin_trap() /* STUB: not implemented */; }
 
 		friend bool
 		operator==( const ipv4_address_t & a, const ipv4_address_t & b ) noexcept
-		{
-			return a.v == b.v;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		friend bool
 		operator!=( const ipv4_address_t & a, const ipv4_address_t & b ) noexcept
-		{
-			return a.v != b.v;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		friend bool
 		operator<( const ipv4_address_t & a, const ipv4_address_t & b ) noexcept
-		{
-			return a.v < b.v;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		[[nodiscard]]
 		static ipv4_address_t
 		from_string( std::string v ) noexcept
-		{
-			return ipv4_address_t{ std::move(v) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 	};
 
 	struct ipv6_address_t
@@ -457,32 +274,24 @@ struct raw_host_value_t
 		std::string v;
 
 		ipv6_address_t() = default;
-		explicit ipv6_address_t( std::string val ) noexcept : v{ std::move(val) } {}
+		explicit ipv6_address_t( std::string val ) noexcept : v{ std::move(val) } { __builtin_trap() /* STUB: not implemented */; }
 
 		friend bool
 		operator==( const ipv6_address_t & a, const ipv6_address_t & b ) noexcept
-		{
-			return a.v == b.v;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		friend bool
 		operator!=( const ipv6_address_t & a, const ipv6_address_t & b ) noexcept
-		{
-			return a.v != b.v;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		friend bool
 		operator<( const ipv6_address_t & a, const ipv6_address_t & b ) noexcept
-		{
-			return a.v < b.v;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		[[nodiscard]]
 		static ipv6_address_t
 		from_string( std::string v ) noexcept
-		{
-			return ipv6_address_t{ std::move(v) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 	};
 
 	using host_value_t = std::variant< reg_name_t, ipv4_address_t, ipv6_address_t >;
@@ -503,42 +312,7 @@ struct raw_host_value_t
 	[[nodiscard]]
 	static auto
 	make_parser()
-	{
-		using namespace host_details;
-
-		return produce< raw_host_value_t >(
-			produce< host_value_t >(
-				alternatives(
-
-					produce< ipv6_address_t >(
-						symbol('['),
-						ipv6_address_p()
-								>> to_lower()
-								>> convert( ipv6_address_t::from_string )
-								>> as_result(),
-						symbol(']')
-					) >> as_result(),
-
-					produce< ipv4_address_t >(
-						ipv4_address_p()
-								>> convert( ipv4_address_t::from_string )
-								>> as_result()
-					) >> as_result(),
-
-					produce< reg_name_t >(
-						reg_name_p() >> to_lower()
-								>> convert( reg_name_t::from_string )
-								>> as_result()
-					) >> as_result()
-				)
-			) >> &raw_host_value_t::host,
-			maybe(
-				symbol(':'),
-				non_negative_decimal_number_p< std::uint16_t >()
-					>> &raw_host_value_t::port
-			)
-		);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief An attempt to parse Host HTTP-field.
@@ -548,41 +322,12 @@ struct raw_host_value_t
 	[[nodiscard]]
 	static expected_t< raw_host_value_t, restinio::easy_parser::parse_error_t >
 	try_parse( string_view_t what )
-	{
-		return restinio::easy_parser::try_parse( what, make_parser() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 inline std::ostream &
 operator<<( std::ostream & to, const raw_host_value_t & rhv )
-{
-	struct host_dumper_t
-	{
-		std::ostream & m_to;
-
-		void operator()( const raw_host_value_t::reg_name_t & n ) const
-		{
-			m_to << n.v;
-		}
-
-		void operator()( const raw_host_value_t::ipv4_address_t & n ) const
-		{
-			m_to << n.v;
-		}
-
-		void operator()( const raw_host_value_t::ipv6_address_t & n ) const
-		{
-			m_to << '[' << n.v << ']';
-		}
-	};
-
-	visit( host_dumper_t{ to }, rhv.host );
-
-	if( rhv.port )
-		to << ':' << *(rhv.port) << std::endl;
-
-	return to;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace http_field_parsers */
 

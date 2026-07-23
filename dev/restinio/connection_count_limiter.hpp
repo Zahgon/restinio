@@ -167,9 +167,7 @@ class actual_limiter_t
 	[[nodiscard]]
 	bool
 	has_free_slots() const noexcept
-	{
-		return (m_active_accepts + m_connections) < m_max_parallel_connections;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 public:
 	actual_limiter_t(
@@ -178,54 +176,20 @@ public:
 		max_active_accepts_t max_pending_indexes )
 		:	m_acceptor{ acceptor }
 		,	m_max_parallel_connections{ max_parallel_connections.value() }
-	{
-		m_pending_indexes.reserve( max_pending_indexes.value() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	actual_limiter_t( const actual_limiter_t & ) = delete;
 	actual_limiter_t( actual_limiter_t && ) = delete;
 
 	void
 	increment_parallel_connections() noexcept
-	{
-		std::lock_guard< Mutex_Type > lock{ m_lock };
-
-		// Expects that m_active_accepts is always greater than 0.
-		--m_active_accepts;
-
-		++m_connections;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	// Note: this method is noexcept because it can be called from
 	// destructors.
 	void
 	decrement_parallel_connections() noexcept
-	{
-		// Decrement active connections under acquired lock.
-		// If the count of connections drops below the limit and
-		// there are some pending indexes then one of them will
-		// be returned (wrapped into an optional).
-		auto index_to_activate = [this]() -> std::optional<std::size_t> {
-			std::lock_guard< Mutex_Type > lock{ m_lock };
-
-			// Expects that m_connections is always greater than 0.
-			--m_connections;
-
-			if( has_free_slots() && !m_pending_indexes.empty() )
-			{
-				std::size_t pending_index = m_pending_indexes.back();
-				m_pending_indexes.pop_back();
-				return pending_index;
-			}
-			else
-				return std::nullopt;
-		}();
-
-		if( index_to_activate )
-		{
-			m_acceptor->schedule_next_accept_attempt( *index_to_activate );
-		}
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * This method either calls acceptor_callback_iface_t::call_accept_now() (in
@@ -234,29 +198,7 @@ public:
 	 */
 	void
 	accept_next( std::size_t index ) noexcept
-	{
-		// Perform all operations under acquired lock.
-		// The result is a flag that tells can accept() be called right now.
-		const bool accept_now = [this, index]() -> bool {
-			std::lock_guard< Mutex_Type > lock{ m_lock };
-
-			if( has_free_slots() )
-			{
-				++m_active_accepts;
-				return true;
-			}
-			else
-			{
-				m_pending_indexes.push_back( index );
-				return false;
-			}
-		}();
-
-		if( accept_now )
-		{
-			m_acceptor->call_accept_now( index );
-		}
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace impl */
@@ -277,14 +219,13 @@ public:
 		max_parallel_connections_t /*max_parallel_connections*/,
 		max_active_accepts_t /*max_pending_indexes*/ )
 		:	m_acceptor{ acceptor }
-	{
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	void
-	increment_parallel_connections() noexcept { /* Nothing to do */ }
+	increment_parallel_connections() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	void
-	decrement_parallel_connections() noexcept { /* Nothing to do */ }
+	decrement_parallel_connections() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * Calls acceptor_callback_iface_t::call_accept_now() directly.
@@ -292,9 +233,7 @@ public:
 	 */
 	void
 	accept_next( std::size_t index ) noexcept
-	{
-		m_acceptor->call_accept_now( index );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -379,15 +318,10 @@ public:
 	connection_lifetime_monitor_t(
 		not_null_pointer_t< Count_Manager > manager ) noexcept
 		:	m_manager{ manager }
-	{
-		m_manager->increment_parallel_connections();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	~connection_lifetime_monitor_t()
-	{
-		if( m_manager )
-			m_manager->decrement_parallel_connections();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	connection_lifetime_monitor_t(
 		const connection_lifetime_monitor_t & ) = delete;
@@ -396,25 +330,16 @@ public:
 	swap(
 		connection_lifetime_monitor_t & a,
 		connection_lifetime_monitor_t & b ) noexcept
-	{
-		using std::swap;
-		swap( a.m_manager, b.m_manager );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	connection_lifetime_monitor_t(
 		connection_lifetime_monitor_t && other ) noexcept
 		:	m_manager{ other.m_manager }
-	{
-		other.m_manager = nullptr;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	connection_lifetime_monitor_t &
 	operator=( connection_lifetime_monitor_t && other ) noexcept
-	{
-		connection_lifetime_monitor_t tmp{ std::move(other) };
-		swap( *this, tmp );
-		return *this;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	connection_lifetime_monitor_t &
 	operator=( const connection_lifetime_monitor_t & ) = delete;
@@ -434,7 +359,7 @@ class connection_lifetime_monitor_t< noop_connection_count_limiter_t >
 public:
 	connection_lifetime_monitor_t(
 		not_null_pointer_t< noop_connection_count_limiter_t > ) noexcept
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace connection_count_limits */

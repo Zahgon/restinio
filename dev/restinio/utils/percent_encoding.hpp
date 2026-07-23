@@ -36,16 +36,7 @@ struct restinio_default_unescape_traits
 {
 	static constexpr bool
 	ordinary_char( char c ) noexcept
-	{
-		return
-			( '0' <= c && c <= '9' ) ||
-			( 'a' <= c && c <= 'z' ) ||
-			( 'A' <= c && c <= 'Z' ) ||
-			'-' == c ||
-			'.' == c ||
-			'~' == c ||
-			'_' == c;
-	}
+	{ return {}; }
 };
 
 /*!
@@ -61,16 +52,7 @@ struct x_www_form_urlencoded_unescape_traits
 {
 	static constexpr bool
 	ordinary_char( char c ) noexcept
-	{
-		return
-			( '0' <= c && c <= '9' ) ||
-			( 'a' <= c && c <= 'z' ) ||
-			( 'A' <= c && c <= 'Z' ) ||
-			'*' == c ||
-			'-' == c ||
-			'.' == c ||
-			'_' == c;
-	}
+	{ return {}; }
 };
 
 /*!
@@ -97,16 +79,7 @@ struct relaxed_unescape_traits
 {
 	static bool
 	ordinary_char( char c ) noexcept
-	{
-		return nullptr != std::strchr(
-				" " // Space
-				"ABCDEFGHIJKLMNOPQRSTUVWXYZ" // ALPHA
-				"abcdefghijklmnopqrstuvwxyz"
-				"0123456789" // DIGIT
-				"-._~" // unreserved
-				":/?#[]@" // gen-delims
-				"!$&'()*+,;=", c );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -125,21 +98,7 @@ struct javascript_compatible_unescape_traits
 {
 	static constexpr bool
 	ordinary_char( char c ) noexcept
-	{
-		return
-			( '0' <= c && c <= '9' ) ||
-			( 'a' <= c && c <= 'z' ) ||
-			( 'A' <= c && c <= 'Z' ) ||
-			'-' == c ||
-			'.' == c ||
-			'~' == c ||
-			'_' == c ||
-			'*' == c ||
-			'!' == c ||
-			'\'' == c ||
-			'(' == c ||
-			')' == c;
-	}
+	{ return {}; }
 };
 
 /*!
@@ -165,12 +124,12 @@ public:
 	unescape_percent_encoding_failure_t(
 		std::string description )
 		:	m_description{ std::move(description) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get a reference to the description of the failure.
 	[[nodiscard]]
 	const std::string &
-	description() const noexcept { return m_description; }
+	description() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get out the value of the description of the failure.
 	/*!
@@ -180,7 +139,7 @@ public:
 	 */
 	[[nodiscard]]
 	std::string
-	giveout_description() noexcept { return std::move(m_description); }
+	giveout_description() noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 namespace impl
@@ -188,38 +147,11 @@ namespace impl
 
 inline bool
 is_hexdigit( char c )
-{
-	return
-		( '0' <= c && c <= '9' ) ||
-		( 'a' <= c && c <= 'f' ) ||
-		( 'A' <= c && c <= 'F' );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline char
 extract_escaped_char( char c1,  char c2 )
-{
-	char result;
-
-	if( '0' <= c1 && c1 <= '9' )
-		result = c1 - '0';
-	else
-	{
-		c1 |= 0x20;
-		result = 10 + c1 - 'a';
-	}
-
-	result <<= 4;
-
-	if( '0' <= c2 && c2 <= '9' )
-		result += c2 - '0';
-	else
-	{
-		c2 |= 0x20;
-		result += 10 + c2 - 'a';
-	}
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // do_unescape_percent_encoding
@@ -239,91 +171,7 @@ expected_t<
 do_unescape_percent_encoding(
 	const string_view_t data,
 	Chars_Collector && collector )
-{
-	std::size_t chars_to_handle = data.size();
-	const char * d = data.data();
-
-	utf8_checker_t utf8_checker;
-	bool expect_next_utf8_byte = false;
-
-	const auto current_pos = [&d, &data]() noexcept { return d - data.data(); };
-
-	while( 0 < chars_to_handle )
-	{
-		char c = *d;
-		if( expect_next_utf8_byte && '%' != c )
-			return make_unexpected( unescape_percent_encoding_failure_t{
-					fmt::format(
-							RESTINIO_FMT_FORMAT_STRING(
-								"next byte from UTF-8 sequence expected at {}" ),
-							current_pos() )
-				} );
-
-		if( '%' == c )
-		{
-			if( chars_to_handle >= 3 &&
-				is_hexdigit( d[ 1 ] ) &&
-				is_hexdigit( d[ 2 ] ) )
-			{
-				const auto ch = extract_escaped_char( d[ 1 ], d[ 2 ] );
-				if( !utf8_checker.process_byte( static_cast<std::uint8_t>(ch) ) )
-					return make_unexpected( unescape_percent_encoding_failure_t{
-							fmt::format(
-									RESTINIO_FMT_FORMAT_STRING(
-										"invalid UTF-8 sequence detected at {}" ),
-									current_pos() )
-						} );
-
-				collector( ch );
-				chars_to_handle -= 3;
-				d += 3;
-
-				expect_next_utf8_byte = !utf8_checker.finalized();
-				if( !expect_next_utf8_byte )
-					utf8_checker.reset();
-			}
-			else
-			{
-				return make_unexpected( unescape_percent_encoding_failure_t{
-						fmt::format(
-							RESTINIO_FMT_FORMAT_STRING(
-								"invalid escape sequence at pos {}" ),
-							current_pos() )
-					} );
-			}
-		}
-		else if( '+' == c )
-		{
-			collector( ' ' );
-			--chars_to_handle;
-			++d;
-		}
-		else if( Traits::ordinary_char( c ) )
-		{
-			collector( c );
-			--chars_to_handle;
-			++d;
-		}
-		else
-		{
-			return make_unexpected( unescape_percent_encoding_failure_t{
-					fmt::format(
-						RESTINIO_FMT_FORMAT_STRING(
-							"invalid non-escaped char with code {:#02X} at pos: {}" ),
-						c,
-						current_pos() )
-				} );
-		}
-	}
-
-	if( expect_next_utf8_byte )
-		return make_unexpected( unescape_percent_encoding_failure_t{
-				fmt::format(
-					RESTINIO_FMT_FORMAT_STRING( "unfinished UTF-8 sequence" ) )
-			} );
-
-	return unescape_percent_encoding_success_t{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace impl */
 
@@ -333,53 +181,13 @@ template< typename Traits = restinio_default_unescape_traits >
 [[nodiscard]]
 std::string
 escape_percent_encoding( const string_view_t data )
-{
-	std::string result;
-	const auto escaped_chars_count = static_cast<std::size_t>(
-			std::count_if(
-					data.begin(),
-					data.end(),
-					[]( auto c ){ return !Traits::ordinary_char(c); } ));
-
-	if( 0 == escaped_chars_count )
-	{
-		// No escaped chars.
-		result.assign( data.data(), data.size() );
-	}
-	else
-	{
-		// Having escaped chars.
-		result.reserve( data.size() + 2*escaped_chars_count );
-		for( auto c : data )
-		{
-			if( Traits::ordinary_char( c ) )
-				result += c;
-			else
-			{
-				result += fmt::format( RESTINIO_FMT_FORMAT_STRING( "%{:02X}" ), c );
-			}
-		}
-	}
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Traits = restinio_default_unescape_traits >
 [[nodiscard]]
 std::string
 unescape_percent_encoding( const string_view_t data )
-{
-	std::string result;
-	result.reserve( data.size() );
-
-	auto r = impl::do_unescape_percent_encoding<Traits>(
-			data,
-			[&result]( char ch ) { result += ch; } );
-	if( !r )
-		throw exception_t{ r.error().giveout_description() };
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function for unescaping percent-encoded string.
@@ -397,38 +205,13 @@ template< typename Traits = restinio_default_unescape_traits >
 [[nodiscard]]
 expected_t< std::string, unescape_percent_encoding_failure_t >
 try_unescape_percent_encoding( const string_view_t data )
-{
-	std::string result;
-	result.reserve( data.size() );
-
-	auto r = impl::do_unescape_percent_encoding<Traits>(
-			data,
-			[&result]( char ch ) { result += ch; } );
-	if( !r )
-		return make_unexpected( std::move(r.error()) );
-
-	return std::move(result);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Traits = restinio_default_unescape_traits >
 [[nodiscard]]
 std::size_t
 inplace_unescape_percent_encoding( char * data, std::size_t size )
-{
-	std::size_t result_size = 0u;
-	char * dest = data;
-
-	auto r = impl::do_unescape_percent_encoding<Traits>(
-			string_view_t{ data, size },
-			[&result_size, &dest]( char ch ) {
-				*dest++ = ch;
-				++result_size;
-			} );
-	if( !r )
-		throw exception_t{ r.error().giveout_description() };
-
-	return result_size;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function for unescaping percent-encoded string inplace.
@@ -446,21 +229,7 @@ template< typename Traits = restinio_default_unescape_traits >
 [[nodiscard]]
 expected_t< std::size_t, unescape_percent_encoding_failure_t >
 try_inplace_unescape_percent_encoding( char * data, std::size_t size )
-{
-	std::size_t result_size = 0u;
-	char * dest = data;
-
-	auto r = impl::do_unescape_percent_encoding<Traits>(
-			string_view_t{ data, size },
-			[&result_size, &dest]( char ch ) {
-				*dest++ = ch;
-				++result_size;
-			} );
-	if( !r )
-		return make_unexpected( std::move(r.error()) );
-
-	return result_size;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! \}
 
@@ -483,11 +252,7 @@ namespace impl
 [[nodiscard]]
 constexpr inline bool
 is_unreserved_char( const char ch ) noexcept
-{
-	// In this version of RESTinio class restinio_default_unescape_traits
-	// already implements necessary check.
-	return restinio_default_unescape_traits::ordinary_char( ch );
-}
+{ return {}; }
 
 /*!
  * @brief Internal helper to perform the main logic of enumeration
@@ -511,94 +276,7 @@ run_normalization_algo(
 	string_view_t what,
 	One_Byte_Handler && one_byte_handler,
 	Three_Byte_Handler && three_byte_handler )
-{
-	using namespace restinio::utils::impl;
-
-	std::size_t chars_to_handle = what.size();
-	const char * d = what.data();
-
-	utf8_checker_t utf8_checker;
-	bool expect_next_utf8_byte = false;
-
-	const auto current_pos = [&d, &what]() noexcept { return d - what.data(); };
-
-	while( 0 < chars_to_handle )
-	{
-		if( expect_next_utf8_byte && '%' != *d )
-			throw exception_t{
-				fmt::format(
-						RESTINIO_FMT_FORMAT_STRING(
-								"next byte from UTF-8 sequence expected at {}" ),
-						current_pos() )
-			};
-
-		if( '%' != *d )
-		{
-			// Just one symbol to the output.
-			one_byte_handler( *d );
-			++d;
-			--chars_to_handle;
-		}
-		else if( chars_to_handle >= 3 &&
-			is_hexdigit( d[ 1 ] ) && is_hexdigit( d[ 2 ] ) )
-		{
-			const char ch = extract_escaped_char( d[ 1 ], d[ 2 ] );
-			if( !utf8_checker.process_byte( static_cast<std::uint8_t>(ch) ) )
-				throw exception_t{
-						fmt::format(
-								RESTINIO_FMT_FORMAT_STRING(
-										"invalid UTF-8 sequence detected at {}" ),
-								current_pos() )
-				};
-
-			bool keep_three_bytes = true;
-
-			if( utf8_checker.finalized() )
-			{
-				expect_next_utf8_byte = false;
-
-				const auto symbol = utf8_checker.current_symbol();
-				utf8_checker.reset();
-
-				if( symbol < 0x80u )
-				{
-					const char ascii_char = static_cast<char>(symbol);
-					if( is_unreserved_char( ascii_char ) )
-					{
-						// percent encoded char will be replaced by one char.
-						one_byte_handler( ascii_char );
-						keep_three_bytes = false;
-					}
-				}
-			}
-			else
-			{
-				expect_next_utf8_byte = true;
-			}
-
-			if( keep_three_bytes )
-			{
-				// this part of multi-byte char will go to the output as is.
-				three_byte_handler( d[ 0 ], d[ 1 ], d[ 2 ] );
-			}
-
-			chars_to_handle -= 3;
-			d += 3u;
-		}
-		else
-		{
-			throw exception_t{
-				fmt::format(
-						RESTINIO_FMT_FORMAT_STRING( "invalid escape sequence at pos {}" ),
-						current_pos() )
-			};
-		}
-	}
-
-	if( expect_next_utf8_byte )
-		throw exception_t{
-			fmt::format( RESTINIO_FMT_FORMAT_STRING( "unfinished UTF-8 sequence" ) ) };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace impl */
 
@@ -618,19 +296,7 @@ run_normalization_algo(
 inline std::size_t
 estimate_required_capacity(
 	string_view_t what )
-{
-	std::size_t calculated_capacity = 0u;
-
-	impl::run_normalization_algo( what,
-			[&calculated_capacity]( char ) noexcept {
-				++calculated_capacity;
-			},
-			[&calculated_capacity]( char, char, char ) noexcept {
-				calculated_capacity += 3u;
-			} );
-
-	return calculated_capacity;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Perform normalization of URI value.
@@ -654,18 +320,7 @@ inline void
 normalize_to(
 	string_view_t what,
 	char * dest )
-{
-	impl::run_normalization_algo( what,
-			[&dest]( char ch ) noexcept {
-				*dest++ = ch;
-			},
-			[&dest]( char ch1, char ch2, char ch3 ) noexcept {
-				dest[ 0 ] = ch1;
-				dest[ 1 ] = ch2;
-				dest[ 2 ] = ch3;
-				dest += 3;
-			} );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace unreserved_chars */
 

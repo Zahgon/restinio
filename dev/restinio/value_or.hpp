@@ -34,15 +34,7 @@ typename std::enable_if<
 			std::is_same< Parameter_Container, router::route_params_t >::value,
 		Value_Type >::type
 value_or( const Parameter_Container & params, string_view_t key, Value_Type default_value )
-{
-	const auto value = params.get_param( key );
-	if( value )
-	{
-		return cast_to< Value_Type >( *value );
-	}
-
-	return default_value;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
 	\brief Gets the value of a parameter specified by \a key wrapped in `std::optional<Value_Type>`
@@ -62,16 +54,6 @@ typename std::enable_if<
 			std::is_same< Parameter_Container, router::route_params_t >::value,
 		std::optional< Value_Type > >::type
 opt_value( const Parameter_Container & params, string_view_t key )
-{
-	std::optional< Value_Type > result{};
-
-	const auto value = params.get_param( key );
-	if( value )
-	{
-		result = cast_to< Value_Type >( *value );
-	}
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace restinio */

@@ -128,29 +128,14 @@ public:
 		Handler_Arg && handler )
 		:	m_producer{ std::forward<Producer_Arg>(producer) }
 		,	m_handler{ std::forward<Handler_Arg>(handler) }
-	{
-		assign( m_method_matcher, std::forward<Method_Matcher>(method_matcher) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< request_handling_status_t, no_match_t >
 	try_handle(
 		const actual_request_handle_t & req,
 		target_path_holder_t & target_path ) const override
-	{
-		if( m_method_matcher->match( req->header().method() ) )
-		{
-			auto parse_result = easy_parser::try_parse(
-					target_path.view(),
-					m_producer );
-			if( parse_result )
-			{
-				return Producer::invoke_handler( req, m_handler, *parse_result );
-			}
-		}
-
-		return make_unexpected( no_match_t{} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -171,10 +156,7 @@ struct unescape_transformer_t
 	[[nodiscard]]
 	result_type
 	transform( input_type && input ) const
-	{
-		return restinio::utils::unescape_percent_encoding< Unescape_Traits >(
-				input );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -203,9 +185,7 @@ class special_produce_tuple_item_clause_t
 	[[nodiscard]]
 	static Producer
 	make_producer( Producer_Arg && producer )
-	{
-		return { std::forward<Producer_Arg>(producer) };
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 public:
 	template< typename Producer_Arg >
@@ -213,7 +193,7 @@ public:
 		:	base_type_t{
 				make_producer( std::forward<Producer_Arg>(producer) ),
 				consumer_t{} }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -246,7 +226,7 @@ public:
 	special_exact_fixed_size_fragment_clause_t(
 		const char (&fragment)[Size] )
 		:	base_type_t{ producer_t{ fragment }, consumer_t{} }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -277,13 +257,13 @@ class special_exact_fragment_clause_t
 public:
 	special_exact_fragment_clause_t( std::string value )
 		:	base_type_t{ producer_t{ std::move(value) }, consumer_t{} }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	special_exact_fragment_clause_t( string_view_t value )
 		:	base_type_t{
 				producer_t{ std::string{ value.data(), value.size() } },
 				consumer_t{} }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 namespace dsl_details
@@ -551,9 +531,7 @@ public:
 		const generic_request_handle_t< Extra_Data > & req,
 		Handler && handler,
 		typename base_type_t::result_type & type )
-	{
-		return handler( req, type );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 namespace path_to_params_details
@@ -570,11 +548,7 @@ call_with_tuple_impl(
 	const generic_request_handle_t< Extra_Data > & req,
 	Tuple && params,
 	std::index_sequence<Indexes...> )
-{
-	return std::forward<F>(what)(
-			req,
-			std::get<Indexes>(std::forward<Tuple>(params))... );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // call_with_tuple
@@ -592,15 +566,7 @@ call_with_tuple(
 	F && what,
 	const generic_request_handle_t< Extra_Data > & req,
 	Tuple && params )
-{
-	return call_with_tuple_impl(
-			std::forward<F>(what),
-			req,
-			std::forward<Tuple>(params),
-			std::make_index_sequence<
-					std::tuple_size< std::remove_reference_t<Tuple> >::value
-			>{} );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace path_to_params_details */
 
@@ -634,9 +600,7 @@ public:
 		const generic_request_handle_t< User_Type > & req,
 		Handler && handler,
 		typename base_type_t::result_type & type )
-	{
-		return path_to_params_details::call_with_tuple( handler, req, type );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace impl */
@@ -689,19 +653,7 @@ template< typename... Args >
 [[nodiscard]]
 auto
 path_to_tuple( Args && ...args )
-{
-	using dsl_processor = impl::dsl_processor< Args... >;
-	using result_tuple_type = typename dsl_processor::result_tuple;
-	using subclauses_tuple_type = typename dsl_processor::clauses_tuple;
-
-	using producer_type = impl::path_to_tuple_producer_t<
-			result_tuple_type,
-			subclauses_tuple_type >;
-
-	return producer_type{
-			subclauses_tuple_type{ std::forward<Args>(args)... }
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // path_to_params
@@ -743,19 +695,7 @@ template< typename... Args >
 [[nodiscard]]
 auto
 path_to_params( Args && ...args )
-{
-	using dsl_processor = impl::dsl_processor< Args... >;
-	using result_tuple_type = typename dsl_processor::result_tuple;
-	using subclauses_tuple_type = typename dsl_processor::clauses_tuple;
-
-	using producer_type = impl::path_to_params_producer_t<
-			result_tuple_type,
-			subclauses_tuple_type >;
-
-	return producer_type{
-			subclauses_tuple_type{ std::forward<Args>(args)... }
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief A factory that creates a string-producer that extracts a
@@ -800,11 +740,7 @@ path_to_params( Args && ...args )
 [[nodiscard]]
 inline auto
 path_fragment_p( char separator = '/' )
-{
-	return produce< std::string >(
-			repeat( 1, N,
-					any_symbol_if_not_p( separator ) >> to_container() ) );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief A factory for unescape_transformer.
@@ -857,9 +793,7 @@ template< typename Unescape_Traits =
 [[nodiscard]]
 auto
 unescape()
-{
-	return impl::unescape_transformer_t< Unescape_Traits >{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace easy_parser_router */
 
@@ -964,34 +898,7 @@ public:
 	[[nodiscard]]
 	request_handling_status_t
 	operator()( actual_request_handle_t req ) const
-	{
-		using namespace easy_parser_router::impl;
-
-		// Take care of an optional trailing slash.
-		string_view_t path_to_inspect{ req->header().path() };
-		if( path_to_inspect.size() > 1u && '/' == path_to_inspect.back() )
-			path_to_inspect.remove_suffix( 1u );
-
-		target_path_holder_t target_path{ path_to_inspect };
-		for( const auto & entry : m_entries )
-		{
-			const auto r = entry->try_handle( req, target_path );
-			if( r )
-			{
-				return *r;
-			}
-		}
-
-		// Here: none of the routes matches this handler.
-		if( m_non_matched_request_handler )
-		{
-			// If non matched request handler is set
-			// then call it.
-			return m_non_matched_request_handler( std::move( req ) );
-		}
-
-		return request_not_handled();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template<
 		typename Method_Matcher,
@@ -1002,22 +909,7 @@ public:
 		Method_Matcher && method_matcher,
 		Route_Producer && route,
 		Handler && handler )
-	{
-		using namespace easy_parser_router::impl;
-
-		using producer_type = std::decay_t< Route_Producer >;
-		using handler_type = std::decay_t< Handler >;
-
-		using actual_entry_type = actual_router_entry_t<
-				extra_data_t, producer_type, handler_type >;
-
-		auto entry = std::make_unique< actual_entry_type >(
-				std::forward<Method_Matcher>(method_matcher),
-				std::forward<Route_Producer>(route),
-				std::forward<Handler>(handler) );
-
-		m_entries.push_back( std::move(entry) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Set handler for HTTP GET request.
 	template< typename Route_Producer, typename Handler >
@@ -1025,12 +917,7 @@ public:
 	http_get(
 		Route_Producer && route,
 		Handler && handler )
-	{
-		this->add_handler(
-				http_method_get(),
-				std::forward<Route_Producer>(route),
-				std::forward<Handler>(handler) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Set handler for HTTP DELETE request.
 	template< typename Route_Producer, typename Handler >
@@ -1038,12 +925,7 @@ public:
 	http_delete(
 		Route_Producer && route,
 		Handler && handler )
-	{
-		this->add_handler(
-				http_method_delete(),
-				std::forward<Route_Producer>(route),
-				std::forward<Handler>(handler) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Set handler for HTTP HEAD request.
 	template< typename Route_Producer, typename Handler >
@@ -1051,12 +933,7 @@ public:
 	http_head(
 		Route_Producer && route,
 		Handler && handler )
-	{
-		this->add_handler(
-				http_method_head(),
-				std::forward<Route_Producer>(route),
-				std::forward<Handler>(handler) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Set handler for HTTP POST request.
 	template< typename Route_Producer, typename Handler >
@@ -1064,12 +941,7 @@ public:
 	http_post(
 		Route_Producer && route,
 		Handler && handler )
-	{
-		this->add_handler(
-				http_method_post(),
-				std::forward<Route_Producer>(route),
-				std::forward<Handler>(handler) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Set handler for HTTP PUT request.
 	template< typename Route_Producer, typename Handler >
@@ -1077,20 +949,13 @@ public:
 	http_put(
 		Route_Producer && route,
 		Handler && handler )
-	{
-		this->add_handler(
-				http_method_put(),
-				std::forward<Route_Producer>(route),
-				std::forward<Handler>(handler) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Set handler for requests that don't match any route.
 	void
 	non_matched_request_handler(
 		generic_non_matched_request_handler_t< extra_data_t > nmrh )
-	{
-		m_non_matched_request_handler= std::move( nmrh );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 private:
 	using entries_container_t = std::vector<

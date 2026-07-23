@@ -45,39 +45,11 @@ enum class opcode_t : std::uint8_t
 //! Helper sunction to get method string name.
 inline const char *
 opcode_to_string( opcode_t opcode )
-{
-	const char * result = "unknown_frame";
-	switch( opcode )
-	{
-		#define RESTINIO_WEBSOCKET_OPCODES_GEN( name, code ) \
-			case opcode_t::name: result = #name; break;
-
-			RESTINIO_WEBSOCKET_OPCODES_MAP( RESTINIO_WEBSOCKET_OPCODES_GEN )
-		#undef RESTINIO_WEBSOCKET_OPCODES_GEN
-
-		default:; // Ignore.
-	}
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline bool
 is_valid_opcode( opcode_t opcode )
-{
-	bool result = true;
-	switch( opcode )
-	{
-		#define RESTINIO_WEBSOCKET_OPCODES_GEN( name, code ) \
-			case opcode_t::name: break;
-
-			RESTINIO_WEBSOCKET_OPCODES_MAP( RESTINIO_WEBSOCKET_OPCODES_GEN )
-		#undef RESTINIO_WEBSOCKET_OPCODES_GEN
-
-		default: result = false; // Ignore.
-	}
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 //  status_code_t
@@ -100,31 +72,11 @@ enum class status_code_t : std::uint16_t
 
 inline std::string
 status_code_to_bin( status_code_t code )
-{
-	using namespace ::restinio::utils::impl::bitops;
-
-	return {
-		n_bits_from<char, 8>( static_cast<std::uint16_t>(code) ),
-		n_bits_from<char, 0>( static_cast<std::uint16_t>(code) )
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline status_code_t
 status_code_from_bin( string_view_t data )
-{
-	using namespace ::restinio::utils::impl::bitops;
-
-	std::uint16_t result{ 0 };
-	if( 2 <= data.size() )
-	{
-		result |= static_cast< std::uint8_t >( data[ 0 ] );
-		result <<= 8;
-		result |= static_cast< std::uint8_t >( data[ 1 ] );
-	}
-
-	// TODO: make it ok.
-	return static_cast<status_code_t>(result);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // final_frame_flag_t
@@ -153,7 +105,7 @@ class message_t final
 			opcode_t opcode )
 			:	m_final_flag{ final_flag }
 			,	m_opcode{ opcode }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		message_t(
 			final_frame_flag_t final_flag,
@@ -162,56 +114,40 @@ class message_t final
 			:	m_final_flag{ final_flag }
 			,	m_opcode{ opcode }
 			,	m_payload{ std::move( payload ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get final flag.
 		final_frame_flag_t
 		final_flag() const noexcept
-		{
-			return m_final_flag;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		set_final_flag( final_frame_flag_t final_flag ) noexcept
-		{
-			m_final_flag = final_flag;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		bool
 		is_final() const noexcept
-		{
-			return final_frame == final_flag();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		opcode_t
 		opcode() const noexcept
-		{
-			return m_opcode;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		set_opcode( opcode_t opcode ) noexcept
-		{
-			m_opcode = opcode;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		const std::string&
 		payload() const noexcept
-		{
-			return m_payload;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		std::string&
 		payload() noexcept
-		{
-			return m_payload;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		set_payload( std::string str )
-		{
-			m_payload = std::move( str );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Final flag.

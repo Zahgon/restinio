@@ -25,12 +25,7 @@ namespace impl
 
 inline const char *
 modified_memchr( int chr , const char * from, const char * to )
-{
-	const char * result = static_cast< const char * >(
-			std::memchr( from, chr, static_cast<std::size_t>(to - from) ) );
-
-	return result ? result : to;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace impl */
 
@@ -51,7 +46,7 @@ class query_string_params_t final
 			parameters_container_t parameters )
 			:	m_data_buffer{ std::move( data_buffer ) }
 			,	m_parameters{ std::move( parameters ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Constructor for the case when query string contains only tag
 		//! (web beacon).
@@ -60,7 +55,7 @@ class query_string_params_t final
 			std::optional< string_view_t > tag )
 			:	m_data_buffer{ std::move( data_buffer ) }
 			,	m_tag{ tag }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		query_string_params_t( query_string_params_t && ) = default;
 		query_string_params_t & operator = ( query_string_params_t && ) = default;
@@ -71,49 +66,35 @@ class query_string_params_t final
 		//! Get parameter.
 		string_view_t
 		operator [] ( string_view_t key ) const
-		{
-			return find_parameter_with_check( key ).second;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Check parameter.
 		bool
 		has( string_view_t key ) const noexcept
-		{
-			return m_parameters.end() != find_parameter( key );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get the value of a parameter if it exists.
 		//! @since v.0.4.4
 		std::optional< string_view_t >
 		get_param( string_view_t key ) const noexcept
-		{
-			const auto it = find_parameter( key );
-
-			return m_parameters.end() != it ?
-				std::optional< string_view_t >{ it->second } :
-				std::optional< string_view_t >{ std::nullopt };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get the size of parameters.
-		auto size() const noexcept { return m_parameters.size(); }
+		auto size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Is there any parameters?
 		//! @since v.0.4.8
-		bool empty() const noexcept { return m_parameters.empty(); }
+		bool empty() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! @name Iterate parameters.
 		//! @{
 		parameters_container_t::const_iterator
 		begin() const noexcept
-		{
-			return m_parameters.begin();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		parameters_container_t::const_iterator
 		end() const noexcept
-		{
-			return m_parameters.end();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		//! @}
 
 		//! Get the tag (web beacon) part.
@@ -128,37 +109,16 @@ class query_string_params_t final
 
 			@since v.0.4.9
 		*/
-		auto tag() const noexcept { return m_tag; }
+		auto tag() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		parameters_container_t::const_iterator
 		find_parameter( string_view_t key ) const noexcept
-		{
-			return
-				std::find_if(
-					m_parameters.begin(),
-					m_parameters.end(),
-					[&]( const auto p ){
-						return key == p.first;
-					} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		parameters_container_t::const_reference
 		find_parameter_with_check( string_view_t key ) const
-		{
-			auto it = find_parameter( key );
-
-			if( m_parameters.end() == it )
-			{
-				throw exception_t{
-					fmt::format(
-						RESTINIO_FMT_FORMAT_STRING(
-							"unable to find parameter \"{}\"" ),
-						std::string{ key.data(), key.size() } ) };
-			}
-
-			return *it;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Shared buffer for string_view of named parameterts names.
 		std::unique_ptr< char[] > m_data_buffer;
@@ -173,9 +133,7 @@ class query_string_params_t final
 template < typename Value_Type >
 Value_Type
 get( const query_string_params_t & params, string_view_t key )
-{
-	return std::get< Value_Type >( params[ key ] );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 namespace parse_query_traits
 {
@@ -198,9 +156,7 @@ struct ampersand_and_semicolon_as_separators
 	find_next_separator(
 		string_view_t where,
 		string_view_t::size_type start_from ) noexcept
-	{
-		return where.find_first_of( "&;", start_from );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -218,9 +174,7 @@ struct ampersand_only_as_separators
 	find_next_separator(
 		string_view_t where,
 		string_view_t::size_type start_from ) noexcept
-	{
-		return where.find_first_of( '&', start_from );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace details */
@@ -343,16 +297,16 @@ class parse_query_failure_t
 public:
 	parse_query_failure_t( std::string description )
 		:	m_description{ std::move(description) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 	parse_query_failure_t(
 		utils::unescape_percent_encoding_failure_t && failure )
 		:	m_description{ failure.giveout_description() }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get a reference to the description of the failure.
 	[[nodiscard]]
 	const std::string &
-	description() const noexcept { return m_description; }
+	description() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get out the value of the description of the failure.
 	/*!
@@ -362,7 +316,7 @@ public:
 	 */
 	[[nodiscard]]
 	std::string
-	giveout_description() noexcept { return m_description; }
+	giveout_description() noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -399,103 +353,7 @@ expected_t< query_string_params_t, parse_query_failure_t >
 try_parse_query(
 	//! Query part of the request target.
 	string_view_t original_query_string )
-{
-	std::unique_ptr< char[] > data_buffer;
-	query_string_params_t::parameters_container_t parameters;
-
-	if( !original_query_string.empty() )
-	{
-		// Because query string is not empty a new buffer should be
-		// allocated and query string should be copied to it.
-		data_buffer.reset( new char[ original_query_string.size() ] );
-		std::memcpy(
-				data_buffer.get(),
-				original_query_string.data(),
-				original_query_string.size() );
-
-		// Work with created buffer:
-		string_view_t work_query_string{
-				data_buffer.get(), 
-				original_query_string.size()
-		};
-		string_view_t::size_type pos{ 0 };
-		const string_view_t::size_type end_pos = work_query_string.size();
-
-		while( pos < end_pos )
-		{
-			const auto eq_pos = work_query_string.find_first_of( '=', pos );
-
-			if( string_view_t::npos == eq_pos )
-			{
-				// Since v.0.4.9 we should check the presence of tag (web beacon)
-				// in query string.
-				// Tag can be the only item in query string.
-				if( pos != 0u )
-					// The query string has illegal format.
-					return make_unexpected( parse_query_failure_t{
-							fmt::format(
-								RESTINIO_FMT_FORMAT_STRING(
-									"invalid format of key-value pairs in query_string, "
-									"no '=' symbol starting from position {}" ),
-								pos )
-						} );
-				else
-				{
-					// Query string contains only tag (web beacon).
-					auto tag_unescape_result =
-							utils::try_inplace_unescape_percent_encoding< Parse_Traits >(
-									&data_buffer[ pos ],
-									end_pos - pos );
-					if( !tag_unescape_result )
-						return make_unexpected( parse_query_failure_t{
-								std::move(tag_unescape_result.error())
-							} );
-
-					const string_view_t tag = work_query_string.substr(
-							pos, *tag_unescape_result );
-
-					return query_string_params_t{ std::move( data_buffer ), tag };
-				}
-			}
-
-			const auto eq_pos_next = eq_pos + 1u;
-			auto separator_pos = Parse_Traits::find_next_separator(
-					work_query_string, eq_pos_next );
-			if( string_view_t::npos == separator_pos )
-				separator_pos = work_query_string.size();
-
-			// Handle next pair of parameters found.
-			auto key_unescape_result =
-					utils::try_inplace_unescape_percent_encoding< Parse_Traits >(
-							&data_buffer[ pos ],
-							eq_pos - pos );
-			if( !key_unescape_result )
-				return make_unexpected( parse_query_failure_t{
-						std::move(key_unescape_result.error())
-					} );
-
-			auto value_unescape_result =
-					utils::try_inplace_unescape_percent_encoding< Parse_Traits >(
-							&data_buffer[ eq_pos_next ],
-							separator_pos - eq_pos_next );
-			if( !value_unescape_result )
-				return make_unexpected( parse_query_failure_t{
-						std::move(value_unescape_result.error())
-					} );
-
-			parameters.emplace_back(
-					string_view_t{ &data_buffer[ pos ], *key_unescape_result },
-					string_view_t{ &data_buffer[ eq_pos_next ], *value_unescape_result } );
-
-			pos = separator_pos + 1u;
-		}
-	}
-
-	return query_string_params_t{
-			std::move( data_buffer ),
-			std::move( parameters )
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Parse query key-value parts.
 /*!
@@ -520,12 +378,6 @@ query_string_params_t
 parse_query(
 	//! Query part of the request target.
 	string_view_t original_query_string )
-{
-	auto r = try_parse_query< Parse_Traits >( original_query_string );
-	if( !r )
-		throw exception_t{ std::move(r.error().giveout_description()) };
-
-	return std::move(*r);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace restinio */

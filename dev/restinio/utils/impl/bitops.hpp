@@ -22,10 +22,7 @@ namespace details {
 
 template< typename T >
 constexpr T mask( unsigned bits_to_extract )
-{
-	return bits_to_extract <= 1u ? T{1} :
-		static_cast<T>((mask<T>(bits_to_extract-1) << 1) | T{1});
-}
+{ return {}; }
 
 template< typename T >
 struct bits_count;
@@ -84,9 +81,7 @@ template<
 	typename F = unsigned int >
 T
 n_bits_from( F value )
-{
-	return static_cast<T>(value >> Shift) & details::mask<T>(Bits_To_Extract);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace bitops */
 

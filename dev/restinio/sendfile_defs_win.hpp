@@ -40,36 +40,13 @@ using file_size_t = std::uint64_t;
 ///@{
 //! Get file descriptor which stands for null.
 [[nodiscard]]
-inline file_descriptor_t null_file_descriptor(){ return INVALID_HANDLE_VALUE; }
+inline file_descriptor_t null_file_descriptor(){ __builtin_trap() /* STUB: not implemented */; }
 
 //! Open file.
 [[nodiscard]]
 inline file_descriptor_t
 open_file( const char * file_path )
-{
-	file_descriptor_t file_descriptor =
-		// We don't support Unicode on Windows, so call Ansi-version of
-		// CreateFile directly.
-		::CreateFileA(
-			file_path,
-			GENERIC_READ,
-			FILE_SHARE_READ,
-			0,
-			OPEN_EXISTING,
-			FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OVERLAPPED,
-			0 );
-
-	if( null_file_descriptor() == file_descriptor )
-	{
-		throw exception_t{
-			fmt::format(
-					RESTINIO_FMT_FORMAT_STRING( "unable to openfile '{}': error({})" ),
-					file_path, GetLastError() )
-		};
-	}
-
-	return file_descriptor;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Version of %open_file that accepts std::filesystem::path.
@@ -87,37 +64,7 @@ open_file( const char * file_path )
 [[nodiscard]]
 inline file_descriptor_t
 open_file( const std::filesystem::path & file_path )
-{
-	const auto wide_file_path = file_path.wstring();
-	file_descriptor_t file_descriptor =
-		// Use wide-char version of CreateFile.
-		::CreateFileW(
-			wide_file_path.c_str(),
-			GENERIC_READ,
-			FILE_SHARE_READ,
-			0,
-			OPEN_EXISTING,
-			FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OVERLAPPED,
-			0 );
-
-	if( null_file_descriptor() == file_descriptor )
-	{
-		//NOTE(eao197): I don't know a simple way to add `file_path` value into
-		//error message (with respect to the fact that file_path can contain name
-		//in Unicode, in UCS-2, but not in UTF-8).
-		//Because of that the current version doesn't include file name in the
-		//error description.
-		throw exception_t{
-			fmt::format(
-					RESTINIO_FMT_FORMAT_STRING(
-							"open_file(std::filesystem::path) "
-							"unable to openfile: error({})" ),
-					GetLastError() )
-		};
-	}
-
-	return file_descriptor;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 
 //! Get file meta.
@@ -125,69 +72,12 @@ template < typename META >
 [[nodiscard]]
 META
 get_file_meta( file_descriptor_t fd )
-{
-	file_size_t fsize = 0;
-	std::chrono::system_clock::time_point flastmodified;
-
-	if( null_file_descriptor() != fd )
-	{
-		LARGE_INTEGER file_size;
-		// Obtain file size:
-		if( GetFileSizeEx( fd, &file_size ) )
-		{
-			fsize = static_cast< file_size_t >( file_size.QuadPart );
-		}
-		else
-		{
-			throw exception_t{
-				fmt::format(
-						RESTINIO_FMT_FORMAT_STRING(
-							"unable to get file size: error code:{}" ),
-						GetLastError() )
-			};
-		}
-
-		FILETIME ftWrite;
-		if( GetFileTime( fd, NULL, NULL, &ftWrite ) )
-		{
-			// https://msdn.microsoft.com/en-us/library/windows/desktop/ms724284(v=vs.85).aspx
-
-			// Microseconds between 1601-01-01 00:00:00 UTC and 1970-01-01 00:00:00 UTC
-			constexpr std::uint64_t nanosec100_in_microsec = 10;
-			constexpr std::uint64_t epoch_difference_in_microsec = 
-				11644473600ULL * 1000 *1000;
-
-			// First convert 100-ns intervals to microseconds, then adjust for the
-			// epoch difference
-			ULARGE_INTEGER ull;
-			ull.LowPart = ftWrite.dwLowDateTime;
-			ull.HighPart = ftWrite.dwHighDateTime;
-
-			flastmodified = 
-				std::chrono::system_clock::time_point{
-					std::chrono::microseconds( 
-						ull.QuadPart / nanosec100_in_microsec - epoch_difference_in_microsec ) };
-		}
-		else
-		{
-			throw exception_t{
-				fmt::format( 
-					RESTINIO_FMT_FORMAT_STRING(
-						"unable to get file last modification: error code:{}" ),
-					GetLastError() )
-			};
-		}
-	}
-
-	return META{ fsize, flastmodified};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Close file by its descriptor.
 inline void
 close_file( file_descriptor_t fd )
-{
-	CloseHandle( fd );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 ///@}
 
 } /* namespace restinio */

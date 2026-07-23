@@ -43,29 +43,13 @@ using file_size_t = std::uint64_t;
 
 //! Get file descriptor which stands for null.
 [[nodiscard]]
-constexpr file_descriptor_t null_file_descriptor(){ return -1; }
+constexpr file_descriptor_t null_file_descriptor(){ return {}; }
 
 //! Open file.
 [[nodiscard]]
 inline file_descriptor_t
 open_file( const char * file_path)
-{
-#if defined( RESTINIO_FREEBSD_TARGET ) || defined( RESTINIO_MACOS_TARGET )
-	file_descriptor_t file_descriptor = ::open( file_path, O_RDONLY );
-#else
-	file_descriptor_t file_descriptor = ::open( file_path, O_RDONLY | O_LARGEFILE );
-#endif
-	if( null_file_descriptor() == file_descriptor )
-	{
-		throw exception_t{
-			fmt::format(
-				RESTINIO_FMT_FORMAT_STRING( "unable to openfile '{}': {}" ),
-				file_path,
-				strerror( errno ) )
-		};
-	}
-	return file_descriptor;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function that accepts std::filesystem::path.
@@ -83,62 +67,19 @@ open_file( const char * file_path)
 [[nodiscard]]
 inline file_descriptor_t
 open_file( const std::filesystem::path & file_path )
-{
-	// Use c_str() on POSIX, because it's assumed that
-	// filesystem uses UTF-8.
-	return open_file( file_path.c_str() );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Get file meta.
 template < typename META >
 [[nodiscard]]
 META
 get_file_meta( file_descriptor_t fd )
-{
-	if( null_file_descriptor() == fd )
-	{
-		throw exception_t{ "invalid file descriptor" };
-	}
-
-#if !defined( _LARGEFILE64_SOURCE )
-	struct stat file_stat;
-
-	const auto fstat_rc = ::fstat( fd, &file_stat );
-#else
-	struct stat64 file_stat;
-
-	const auto fstat_rc = fstat64( fd, &file_stat );
-#endif
-
-	if( 0 != fstat_rc )
-	{
-		throw exception_t{
-			fmt::format(
-				RESTINIO_FMT_FORMAT_STRING( "unable to get file stat : {}" ),
-				strerror( errno ) )
-		};
-	}
-
-	const std::chrono::system_clock::time_point
-		last_modified{
-#if defined( RESTINIO_MACOS_TARGET )
-			std::chrono::seconds( file_stat.st_mtimespec.tv_sec ) +
-				std::chrono::microseconds( file_stat.st_mtimespec.tv_nsec / 1000 )
-#else
-			std::chrono::seconds( file_stat.st_mtim.tv_sec ) +
-				std::chrono::microseconds( file_stat.st_mtim.tv_nsec / 1000 )
-#endif
-		};
-
-	return META{ static_cast< file_size_t >( file_stat.st_size ), last_modified };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Close file by its descriptor.
 inline void
 close_file( file_descriptor_t fd )
-{
-	::close( fd );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 ///@}
 
 } /* namespace restinio */

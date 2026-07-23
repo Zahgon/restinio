@@ -56,11 +56,11 @@ class extra_data_buffer_t
 	void * m_buffer;
 
 public:
-	extra_data_buffer_t( void * buffer ) : m_buffer{ buffer } {}
+	extra_data_buffer_t( void * buffer ) : m_buffer{ buffer } { __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	void *
-	get() const noexcept { return m_buffer; }
+	get() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -84,9 +84,7 @@ struct no_extra_data_factory_t
 
 	void
 	make_within( extra_data_buffer_t<data_t> buffer ) noexcept
-	{
-		new(buffer.get()) data_t{};
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -123,9 +121,7 @@ struct simple_extra_data_factory_t
 	void
 	make_within( extra_data_buffer_t<data_t> buffer )
 		noexcept( noexcept(new(buffer.get()) data_t{}) )
-	{
-		new(buffer.get()) data_t{};
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 template< typename Extra_Data >
@@ -160,34 +156,20 @@ public:
 	template< typename Factory >
 	generic_request_extra_data_holder_t(
 		Factory & factory )
-	{
-		factory.make_within( extra_data_buffer_t<Extra_Data>{ m_data.data() } );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	~generic_request_extra_data_holder_t() noexcept
-	{
-		get_ptr()->~Extra_Data();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	Extra_Data *
 	get_ptr() noexcept
-	{
-		// Because the content of m_data.data() is rewritten by
-		// placement new we have to use std::launder to avoid UB.
-		return std::launder(
-				reinterpret_cast<Extra_Data *>(m_data.data()) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	const Extra_Data *
 	get_ptr() const noexcept
-	{
-		// Because the content of m_data.data() is rewritten by
-		// placement new we have to use std::launder to avoid UB.
-		return std::launder(
-				reinterpret_cast<const Extra_Data *>(m_data.data()) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace impl */
@@ -235,7 +217,7 @@ class generic_request_t final
 					std::move( remote_endpoint ),
 					extra_data_factory
 				}
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! New-format initializing constructor.
 		/*!
@@ -258,43 +240,31 @@ class generic_request_t final
 			,	m_connection_id{ m_connection->connection_id() }
 			,	m_remote_endpoint{ std::move( remote_endpoint ) }
 			,	m_extra_data_holder{ extra_data_factory }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get request header.
 		const http_request_header_t &
 		header() const noexcept
-		{
-			return m_header;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get request body.
 		const std::string &
 		body() const noexcept
-		{
-			return m_body;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template < typename Output = restinio_controlled_output_t >
 		auto
 		create_response( http_status_line_t status_line = status_ok() )
-		{
-			check_connection();
-
-			return response_builder_t< Output >{
-				status_line,
-				std::move( m_connection ),
-				m_request_id,
-				m_header.should_keep_alive() };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get request id.
-		auto request_id() const noexcept { return m_request_id; }
+		auto request_id() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get connection id.
-		connection_id_t connection_id() const noexcept { return m_connection_id; }
+		connection_id_t connection_id() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get the remote endpoint of the underlying connection.
-		const endpoint_t & remote_endpoint() const noexcept { return m_remote_endpoint; }
+		const endpoint_t & remote_endpoint() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get optional info about chunked input.
 		/*!
@@ -306,9 +276,7 @@ class generic_request_t final
 		 */
 		nullable_pointer_t< const chunked_input_info_t >
 		chunked_input_info() const noexcept
-		{
-			return m_chunked_input_info.get();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @brief Get writeable access to extra-data object incorporated
@@ -348,9 +316,7 @@ class generic_request_t final
 		[[nodiscard]]
 		Extra_Data &
 		extra_data() noexcept
-		{
-			return *m_extra_data_holder.get_ptr();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @brief Get readonly access to extra-data object incorporated
@@ -394,19 +360,12 @@ class generic_request_t final
 		[[nodiscard]]
 		const Extra_Data &
 		extra_data() const noexcept
-		{
-			return *m_extra_data_holder.get_ptr();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		void
 		check_connection()
-		{
-			if( !m_connection )
-			{
-				throw exception_t{ "connection already moved" };
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		const request_id_t m_request_id;
 		const http_request_header_t m_header;
@@ -441,14 +400,7 @@ std::ostream &
 operator<<(
 	std::ostream & o,
 	const generic_request_t< Extra_Data > & req )
-{
-	o << "{req_id: " << req.request_id() << ", "
-		"conn_id: " << req.connection_id() << ", "
-		"path: " << req.header().path() << ", "
-		"query: " << req.header().query() << "}";
-
-	return o;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! An alias for shared-pointer to incoming request.
 template< typename Extra_Data >
@@ -484,9 +436,7 @@ namespace impl
 template< typename Extra_Data >
 connection_handle_t &
 access_req_connection( generic_request_t<Extra_Data> & req ) noexcept
-{
-	return req.m_connection;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace impl */
 

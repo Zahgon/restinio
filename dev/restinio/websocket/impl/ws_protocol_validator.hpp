@@ -53,26 +53,7 @@ enum class validation_state_t
 //! Helper function for logging validation states.
 inline const char *
 validation_state_str( validation_state_t state )
-{
-	static constexpr const char* table[] =
-	{
-		"initial_state",
-		"frame_header_is_valid",
-		"payload_part_is_valid",
-		"frame_is_valid",
-		"invalid_opcode",
-		"empty_mask_from_client_side",
-		"non_final_control_frame",
-		"non_zero_rsv_flags",
-		"payload_len_is_too_big",
-		"continuation_frame_without_data_frame",
-		"new_data_frame_without_finishing_previous",
-		"invalid_close_code",
-		"incorrect_utf8_data"
-	};
-
-	return table[static_cast<unsigned int>(state)];
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // is_control_frame
@@ -85,11 +66,7 @@ validation_state_str( validation_state_t state )
 */
 inline bool
 is_control_frame( opcode_t opcode )
-{
-	return opcode == opcode_t::connection_close_frame ||
-		opcode == opcode_t::ping_frame ||
-		opcode == opcode_t::pong_frame;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // is_data_frame
@@ -102,10 +79,7 @@ is_control_frame( opcode_t opcode )
 */
 inline bool
 is_data_frame( opcode_t opcode )
-{
-	return opcode == opcode_t::text_frame ||
-		opcode == opcode_t::binary_frame;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // unmasker_t
@@ -130,8 +104,7 @@ struct unmasker_t
 				masking_key),
 			::restinio::utils::impl::bitops::n_bits_from< std::uint8_t, 0 >(
 				masking_key)} }
-	{
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Do unmask operation.
 	/*!
@@ -139,27 +112,12 @@ struct unmasker_t
 	*/
 	uint8_t
 	unmask_byte( uint8_t masked_byte )
-	{
-		return masked_byte ^ m_mask[ (m_processed_bytes_count++) % 4 ];
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Reset to initial state.
 	void
 	reset( uint32_t masking_key )
-	{
-		m_processed_bytes_count = 0;
-
-		m_mask = mask_array_t{
-			{::restinio::utils::impl::bitops::n_bits_from< std::uint8_t, 24 >(
-				masking_key),
-			::restinio::utils::impl::bitops::n_bits_from< std::uint8_t, 16 >(
-				masking_key),
-			::restinio::utils::impl::bitops::n_bits_from< std::uint8_t, 8 >(
-				masking_key),
-			::restinio::utils::impl::bitops::n_bits_from< std::uint8_t, 0 >(
-				masking_key)} };
-
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	using mask_array_t = std::array< uint8_t, websocket_masking_key_size>;
 
@@ -199,8 +157,7 @@ class ws_protocol_validator_t
 
 		ws_protocol_validator_t( bool do_unmask )
 		:	m_unmask_flag{ do_unmask }
-		{
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Start work with new frame.
 		/*!
@@ -209,144 +166,27 @@ class ws_protocol_validator_t
 		*/
 		validation_state_t
 		process_new_frame( const message_details_t & frame )
-		{
-			if( m_working_state != working_state_t::empty_state )
-				throw exception_t( "another frame is processing now" );
-
-			if( validate_frame_header( frame ) &&
-				check_previous_frame_type( frame.m_opcode ) )
-			{
-				switch( frame.m_opcode )
-				{
-					case opcode_t::text_frame:
-						if( !frame.m_final_flag )
-							m_previous_data_frame = previous_data_frame_t::text;
-					break;
-
-					case opcode_t::binary_frame:
-						if( !frame.m_final_flag )
-							m_previous_data_frame = previous_data_frame_t::binary;
-					break;
-
-					case opcode_t::connection_close_frame:
-						m_expected_close_code.reset(2);
-					break;
-
-					default:
-					break;
-				}
-
-				m_current_frame = frame;
-				m_working_state = working_state_t::processing_frame;
-
-				if( m_unmask_flag )
-				{
-					m_unmasker.reset( frame.m_masking_key );
-				}
-			}
-
-			return m_validation_state;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Validate next part of current frame.
 		validation_state_t
 		process_next_payload_part( const char * data, size_t size )
-		{
-			if( m_working_state == working_state_t::empty_state )
-				throw exception_t( "current state is empty" );
-
-			if( is_state_still_valid() )
-				set_validation_state(
-					validation_state_t::payload_part_is_valid );
-			else
-				return m_validation_state;
-
-			for( size_t i = 0; i < size; ++i )
-			{
-				process_payload_byte(
-					static_cast<std::uint8_t>(data[i]) );
-
-				if( m_validation_state != validation_state_t::payload_part_is_valid )
-					break;
-			}
-
-			return m_validation_state;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Validate next part of current frame and reset source part to unmasked data.
 		validation_state_t
 		process_and_unmask_next_payload_part( char * data, size_t size )
-		{
-			if( m_working_state == working_state_t::empty_state )
-				throw exception_t( "current state is empty" );
-
-			if( is_state_still_valid() )
-				set_validation_state(
-					validation_state_t::payload_part_is_valid );
-			else
-				return m_validation_state;
-
-			for( size_t i = 0; i < size; ++i )
-			{
-				data[i] = static_cast<char>(process_payload_byte(
-					static_cast<std::uint8_t>(data[i]) ));
-
-				if( m_validation_state != validation_state_t::payload_part_is_valid )
-					break;
-			}
-
-			return m_validation_state;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Make final checks of payload if it is necessary and reset state.
 		validation_state_t
 		finish_frame()
-		{
-			if( is_state_still_valid() )
-				set_validation_state( validation_state_t::frame_is_valid );
-
-			if( m_current_frame.m_final_flag )
-			{
-				if( !m_utf8_checker.finalized() )
-					set_validation_state(
-						validation_state_t::incorrect_utf8_data );
-
-				m_utf8_checker.reset();
-			}
-
-			m_working_state = working_state_t::empty_state;
-
-			// If continued data frame is present and current processed frame is
-			// continuation frame with final bit set in 1 then reset current continued
-			// data frame type.
-			if( m_previous_data_frame != previous_data_frame_t::none &&
-				!is_control_frame(m_current_frame.m_opcode) &&
-				m_current_frame.m_final_flag )
-			{
-				m_previous_data_frame =
-					previous_data_frame_t::none;
-			}
-
-			// Remember current frame vaidation state and return this value.
-			auto this_frame_validation_state = m_validation_state;
-
-			// Reset validation state for next frame.
-			m_validation_state = validation_state_t::initial_state;
-
-			return this_frame_validation_state;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Reset to initial state.
 		void
 		reset()
-		{
-			m_validation_state = validation_state_t::initial_state;
-			m_working_state = working_state_t::empty_state;
-			m_previous_data_frame =
-				previous_data_frame_t::none;
-
-			m_utf8_checker.reset();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 
@@ -359,41 +199,7 @@ class ws_protocol_validator_t
 		*/
 		bool
 		validate_frame_header( const message_details_t & frame )
-		{
-			set_validation_state(
-				validation_state_t::frame_header_is_valid );
-
-			if( !is_valid_opcode( frame.m_opcode ) )
-			{
-				set_validation_state(
-					validation_state_t::invalid_opcode );
-			}
-			else if( is_control_frame(frame.m_opcode) && !frame.m_final_flag )
-			{
-				set_validation_state(
-					validation_state_t::non_final_control_frame );
-			}
-			else if( !frame.m_mask_flag )
-			{
-				set_validation_state(
-					validation_state_t::empty_mask_from_client_side );
-			}
-			else if( frame.m_rsv1_flag != 0 ||
-				frame.m_rsv2_flag != 0 ||
-				frame.m_rsv3_flag != 0)
-			{
-				set_validation_state(
-					validation_state_t::non_zero_rsv_flags );
-			}
-			else if( is_control_frame(frame.m_opcode) && frame.payload_len() >
-				websocket_max_payload_size_without_ext )
-			{
-				set_validation_state(
-					validation_state_t::payload_len_is_too_big );
-			}
-
-			return validation_state_t::frame_header_is_valid == m_validation_state;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Process payload byte.
 		/*!
@@ -404,44 +210,7 @@ class ws_protocol_validator_t
 		*/
 		std::uint8_t
 		process_payload_byte( std::uint8_t byte )
-		{
-			byte = m_unmask_flag?
-				m_unmasker.unmask_byte( byte ): byte;
-
-			if( m_current_frame.m_opcode == opcode_t::text_frame ||
-				(m_current_frame.m_opcode == opcode_t::continuation_frame &&
-					m_previous_data_frame == previous_data_frame_t::text) )
-			{
-				if( !m_utf8_checker.process_byte( byte ) )
-				{
-					set_validation_state(
-						validation_state_t::incorrect_utf8_data );
-				}
-			}
-			else if( m_current_frame.m_opcode == opcode_t::connection_close_frame )
-			{
-				if( !m_expected_close_code.all_bytes_loaded() )
-				{
-					if( m_expected_close_code.add_byte_and_check_size(byte) )
-					{
-						uint16_t status_code{0};
-
-						read_number_from_big_endian_bytes(
-							status_code,m_expected_close_code.m_loaded_data );
-
-						validate_close_code( status_code );
-					}
-				}
-				else
-				{
-					if( !m_utf8_checker.process_byte( byte ) )
-						set_validation_state(
-							validation_state_t::incorrect_utf8_data );
-				}
-			}
-
-			return byte;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Check previous frame type.
 		/*!
@@ -458,62 +227,17 @@ class ws_protocol_validator_t
 		*/
 		bool
 		check_previous_frame_type( opcode_t opcode )
-		{
-			if( m_previous_data_frame == previous_data_frame_t::none &&
-				opcode == opcode_t::continuation_frame )
-			{
-				set_validation_state(
-					validation_state_t::continuation_frame_without_data_frame );
-
-				return false;
-			}
-			else if( m_previous_data_frame !=
-					previous_data_frame_t::none &&
-				is_data_frame( opcode ) )
-			{
-				set_validation_state(
-					validation_state_t::new_data_frame_without_finishing_previous );
-
-				return false;
-			}
-
-			return true;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Validate close code.
 		void
 		validate_close_code( uint16_t close_code )
-		{
-			if( close_code < 1000 ||
-				(close_code > 1011 && close_code < 3000) ||
-				close_code > 4999 )
-			{
-				set_validation_state(
-					validation_state_t::invalid_close_code );
-
-				return;
-			}
-
-			if( close_code == 1004 ||
-				close_code == 1005 ||
-				close_code == 1006 )
-			{
-				set_validation_state(
-					validation_state_t::invalid_close_code );
-
-				return;
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Check validation state is still valid.
 		bool
 		is_state_still_valid() const
-		{
-			return m_validation_state == validation_state_t::initial_state ||
-				m_validation_state == validation_state_t::frame_header_is_valid ||
-				m_validation_state == validation_state_t::payload_part_is_valid ||
-				m_validation_state == validation_state_t::frame_is_valid;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Try to set validation state.
 		/*!
@@ -521,9 +245,7 @@ class ws_protocol_validator_t
 		*/
 		void
 		set_validation_state( validation_state_t state )
-		{
-				m_validation_state = state;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Current validation state.
 		/*!

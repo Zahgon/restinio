@@ -48,44 +48,27 @@ class socket_supplier_t
 			//! A context the server runs on.
 			asio_ns::io_context & io_context )
 			:	m_io_context{ io_context }
-		{
-			m_sockets.reserve( settings.concurrent_accepts_count() );
-
-			std::generate_n(
-				std::back_inserter( m_sockets ),
-				settings.concurrent_accepts_count(),
-				[this]{
-					return Socket{m_io_context};
-				} );
-
-			assert( m_sockets.size() == settings.concurrent_accepts_count() );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get the reference to socket.
 		Socket &
 		socket(
 			//! Index of a socket in the pool.
 			std::size_t idx )
-		{
-			return m_sockets.at( idx );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Extract the socket via move.
 		Socket
 		move_socket(
 			//! Index of a socket in the pool.
 			std::size_t idx )
-		{
-			return std::move( socket(idx ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! The number of sockets that can be used for
 		//! cuncurrent accept operations.
 		auto
 		concurrent_accept_sockets_count() const noexcept
-		{
-			return m_sockets.size();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! io_context for sockets to run on.
@@ -116,17 +99,12 @@ struct ip_blocker_holder_t
 	ip_blocker_holder_t(
 		const Settings & settings )
 		:	m_ip_blocker{ settings.ip_blocker() }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Socket >
 	restinio::ip_blocker::inspection_result_t
 	inspect_incoming( Socket & socket ) const noexcept
-	{
-		return m_ip_blocker->inspect(
-				restinio::ip_blocker::incoming_info_t{
-					socket.lowest_layer().remote_endpoint()
-				} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -141,14 +119,12 @@ template<>
 struct ip_blocker_holder_t< restinio::ip_blocker::noop_ip_blocker_t >
 {
 	template< typename Settings >
-	ip_blocker_holder_t( const Settings & ) { /* nothing to do */ }
+	ip_blocker_holder_t( const Settings & ) { __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Socket >
 	restinio::ip_blocker::inspection_result_t
 	inspect_incoming( Socket & /*socket*/ ) const noexcept
-	{
-		return restinio::ip_blocker::inspection_result_t::allow;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace acceptor_details */
@@ -213,122 +189,26 @@ class acceptor_t final
 							settings.concurrent_accepts_count()
 						}
 				}
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Start listen on port specified in ctor.
 		void
 		open()
-		{
-			if( m_acceptor.is_open() )
-			{
-				const auto ep = m_acceptor.local_endpoint();
-				m_logger.warn( [&]{
-					return fmt::format(
-							RESTINIO_FMT_FORMAT_STRING( "server already started on {}" ),
-							fmtlib_tools::streamed( ep ) );
-				} );
-				return;
-			}
-
-			asio_ns::ip::tcp::endpoint ep{ m_protocol, m_port };
-
-			const auto actual_address = try_extract_actual_address_from_variant(
-					m_address );
-			if( actual_address )
-				ep.address( *actual_address );
-
-			try
-			{
-				m_logger.trace( [&]{
-					return fmt::format(
-							RESTINIO_FMT_FORMAT_STRING( "starting server on {}" ),
-							fmtlib_tools::streamed( ep ) );
-				} );
-
-				m_acceptor.open( ep.protocol() );
-
-				{
-					// Set acceptor options.
-					acceptor_options_t options{ m_acceptor };
-
-					(*m_acceptor_options_setter)( options );
-				}
-
-				m_acceptor.bind( ep );
-				// Since v.0.6.11 the post-bind hook should be invoked.
-				m_acceptor_post_bind_hook( m_acceptor );
-				// server end-point can be replaced if port is allocated by
-				// the operating system (e.g. zero is specified as port number
-				// by a user).
-				ep = m_acceptor.local_endpoint();
-
-				// Now we can switch acceptor to listen state.
-				m_acceptor.listen( asio_ns::socket_base::max_listen_connections );
-
-				// Call accept connections routine.
-				for( std::size_t i = 0; i< this->concurrent_accept_sockets_count(); ++i )
-				{
-					m_logger.info( [&]{
-						return fmt::format(
-								RESTINIO_FMT_FORMAT_STRING( "init accept #{}" ), i );
-					} );
-
-					accept_next( i );
-				}
-
-				m_logger.info( [&]{
-					return fmt::format(
-							RESTINIO_FMT_FORMAT_STRING( "server started on {}" ),
-							fmtlib_tools::streamed( ep ) );
-				} );
-			}
-			catch( const std::exception & ex )
-			{
-				// Acceptor should be closes in the case of an error.
-				if( m_acceptor.is_open() )
-					m_acceptor.close();
-
-				m_logger.error( [&]() -> auto {
-					return fmt::format(
-							RESTINIO_FMT_FORMAT_STRING(
-									"failed to start server on {}: {}" ),
-							fmtlib_tools::streamed( ep ),
-							ex.what() );
-				} );
-
-				throw;
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Close listener if any.
 		void
 		close()
-		{
-			if( m_acceptor.is_open() )
-			{
-				close_impl();
-			}
-			else
-			{
-				// v.0.7.0: suppress exceptions from logging.
-				restinio::utils::log_trace_noexcept( m_logger,
-					[&]{
-						return fmt::format(
-								RESTINIO_FMT_FORMAT_STRING( "server already closed" ) );
-					} );
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get an executor for close operation.
 		auto &
 		get_open_close_operations_executor() noexcept
-		{
-			return m_open_close_operations_executor;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Get executor for acceptor.
-		auto & get_executor() noexcept { return m_executor; }
+		auto & get_executor() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		// Begin of implementation of acceptor_callback_iface_t.
 		/*!
@@ -336,35 +216,14 @@ class acceptor_t final
 		 */
 		void
 		call_accept_now( std::size_t index ) noexcept override
-		{
-			m_acceptor.async_accept(
-				this->socket( index ).lowest_layer(),
-				asio_ns::bind_executor(
-					get_executor(),
-					[index, ctx = this->shared_from_this()]
-					( const auto & ec ) noexcept
-					{
-						if( !ec )
-						{
-							ctx->accept_current_connection( index, ec );
-						}
-					} ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @since v.0.6.12
 		 */
 		void
 		schedule_next_accept_attempt( std::size_t index ) noexcept override
-		{
-			asio_ns::post(
-				asio_ns::bind_executor(
-					get_executor(),
-					[index, ctx = this->shared_from_this()]() noexcept
-					{
-						ctx->accept_next( index );
-					} ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @brief Helper for suppressing warnings of using `this` in
@@ -374,9 +233,7 @@ class acceptor_t final
 		 */
 		::restinio::connection_count_limits::impl::acceptor_callback_iface_t *
 		self_as_acceptor_callback() noexcept
-		{
-			return this;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		// End of implementation of acceptor_callback_iface_t.
 
 		//! Set a callback for a new connection.
@@ -391,9 +248,7 @@ class acceptor_t final
 		 */
 		void
 		accept_next( std::size_t i ) noexcept
-		{
-			m_connection_count_limiter.accept_next( i );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Accept current connection.
 		/*!
@@ -405,32 +260,7 @@ class acceptor_t final
 			//! socket index in the pool of sockets.
 			std::size_t i,
 			const std::error_code & ec ) noexcept
-		{
-			if( !ec )
-			{
-				restinio::utils::suppress_exceptions(
-						m_logger,
-						"accept_current_connection",
-						[this, i] {
-							accept_connection_for_socket_with_index( i );
-						} );
-			}
-			else
-			{
-				// Something goes wrong with connection.
-				restinio::utils::log_error_noexcept( m_logger,
-					[&]{
-						return fmt::format(
-							RESTINIO_FMT_FORMAT_STRING(
-								"failed to accept connection on socket #{}: {}" ),
-							i,
-							ec.message() );
-					} );
-			}
-
-			// Continue accepting.
-			accept_next( i );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @brief Performs actual actions for accepting a new connection.
@@ -444,120 +274,18 @@ class acceptor_t final
 		accept_connection_for_socket_with_index(
 			//! socket index in the pool of sockets.
 			std::size_t i )
-		{
-			auto incoming_socket = this->move_socket( i );
-
-			auto remote_endpoint =
-					incoming_socket.lowest_layer().remote_endpoint();
-
-			m_logger.trace( [&]{
-				return fmt::format(
-						RESTINIO_FMT_FORMAT_STRING(
-							"accept connection from {} on socket #{}" ),
-						fmtlib_tools::streamed( remote_endpoint ),
-						i );
-			} );
-
-			// Since v.0.5.1 the incoming connection must be
-			// inspected by IP-blocker.
-			const auto inspection_result = this->inspect_incoming(
-					incoming_socket );
-
-			switch( inspection_result )
-			{
-			case restinio::ip_blocker::inspection_result_t::deny:
-				// New connection can be used. It is disabled by IP-blocker.
-				m_logger.warn( [&]{
-					return fmt::format(
-							RESTINIO_FMT_FORMAT_STRING(
-								"accepted connection from {} on socket #{} denied by"
-								" IP-blocker" ),
-							fmtlib_tools::streamed( remote_endpoint ),
-							i );
-				} );
-				// incoming_socket will be closed automatically.
-			break;
-
-			case restinio::ip_blocker::inspection_result_t::allow:
-				// Acception of the connection can be continued.
-				do_accept_current_connection(
-						std::move(incoming_socket),
-						remote_endpoint );
-			break;
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		do_accept_current_connection(
 			stream_socket_t incoming_socket,
 			endpoint_t remote_endpoint )
-		{
-			auto create_and_init_connection =
-				[sock = std::move(incoming_socket),
-				factory = m_connection_factory,
-				ep = std::move(remote_endpoint),
-				lifetime_monitor = connection_lifetime_monitor_t{
-						&m_connection_count_limiter
-					},
-				logger = &m_logger]
-				() mutable noexcept
-				{
-					// NOTE: this code block shouldn't throw!
-					restinio::utils::suppress_exceptions(
-							*logger,
-							"do_accept_current_connection.create_and_init_connection",
-							[&] {
-								// Create new connection handler.
-								// NOTE: since v.0.6.3 this method throws in
-								// the case of an error. Because of that there is
-								// no need to check the value returned.
-								auto conn = factory->create_new_connection(
-										std::move(sock),
-										std::move(ep),
-										std::move(lifetime_monitor) );
-
-								// Start waiting for request message.
-								conn->init();
-							} );
-				};
-
-			if( m_separate_accept_and_create_connect )
-			{
-				asio_ns::post(
-					get_executor(),
-					std::move( create_and_init_connection ) );
-			}
-			else
-			{
-				create_and_init_connection();
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Close opened acceptor.
 		void
 		close_impl()
-		{
-			const auto ep = m_acceptor.local_endpoint();
-
-			// An exception in logger should not prevent a call of close()
-			// for m_acceptor.
-			restinio::utils::log_trace_noexcept( m_logger,
-				[&]{
-					return fmt::format(
-							RESTINIO_FMT_FORMAT_STRING( "closing server on {}" ),
-							fmtlib_tools::streamed( ep ) );
-				} );
-
-			m_acceptor.close();
-
-			// v.0.7.0: Suppress exceptions from this logging too.
-			restinio::utils::log_info_noexcept( m_logger,
-				[&]{
-					return fmt::format(
-							RESTINIO_FMT_FORMAT_STRING( "server closed on {}" ),
-							fmtlib_tools::streamed( ep ) );
-				} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Server endpoint.
 		//! \{
@@ -609,26 +337,7 @@ class acceptor_t final
 		static std::optional< asio_ns::ip::address >
 		try_extract_actual_address_from_variant(
 			const restinio::details::address_variant_t & from )
-		{
-			std::optional< asio_ns::ip::address > result;
-
-			if( auto * str_v = std::get_if<std::string>( &from ) )
-			{
-				auto str_addr = *str_v;
-				if( str_addr == "localhost" )
-					str_addr = "127.0.0.1";
-				else if( str_addr == "ip6-localhost" )
-					str_addr = "::1";
-
-				result = asio_ns::ip::make_address( str_addr );
-			}
-			else if( auto * addr_v = std::get_if<asio_ns::ip::address>( &from ) )
-			{
-				result = *addr_v;
-			}
-
-			return result;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace impl */

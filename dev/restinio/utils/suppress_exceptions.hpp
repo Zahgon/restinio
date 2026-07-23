@@ -30,54 +30,42 @@ namespace utils
 template< typename Logger, typename Message_Builder >
 void
 log_trace_noexcept( Logger && logger, Message_Builder && builder ) noexcept
-{
-	try { logger.trace( std::forward<Message_Builder>(builder) ); }
-	catch( ... ) {}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Message_Builder >
 void
 log_trace_noexcept( null_logger_t &, Message_Builder && ) noexcept
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Logger, typename Message_Builder >
 void
 log_info_noexcept( Logger && logger, Message_Builder && builder ) noexcept
-{
-	try { logger.info( std::forward<Message_Builder>(builder) ); }
-	catch( ... ) {}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Message_Builder >
 void
 log_info_noexcept( null_logger_t &, Message_Builder && ) noexcept
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Logger, typename Message_Builder >
 void
 log_warn_noexcept( Logger && logger, Message_Builder && builder ) noexcept
-{
-	try { logger.warn( std::forward<Message_Builder>(builder) ); }
-	catch( ... ) {}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Message_Builder >
 void
 log_warn_noexcept( null_logger_t &, Message_Builder && ) noexcept
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Logger, typename Message_Builder >
 void
 log_error_noexcept( Logger && logger, Message_Builder && builder ) noexcept
-{
-	try { logger.error( std::forward<Message_Builder>(builder) ); }
-	catch( ... ) {}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Message_Builder >
 void
 log_error_noexcept( null_logger_t &, Message_Builder && ) noexcept
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function for execution a block of code with
@@ -99,28 +87,7 @@ void suppress_exceptions(
 	const char * block_description,
 	//! Block of code for execution.
 	Lambda && lambda ) noexcept
-{
-	try
-	{
-		lambda();
-	}
-	catch( const std::exception & x )
-	{
-		log_error_noexcept( logger, [&] {
-				return fmt::format(
-						RESTINIO_FMT_FORMAT_STRING( "an exception in '{}': {}" ),
-						block_description, x.what() );
-			} );
-	}
-	catch( ... )
-	{
-		log_error_noexcept( logger, [&] {
-				return fmt::format(
-						RESTINIO_FMT_FORMAT_STRING( "an unknown exception in '{}'" ),
-						block_description );
-			} );
-	}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function for execution a block of code with
@@ -133,13 +100,7 @@ void suppress_exceptions(
  */
 template< typename Lambda >
 void suppress_exceptions_quietly( Lambda && lambda ) noexcept
-{
-	try
-	{
-		lambda();
-	}
-	catch( ... ) {}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 
 } /* namespace utils */

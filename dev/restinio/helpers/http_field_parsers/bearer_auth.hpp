@@ -79,30 +79,7 @@ enum class extraction_error_t
 [[nodiscard]]
 inline string_view_t
 to_string_view( extraction_error_t what ) noexcept
-{
-	string_view_t result{ "<unknown>" };
-
-	switch( what )
-	{
-	case extraction_error_t::no_auth_http_field:
-		result = string_view_t{ "no_auth_http_field" };
-	break;
-	
-	case extraction_error_t::illegal_http_field_value:
-		result = string_view_t{ "illegal_http_field_value" };
-	break;
-
-	case extraction_error_t::not_bearer_auth_scheme:
-		result = string_view_t{ "not_bearer_auth_scheme" };
-	break;
-
-	case extraction_error_t::invalid_bearer_auth_param:
-		result = string_view_t{ "invalid_bearer_auth_param" };
-	break;
-	}
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // try_extract_params
@@ -151,14 +128,7 @@ to_string_view( extraction_error_t what ) noexcept
 inline expected_t< params_t, extraction_error_t >
 try_extract_params(
 	const authorization_value_t & http_field )
-{
-	const auto * b64token = std::get_if<authorization_value_t::token68_t>(
-			&http_field.auth_param );
-	if( !b64token )
-		return make_unexpected( extraction_error_t::invalid_bearer_auth_param );
-
-	return params_t{ b64token->value };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function for getting parameters of bearer authentification
@@ -213,14 +183,7 @@ try_extract_params(
 inline expected_t< params_t, extraction_error_t >
 try_extract_params(
 	authorization_value_t && http_field )
-{
-	auto * b64token = std::get_if<authorization_value_t::token68_t>(
-			&http_field.auth_param );
-	if( !b64token )
-		return make_unexpected( extraction_error_t::invalid_bearer_auth_param );
-
-	return params_t{ std::move(b64token->value) };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 namespace impl
 {
@@ -229,21 +192,7 @@ namespace impl
 inline expected_t< params_t, extraction_error_t >
 perform_extraction_attempt(
 	const std::optional< string_view_t > opt_field_value )
-{
-	if( !opt_field_value )
-		return make_unexpected( extraction_error_t::no_auth_http_field );
-
-	auto field_value_parse_result = authorization_value_t::try_parse(
-			*opt_field_value );
-	if( !field_value_parse_result )
-		return make_unexpected( extraction_error_t::illegal_http_field_value );
-
-	auto & parsed_value = *field_value_parse_result;
-	if( "bearer" != parsed_value.auth_scheme )
-		return make_unexpected( extraction_error_t::not_bearer_auth_scheme );
-
-	return try_extract_params( std::move(parsed_value) );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace impl */
 
@@ -277,10 +226,7 @@ try_extract_params(
 	const http_header_fields_t & fields,
 	//! The name of a HTTP-field with authentification parameters.
 	string_view_t auth_field_name )
-{
-	return impl::perform_extraction_attempt(
-			fields.opt_value_of( auth_field_name ) );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function for getting parameters of bearer authentification
@@ -311,9 +257,7 @@ try_extract_params(
 	const generic_request_t< Extra_Data > & req,
 	//! The name of a HTTP-field with authentification parameters.
 	string_view_t auth_field_name )
-{
-	return try_extract_params( req.header(), auth_field_name );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function for getting parameters of bearer authentification
@@ -342,10 +286,7 @@ try_extract_params(
 	const http_header_fields_t & fields,
 	//! The ID of a HTTP-field with authentification parameters.
 	http_field_t auth_field_id )
-{
-	return impl::perform_extraction_attempt(
-			fields.opt_value_of( auth_field_id ) );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Helper function for getting parameters of bearer authentification
@@ -376,9 +317,7 @@ try_extract_params(
 	const generic_request_t< Extra_Data > & req,
 	//! The ID of a HTTP-field with authentification parameters.
 	http_field_t auth_field_id )
-{
-	return try_extract_params( req.header(), auth_field_id );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace bearer_auth */
 

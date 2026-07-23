@@ -47,29 +47,21 @@ namespace fmtlib_tools
 #if FMT_VERSION < 80000
 inline auto
 runtime_format_string( const char * fmt_string ) noexcept
-{
-	return fmt_string;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 #else
 inline auto
 runtime_format_string( const char * fmt_string )
-{
-	return fmt::runtime( fmt_string );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if FMT_VERSION < 90000
 template< typename T >
 decltype(auto) streamed( T && v ) noexcept
-{
-	return std::forward<T>(v);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 #else
 template< typename T >
 decltype(auto) streamed( T && v ) noexcept
-{
-	return fmt::streamed( std::forward<T>(v) );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 } /* namespace fmtlib_tools */

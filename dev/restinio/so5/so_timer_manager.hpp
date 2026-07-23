@@ -36,7 +36,7 @@ struct msg_check_timer_t final : public so_5::message_t
 {
 	msg_check_timer_t( tcp_connection_ctx_weak_handle_t weak_handle )
 		:	m_weak_handle{ std::move( weak_handle ) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	tcp_connection_ctx_weak_handle_t m_weak_handle;
 };
@@ -61,7 +61,7 @@ class so_timer_manager_t final
 			:	m_env{ env }
 			,	m_mbox{ std::move( mbox ) }
 			,	m_check_period{ check_period }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Timer guard for async operations.
 		class timer_guard_t final
@@ -74,23 +74,12 @@ class so_timer_manager_t final
 					:	m_env{ env }
 					,	m_mbox{ std::move( mbox ) }
 					,	m_check_period{ check_period }
-				{}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! Schedule timeout check invocation.
 				void
 				schedule( tcp_connection_ctx_weak_handle_t weak_handle )
-				{
-					if( !m_current_op_timer.is_active() )
-					{
-						m_current_op_timer = so_5::send_periodic< msg_check_timer_t >(
-								m_env,
-								m_mbox,
-								m_check_period,
-								m_check_period,
-								std::move(weak_handle) );
-
-					}
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! Cancel timeout guard if any.
 				/*!
@@ -99,9 +88,7 @@ class so_timer_manager_t final
 				 */
 				void
 				cancel() noexcept
-				{
-					RESTINIO_ENSURE_NOEXCEPT_CALL( m_current_op_timer.release() );
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 			private:
 				so_5::environment_t & m_env;
@@ -115,14 +102,12 @@ class so_timer_manager_t final
 		// Create guard for connection.
 		timer_guard_t
 		create_timer_guard()
-		{
-			return timer_guard_t{ m_env, m_mbox, m_check_period };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Start/stop timer manager.
 		//! \{
-		void start() const noexcept {}
-		void stop() const noexcept {}
+		void start() const noexcept { __builtin_trap() /* STUB: not implemented */; }
+		void stop() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 		//! \}
 
 		struct factory_t
@@ -138,13 +123,11 @@ class so_timer_manager_t final
 				:	m_env{ env }
 				,	m_mbox{ std::move( mbox ) }
 				,	m_check_period{ check_period }
-			{}
+			{ __builtin_trap() /* STUB: not implemented */; }
 
 			auto
 			create( asio_ns::io_context & ) const
-			{
-				return std::make_shared< so_timer_manager_t >( m_env, m_mbox, m_check_period );
-			}
+			{ __builtin_trap() /* STUB: not implemented */; }
 		};
 
 	private:
@@ -168,7 +151,7 @@ class so_timer_manager_t final
 			std::chrono::steady_clock::duration check_period )
 			:	m_mbox{ std::move( mbox ) }
 			,	m_check_period{ check_period }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Timer guard for async operations.
 		class timer_guard_t final
@@ -179,22 +162,12 @@ class so_timer_manager_t final
 					std::chrono::steady_clock::duration check_period )
 					:	m_mbox{ std::move( mbox ) }
 					,	m_check_period{ check_period }
-				{}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! Schedule timeout check invocation.
 				void
 				schedule( tcp_connection_ctx_weak_handle_t weak_handle )
-				{
-					if( !m_current_op_timer.is_active() )
-					{
-						m_current_op_timer = so_5::send_periodic< msg_check_timer_t >(
-								m_mbox,
-								m_check_period,
-								m_check_period,
-								std::move(weak_handle) );
-
-					}
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! Cancel timeout guard if any.
 				/*!
@@ -203,9 +176,7 @@ class so_timer_manager_t final
 				 */
 				void
 				cancel() noexcept
-				{
-					RESTINIO_ENSURE_NOEXCEPT_CALL( m_current_op_timer.release() );
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 			private:
 				const so_5::mbox_t m_mbox;
@@ -218,14 +189,12 @@ class so_timer_manager_t final
 		// Create guard for connection.
 		timer_guard_t
 		create_timer_guard()
-		{
-			return timer_guard_t{ m_mbox, m_check_period };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Start/stop timer manager.
 		//! \{
-		void start() const noexcept {}
-		void stop() const noexcept {}
+		void start() const noexcept { __builtin_trap() /* STUB: not implemented */; }
+		void stop() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 		//! \}
 
 		struct factory_t
@@ -238,7 +207,7 @@ class so_timer_manager_t final
 				std::chrono::steady_clock::duration check_period = std::chrono::seconds{ 1 } )
 				:	m_mbox{ std::move( mbox ) }
 				,	m_check_period{ check_period }
-			{}
+			{ __builtin_trap() /* STUB: not implemented */; }
 
 			// This constructor is just for compatibility with previous versions.
 			factory_t(
@@ -246,13 +215,11 @@ class so_timer_manager_t final
 				so_5::mbox_t mbox,
 				std::chrono::steady_clock::duration check_period = std::chrono::seconds{ 1 } )
 				:	factory_t{ std::move(mbox), check_period }
-			{}
+			{ __builtin_trap() /* STUB: not implemented */; }
 
 			auto
 			create( asio_ns::io_context & ) const
-			{
-				return std::make_shared< so_timer_manager_t >( m_mbox, m_check_period );
-			}
+			{ __builtin_trap() /* STUB: not implemented */; }
 		};
 
 	private:
@@ -274,14 +241,7 @@ class a_timeout_handler_t final
 	public:
 		a_timeout_handler_t( context_t ctx )
 			:	so_base_type_t{ std::move( ctx ) }
-		{
-			so_subscribe_self()
-				.event(
-					[]( const msg_check_timer_t & msg ){
-						if( auto h = msg.m_weak_handle.lock() )
-							h->check_timeout( h );
-					} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace so5 */

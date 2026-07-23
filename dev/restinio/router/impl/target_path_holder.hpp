@@ -62,19 +62,7 @@ class target_path_holder_t
 		target_path_holder_t( string_view_t original_path )
 			:	m_size{ restinio::utils::uri_normalization::
 					unreserved_chars::estimate_required_capacity( original_path ) }
-		{
-			m_data.reset( new char[ m_size ] );
-
-			if( m_size != original_path.size() )
-				// Transformation is actually needed.
-				restinio::utils::uri_normalization::unreserved_chars::
-						normalize_to( original_path, m_data.get() );
-			else
-				// Just copy original value to the destination.
-				std::copy(
-						original_path.begin(), original_path.end(),
-						m_data.get() );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get access to the value of target_path.
 		/*!
@@ -84,9 +72,7 @@ class target_path_holder_t
 		[[nodiscard]]
 		string_view_t
 		view() const noexcept
-		{
-			return { m_data.get(), m_size };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Give out the value from holder.
 		/*!
@@ -97,9 +83,7 @@ class target_path_holder_t
 		[[nodiscard]]
 		data_t
 		giveout_data() noexcept
-		{
-			return std::move(m_data);
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Actual data with target_path.

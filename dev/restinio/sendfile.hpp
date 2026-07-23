@@ -74,25 +74,17 @@ class sendfile_chunk_size_guarded_value_t
 		*/
 		static constexpr file_size_t
 		clarify_chunk_size( file_size_t chunk_size_value ) noexcept
-		{
-			if( 0 == chunk_size_value )
-				return sendfile_default_chunk_size;
-
-			if( sendfile_max_chunk_size < chunk_size_value )
-				return sendfile_max_chunk_size;
-
-			return chunk_size_value;
-		}
+		{ return {}; }
 
 	public:
 
 		constexpr sendfile_chunk_size_guarded_value_t( file_size_t chunk_size_value ) noexcept
 			:	m_chunk_size{ clarify_chunk_size( chunk_size_value ) }
-		{}
+		{ }
 
 		//! Get the valid value of a chunk size.
 		[[nodiscard]]
-		constexpr auto value() const noexcept { return m_chunk_size; }
+		constexpr auto value() const noexcept { return {}; }
 
 	private:
 		//! Valid value of the chunk size.
@@ -115,15 +107,12 @@ class file_descriptor_holder_t
 		//! Swap two descriptors.
 		friend void
 		swap( file_descriptor_holder_t & left, file_descriptor_holder_t & right ) noexcept
-		{
-			using std::swap;
-			swap( left.m_file_descriptor, right.m_file_descriptor );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Init constructor.
 		file_descriptor_holder_t( file_descriptor_t fd ) noexcept
 			:	m_file_descriptor{ fd }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/** @name Copy semantics.
 		 * @brief Not allowed.
@@ -135,43 +124,27 @@ class file_descriptor_holder_t
 
 		file_descriptor_holder_t( file_descriptor_holder_t && fdh ) noexcept
 			:	m_file_descriptor{ fdh.m_file_descriptor }
-		{
-			fdh.release();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		file_descriptor_holder_t & operator = ( file_descriptor_holder_t && fdh ) noexcept
-		{
-			file_descriptor_holder_t tmp{ std::move( fdh ) };
-			swap( *this, tmp );
-
-			return *this;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		~file_descriptor_holder_t() noexcept
-		{
-			if( is_valid() )
-				close_file( m_file_descriptor );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Check if file descriptor is valid.
 		[[nodiscard]]
 		bool is_valid() const noexcept
-		{
-			return null_file_descriptor() != m_file_descriptor;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//Get file descriptor.
 		[[nodiscard]]
 		file_descriptor_t fd() const noexcept
-		{
-			return m_file_descriptor;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		// Release stored descriptor.
 		void release() noexcept
-		{
-			m_file_descriptor = null_file_descriptor();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Target file descriptor.
@@ -188,26 +161,23 @@ class file_meta_t
 	public:
 		friend void
 		swap( file_meta_t & r, file_meta_t & l ) noexcept
-		{
-			std::swap( r.m_file_total_size, l.m_file_total_size );
-			std::swap( r.m_last_modified_at, l.m_last_modified_at );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		file_meta_t() noexcept
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		file_meta_t(
 			file_size_t file_total_size,
 			std::chrono::system_clock::time_point last_modified_at ) noexcept
 			:	m_file_total_size{ file_total_size }
 			,	m_last_modified_at{ last_modified_at }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		[[nodiscard]]
-		file_size_t file_total_size() const noexcept { return m_file_total_size; }
+		file_size_t file_total_size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		[[nodiscard]]
-		auto last_modified_at() const noexcept { return m_last_modified_at; }
+		auto last_modified_at() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Total file size.
@@ -248,20 +218,12 @@ class sendfile_t
 			,	m_size{ m_meta.file_total_size() }
 			,	m_chunk_size{ chunk.value() }
 			,	m_timelimit{ std::chrono::steady_clock::duration::zero() }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	public:
 		friend void
 		swap( sendfile_t & left, sendfile_t & right ) noexcept
-		{
-			using std::swap;
-			swap( left.m_file_descriptor, right.m_file_descriptor );
-			swap( left.m_meta, right.m_meta );
-			swap( left.m_offset, right.m_offset );
-			swap( left.m_size, right.m_size );
-			swap( left.m_chunk_size, right.m_chunk_size );
-			swap( left.m_timelimit, right.m_timelimit );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/** @name Copy semantics.
 		 * @brief Not allowed.
@@ -282,35 +244,28 @@ class sendfile_t
 			,	m_size{ sf.m_size }
 			,	m_chunk_size{ sf.m_chunk_size }
 			,	m_timelimit{ sf.m_timelimit }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		sendfile_t & operator = ( sendfile_t && sf ) noexcept
-		{
-			sendfile_t tmp{ std::move( sf ) };
-			swap( *this, tmp );
-
-			return *this;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		//! Check if file is valid.
 		[[nodiscard]]
-		bool is_valid() const noexcept { return m_file_descriptor.is_valid(); }
+		bool is_valid() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get file meta data.
 		[[nodiscard]]
 		const file_meta_t & meta() const
-		{
-			return m_meta;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get offset of data to write.
 		[[nodiscard]]
-		auto offset() const noexcept { return m_offset; }
+		auto offset() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get size of data to write.
 		[[nodiscard]]
-		auto size() const noexcept { return m_size; }
+		auto size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		/** @name Set file offset and size.
 		 * @brief Tries to set offset parameter to offset_value and size to size value.
@@ -326,39 +281,17 @@ class sendfile_t
 		offset_and_size(
 			file_offset_t offset_value,
 			file_size_t size_value = std::numeric_limits< file_size_t >::max() ) &
-		{
-			check_file_is_valid();
-
-			if( static_cast< file_size_t >( offset_value ) > m_meta.file_total_size() )
-			{
-				throw exception_t{
-					fmt::format(
-						RESTINIO_FMT_FORMAT_STRING(
-							"invalid file offset: {}, while file size is {}" ),
-						offset_value,
-						m_meta.file_total_size() ) };
-			}
-
-			m_offset = offset_value;
-			m_size =
-				std::min< file_size_t >(
-					m_meta.file_total_size() - static_cast< file_size_t >( offset_value ),
-					size_value );
-
-			return *this;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		sendfile_t &&
 		offset_and_size(
 			file_offset_t offset_value,
 			file_size_t size_value = std::numeric_limits< file_size_t >::max() ) &&
-		{
-			return std::move( this->offset_and_size( offset_value, size_value ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		[[nodiscard]]
-		auto chunk_size() const noexcept { return m_chunk_size; }
+		auto chunk_size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		/** @name Set prefered chunk size to use in  write operation.
 		 * @brief Set the maximum possible size of the portion of data
@@ -367,23 +300,16 @@ class sendfile_t
 		///@{
 		sendfile_t &
 		chunk_size( sendfile_chunk_size_guarded_value_t chunk ) &
-		{
-			check_file_is_valid();
-
-			m_chunk_size = chunk.value();
-			return *this;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Set prefered chunk size to use in  write operation.
 		sendfile_t &&
 		chunk_size( sendfile_chunk_size_guarded_value_t chunk ) &&
-		{
-			return std::move( this->chunk_size( chunk ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		[[nodiscard]]
-		auto timelimit() const noexcept { return m_timelimit; }
+		auto timelimit() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		/** @name Set timelimit on  write operation..
 		 * @brief Set the maximum dureation of this sendfile operation
@@ -392,27 +318,18 @@ class sendfile_t
 		///@{
 		sendfile_t &
 		timelimit( std::chrono::steady_clock::duration timelimit_value ) &
-		{
-			check_file_is_valid();
-
-			m_timelimit = std::max( timelimit_value, std::chrono::steady_clock::duration::zero() );
-			return *this;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		sendfile_t &&
 		timelimit( std::chrono::steady_clock::duration timelimit_value ) &&
-		{
-			return std::move( this->timelimit( timelimit_value ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		//! Get the file descriptor of a given sendfile operation.
 		[[nodiscard]]
 		file_descriptor_t
 		file_descriptor() const noexcept
-		{
-			return m_file_descriptor.fd();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Take away the file description form sendfile object.
 		/*!
@@ -430,20 +347,13 @@ class sendfile_t
 		[[nodiscard]]
 		friend file_descriptor_holder_t
 		takeaway_file_descriptor( sendfile_t & target )
-		{
-			return std::move(target.m_file_descriptor);
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Check if stored file descriptor is valid, and throws if it is not.
 		void
 		check_file_is_valid() const
-		{
-			if( !is_valid() )
-			{
-				throw exception_t{ "invalid file descriptor" };
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Native file descriptor.
 		file_descriptor_holder_t m_file_descriptor;
@@ -485,9 +395,7 @@ sendfile(
 	file_meta_t meta,
 	//! The max size of a data to be send on a single iteration.
 	file_size_t chunk_size = sendfile_default_chunk_size ) noexcept
-{
-	return sendfile_t{ std::move( fd ), meta, chunk_size };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 [[nodiscard]]
 inline sendfile_t
@@ -496,13 +404,7 @@ sendfile(
 	const char * file_path,
 	//! The max size of a data to be send on a single iteration.
 	file_size_t chunk_size = sendfile_default_chunk_size )
-{
-	file_descriptor_holder_t fd{ open_file( file_path ) };
-
-	auto meta = get_file_meta< file_meta_t >( fd.fd() );
-
-	return sendfile( std::move( fd ), meta, chunk_size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 [[nodiscard]]
 inline sendfile_t
@@ -511,9 +413,7 @@ sendfile(
 	const std::string & file_path,
 	//! The max size of a data to be send on a single iteration.
 	file_size_t chunk_size = sendfile_default_chunk_size )
-{
-	return sendfile( file_path.c_str(), chunk_size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 [[nodiscard]]
 inline sendfile_t
@@ -522,12 +422,7 @@ sendfile(
 	string_view_t file_path,
 	//! The max size of a data to be send on a single iteration.
 	file_size_t chunk_size = sendfile_default_chunk_size )
-{
-	return
-		sendfile(
-			std::string{ file_path.data(), file_path.size() },
-			chunk_size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief Creates an instance for service sendfile operation.
@@ -550,13 +445,7 @@ sendfile(
 	const std::filesystem::path & file_path,
 	//! The max size of a data to be send on a single iteration.
 	file_size_t chunk_size = sendfile_default_chunk_size )
-{
-	file_descriptor_holder_t fd{ open_file( file_path ) };
-
-	auto meta = get_file_meta< file_meta_t >( fd.fd() );
-
-	return sendfile( std::move( fd ), meta, chunk_size );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 ///@}
 
 } /* namespace restinio */

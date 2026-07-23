@@ -25,21 +25,17 @@ namespace restinio
 	///@{
 	inline bool
 	error_is_operation_aborted( const asio_ns::error_code & ec ) noexcept
-	{
-		return ec == asio_ns::error::operation_aborted;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	inline bool
 	error_is_eof( const asio_ns::error_code & ec ) noexcept
-	{
-		return ec == asio_ns::error::eof;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 	///@}
 
 	namespace asio_ec
 	{
 		constexpr auto  eof = asio_ns::error::eof;
-		inline const auto & system_category() { return asio_ns::system_category(); }
+		inline const auto & system_category() { __builtin_trap() /* STUB: not implemented */; }
 	} /* namespace err */
 	//! \}
 
@@ -77,21 +73,17 @@ namespace restinio
 	//! @name Adoptation functions to cover differences between snad-alone and beast asio.
 	///@{
 	inline bool error_is_operation_aborted( const asio_ns::error_code & ec )
-	{
-		return ec == asio_ns::error::basic_errors::operation_aborted;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	inline bool error_is_eof( const asio_ns::error_code & ec )
-	{
-		return ec == asio_ns::error::misc_errors::eof;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 	///@}
 
 	namespace asio_ec
 	{
 		constexpr auto eof = asio_ns::error::misc_errors::eof;
 
-		inline const auto & system_category() { return ::boost::system::system_category(); }
+		inline const auto & system_category() { __builtin_trap() /* STUB: not implemented */; }
 
 	} /* namespace err */
 
@@ -158,35 +150,11 @@ class restinio_err_category_t : public error_category_base_t
 	public:
 		virtual const char*
 		name() const RESTINIO_ERROR_CATEGORY_NAME_NOEXCEPT override
-		{
-			return "restinio";
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		virtual std::string
 		message( int value ) const override
-		{
-			std::string result{};
-			switch( static_cast< asio_convertible_error_t >( value ) )
-			{
-				case asio_convertible_error_t::write_was_not_executed:
-					result.assign( "write operation was not" );
-					break;
-				case asio_convertible_error_t::write_group_destroyed_passively:
-					result.assign(
-						"write group destroyed without external notificato invokation" );
-					break;
-				case asio_convertible_error_t::async_write_call_failed:
-					result.assign(
-						"a call to async_write() failed" );
-					break;
-				case asio_convertible_error_t::async_read_some_at_call_failed:
-					result.assign(
-						"a call to async_read_some_at_call_failed() failed" );
-					break;
-			}
-
-			return result;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace impl */
@@ -197,10 +165,7 @@ class restinio_err_category_t : public error_category_base_t
 */
 inline const error_category_base_t &
 restinio_err_category()
-{
-	static impl::restinio_err_category_t instance;
-	return instance;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Make restinio error_code compatible with asio_ns::error_code.
 /*
@@ -208,9 +173,7 @@ restinio_err_category()
 */
 inline asio_ns::error_code
 make_asio_compaible_error( asio_convertible_error_t err ) noexcept
-{
-	return asio_ns::error_code{ static_cast< int >( err ), restinio_err_category() };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // Since Asio 1.17 the usage of asio::executor requires
 // a special define ASIO_USE_TS_EXECUTOR_AS_DEFAULT (otherwise the

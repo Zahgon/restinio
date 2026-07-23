@@ -45,24 +45,18 @@ struct state_listener_holder_t
 	state_listener_holder_t(
 		const Settings & settings )
 		:	m_connection_state_listener{ settings.connection_state_listener() }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Lambda >
 	void
 	call_state_listener( Lambda && lambda ) const
-	{
-		m_connection_state_listener->state_changed( lambda() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Lambda >
 	void
 	call_state_listener_suppressing_exceptions(
 		Lambda && lambda ) const noexcept
-	{
-		restinio::utils::suppress_exceptions_quietly( [&] {
-				m_connection_state_listener->state_changed( lambda() );
-			} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -77,22 +71,18 @@ template<>
 struct state_listener_holder_t< connection_state::noop_listener_t >
 {
 	template< typename Settings >
-	state_listener_holder_t( const Settings & ) { /* nothing to do */ }
+	state_listener_holder_t( const Settings & ) { __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Lambda >
 	void
 	call_state_listener( Lambda && /*lambda*/ ) const noexcept
-	{
-		/* nothing to do */
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Lambda >
 	void
 	call_state_listener_suppressing_exceptions(
 		Lambda && /*lambda*/ ) const noexcept
-	{
-		/* nothing to do */
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace connection_settings_details */
@@ -156,13 +146,7 @@ struct connection_settings_t final
 		,	m_logger{ settings.logger() }
 		,	m_timer_manager{ std::move( timer_manager ) }
 		,	m_extra_data_factory{ settings.giveaway_extra_data_factory() }
-	{
-		if( !m_timer_manager )
-			throw exception_t{ "timer manager not set" };
-
-		if( !m_extra_data_factory )
-			throw exception_t{ "extra_data_factory is nullptr" };
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Request handler factory.
 	std::unique_ptr< request_handler_t > m_request_handler;
@@ -199,9 +183,7 @@ struct connection_settings_t final
 	//! Create new timer guard.
 	auto
 	create_timer_guard()
-	{
-		return m_timer_manager->create_timer_guard();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Get a reference to extra-data-factory object.
@@ -211,9 +193,7 @@ struct connection_settings_t final
 	[[nodiscard]]
 	auto &
 	extra_data_factory() const noexcept
-	{
-		return *m_extra_data_factory;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 private:
 	//! Timer factory for timout guards.

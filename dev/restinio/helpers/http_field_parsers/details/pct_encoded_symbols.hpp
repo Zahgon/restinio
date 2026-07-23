@@ -55,13 +55,7 @@ using pct_encoded_result_type_t = std::array< char, 3 >;
 [[nodiscard]]
 inline auto
 pct_encoded_symbols_p()
-{
-	return produce< pct_encoded_result_type_t >(
-			symbol_p( '%' ) >> to_container(),
-			hexdigit_p() >> to_container(),
-			hexdigit_p() >> to_container()
-		);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // pct_encoded_symbols_consumer_t
@@ -80,9 +74,7 @@ struct pct_encoded_symbols_consumer_t
 {
 	void
 	consume( std::string & to, pct_encoded_result_type_t && from ) const
-	{
-		to.append( &from[0], from.size() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace details */

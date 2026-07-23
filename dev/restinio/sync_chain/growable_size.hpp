@@ -185,7 +185,7 @@ public:
 	public:
 		builder_t()
 			:	m_chain{ new growable_size_chain_t( creation_token_t{} ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @brief Stop adding of new handlers and acquire the chain instance.
@@ -197,9 +197,7 @@ public:
 		[[nodiscard]]
 		std::unique_ptr< growable_size_chain_t >
 		release() noexcept
-		{
-			return { std::move(m_chain) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @brief Add a new handler to the chain.
@@ -207,17 +205,7 @@ public:
 		template< typename Handler >
 		void
 		add( Handler && handler )
-		{
-			if( !m_chain )
-				throw exception_t{ "an attempt to add a handler to "
-						"a growable-size-chain builder that already "
-						"released"
-				};
-			m_chain->m_handlers.push_back(
-					growable_size_chain_t::handler_holder_t{
-							std::forward<Handler>(handler)
-					} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		std::unique_ptr< growable_size_chain_t > m_chain;
@@ -239,7 +227,7 @@ private:
 	 * It has that form because the default constructor is public and
 	 * marked as deleted.
 	 */
-	growable_size_chain_t( creation_token_t ) {}
+	growable_size_chain_t( creation_token_t ) { __builtin_trap() /* STUB: not implemented */; }
 
 public:
 	/*!
@@ -252,26 +240,7 @@ public:
 	[[nodiscard]]
 	request_handling_status_t
 	operator()( const actual_request_handle_t & req ) const
-	{
-		for( auto & h : m_handlers )
-		{
-			const request_handling_status_t result = h( req );
-
-			switch( result )
-			{
-				case request_handling_status_t::accepted:
-				case request_handling_status_t::rejected:
-					// There is no need to try next handler.
-					return result;
-
-				case request_handling_status_t::not_handled:
-					// Nothing to do. The next handler should be tried.
-					break;
-			}
-		}
-
-		return request_not_handled();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace sync_chain */

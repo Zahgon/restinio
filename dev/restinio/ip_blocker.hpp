@@ -41,7 +41,7 @@ enum class inspection_result_t
  * @since v.0.5.1
  */
 inline constexpr inspection_result_t
-deny() noexcept { return inspection_result_t::deny; }
+deny() noexcept { return {}; }
 
 /*!
  * @brief Shorthand for inspection_result_t::allow.
@@ -49,7 +49,7 @@ deny() noexcept { return inspection_result_t::deny; }
  * @since v.0.5.1
  */
 inline constexpr inspection_result_t
-allow() noexcept { return inspection_result_t::allow; }
+allow() noexcept { return {}; }
 
 //
 // incoming_info_t
@@ -69,11 +69,11 @@ public :
 	incoming_info_t(
 		endpoint_t remote_endpoint )
 		:	m_remote_endpoint{ remote_endpoint }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Remote endpoint of the new connection.
 	endpoint_t
-	remote_endpoint() const noexcept { return m_remote_endpoint; }
+	remote_endpoint() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 //

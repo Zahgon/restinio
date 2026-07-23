@@ -38,13 +38,11 @@ class io_context_holder_t
 public :
 	io_context_holder_t( io_context_shared_ptr_t context )
 		: m_context( std::move(context) )
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	io_context_shared_ptr_t
 	giveaway_context()
-	{
-		return std::move(m_context);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -63,9 +61,7 @@ public :
  */
 inline io_context_holder_t
 own_io_context()
-{
-	return { std::make_shared< asio_ns::io_context >() };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // external_io_context
@@ -85,13 +81,7 @@ own_io_context()
  */
 inline io_context_holder_t
 external_io_context( asio_ns::io_context & ctx )
-{
-	return { std::shared_ptr< asio_ns::io_context >(
-			std::addressof(ctx),
-			// Empty deleter.
-			[]( asio_ns::io_context * ){} )
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // http_server_t
@@ -195,35 +185,7 @@ class http_server_t
 			basic_server_settings_t< D, Traits > && settings )
 			:	m_io_context{ io_context.giveaway_context() }
 			,	m_cleanup_functor{ settings.giveaway_cleanup_func() }
-		{
-			// Since v.0.5.1 the presence of custom connection state
-			// listener should be checked before the start of HTTP server.
-			settings.ensure_valid_connection_state_listener();
-			// The presence of IP-blocker should also be checked.
-			settings.ensure_valid_ip_blocker();
-
-			// Now we can continue preparation of HTTP server.
-
-			using actual_settings_type = basic_server_settings_t<D, Traits>;
-
-			auto timer_factory = settings.timer_factory();
-			m_timer_manager = timer_factory->create( this->io_context() );
-
-			auto conn_settings =
-				std::make_shared< connection_settings_t >(
-					std::forward< actual_settings_type >(settings),
-					impl::create_parser_settings< typename Traits::http_methods_mapper_t >(),
-					m_timer_manager );
-
-			m_acceptor =
-				std::make_shared< acceptor_t >(
-					settings,
-					this->io_context(),
-					std::make_shared< connection_factory_t >(
-						conn_settings,
-						settings.socket_options_setter() ),
-					*( conn_settings->m_logger ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template<
 			typename Configurator,
@@ -240,17 +202,14 @@ class http_server_t
 					io_context,
 					exec_configurator< Traits, Configurator >(
 						std::forward< Configurator >( configurator ) ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! It is allowed to inherit from http_server_t
 		virtual ~http_server_t()
-		{
-			// Ensure server is closed after destruction of http_server instance.
-			close_sync();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get io_context on which server runs.
-		asio_ns::io_context & io_context() noexcept { return *m_io_context; }
+		asio_ns::io_context & io_context() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Starts server in async way.
 		/*!
@@ -269,25 +228,7 @@ class http_server_t
 		open_async(
 			Server_Open_Ok_CB open_ok_cb,
 			Server_Open_Error_CB open_err_cb )
-		{
-			asio_ns::post(
-				m_acceptor->get_open_close_operations_executor(),
-				[ this,
-					ok_cb = std::move( open_ok_cb ),
-					err_cb = std::move( open_err_cb ) ]{
-					try
-					{
-						open_sync();
-						call_nothrow_cb( ok_cb );
-					}
-					catch( ... )
-					{
-						call_nothrow_cb( [&err_cb] {
-								err_cb( std::current_exception() );
-							} );
-					}
-				} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Start server.
 		/*!
@@ -296,14 +237,7 @@ class http_server_t
 		*/
 		void
 		open_sync()
-		{
-			if( running_state_t::not_running == m_running_state )
-			{
-				m_timer_manager->start();
-				m_acceptor->open();
-				m_running_state = running_state_t::running;
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Closes server in async way.
 		/*!
@@ -348,25 +282,7 @@ class http_server_t
 		close_async(
 			Server_Close_Ok_CB close_ok_cb,
 			Server_Close_Error_CB close_err_cb )
-		{
-			asio_ns::post(
-				m_acceptor->get_open_close_operations_executor(),
-				[ this,
-					ok_cb = std::move( close_ok_cb ),
-					err_cb = std::move( close_err_cb ) ]{
-					try
-					{
-						close_sync();
-						call_nothrow_cb( ok_cb );
-					}
-					catch( ... )
-					{
-						call_nothrow_cb( [&err_cb] {
-								err_cb( std::current_exception() );
-							} );
-					}
-				} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Stop server.
 		/*!
@@ -375,15 +291,7 @@ class http_server_t
 		*/
 		void
 		close_sync()
-		{
-			if( running_state_t::running == m_running_state )
-			{
-				m_timer_manager->stop();
-				m_acceptor->close();
-				call_cleanup_functor();
-				m_running_state = running_state_t::not_running;
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! A wrapper for asio io_context where server is running.
@@ -419,20 +327,12 @@ class http_server_t
 		 */
 		void
 		call_cleanup_functor() noexcept
-		{
-			if( m_cleanup_functor )
-			{
-				cleanup_functor_t fn{ std::move(m_cleanup_functor) };
-				fn();
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Call callback and terminate the application if callback throws.
 		template< typename Callback >
 		static void call_nothrow_cb( Callback && cb ) noexcept
-		{
-			cb();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace restinio */

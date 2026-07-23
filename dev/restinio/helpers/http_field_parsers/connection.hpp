@@ -51,13 +51,7 @@ struct connection_value_t
 	[[nodiscard]]
 	static auto
 	make_parser()
-	{
-		return produce< connection_value_t >(
-			non_empty_comma_separated_list_p< value_container_t >(
-				token_p() >> to_lower()
-			) >> &connection_value_t::values
-		);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief An attempt to parse Connection HTTP-field.
@@ -67,9 +61,7 @@ struct connection_value_t
 	[[nodiscard]]
 	static expected_t< connection_value_t, restinio::easy_parser::parse_error_t >
 	try_parse( string_view_t what )
-	{
-		return restinio::easy_parser::try_parse( what, make_parser() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace http_field_parsers */

@@ -32,9 +32,9 @@ class at_exit_t
 	{
 		L m_lambda;
 	public :
-		at_exit_t( L && l ) : m_lambda{ std::forward<L>(l) } {}
-		at_exit_t( at_exit_t && o ) : m_lambda{ std::move(o.m_lambda) } {}
-		~at_exit_t() { m_lambda(); }
+		at_exit_t( L && l ) : m_lambda{ std::forward<L>(l) } { __builtin_trap() /* STUB: not implemented */; }
+		at_exit_t( at_exit_t && o ) : m_lambda{ std::move(o.m_lambda) } { __builtin_trap() /* STUB: not implemented */; }
+		~at_exit_t() { __builtin_trap() /* STUB: not implemented */; }
 	};
 
 } /* namespace scope_exit_details */
@@ -58,9 +58,7 @@ class at_exit_t
 template< typename L >
 scope_exit_details::at_exit_t< L >
 at_scope_exit( L && l )
-	{
-		return scope_exit_details::at_exit_t<L>{ std::forward<L>(l) };
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace utils */
 

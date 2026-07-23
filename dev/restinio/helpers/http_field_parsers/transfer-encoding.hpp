@@ -57,19 +57,19 @@ struct transfer_encoding_value_t
 
 	[[nodiscard]]
 	static constexpr known_transfer_coding_t chunked() noexcept
-	{ return known_transfer_coding_t::chunked; }
+	{ return {}; }
 
 	[[nodiscard]]
 	static constexpr known_transfer_coding_t compress() noexcept
-	{ return known_transfer_coding_t::compress; }
+	{ return {}; }
 
 	[[nodiscard]]
 	static constexpr known_transfer_coding_t deflate() noexcept
-	{ return known_transfer_coding_t::deflate; }
+	{ return {}; }
 
 	[[nodiscard]]
 	static constexpr known_transfer_coding_t gzip() noexcept
-	{ return known_transfer_coding_t::gzip; }
+	{ return {}; }
 
 	//! Description of transfer-extension.
 	struct transfer_extension_t
@@ -80,10 +80,7 @@ struct transfer_encoding_value_t
 		[[nodiscard]]
 		bool
 		operator==( const transfer_extension_t & o ) const noexcept
-		{
-			return std::tie(this->token, this->transfer_parameters) ==
-					std::tie(o.token, o.transfer_parameters);
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 	};
 
 	//! Type for one value from Transfer-Encoding HTTP-field.
@@ -104,31 +101,7 @@ struct transfer_encoding_value_t
 	[[nodiscard]]
 	static auto
 	make_parser()
-	{
-		return produce< transfer_encoding_value_t >(
-			non_empty_comma_separated_list_p< value_container_t >(
-				produce< value_t >(
-					alternatives(
-						expected_caseless_token_p("chunked")
-							>> just_result( chunked() ),
-						expected_caseless_token_p("compress")
-							>> just_result( compress() ),
-						expected_caseless_token_p("deflate")
-							>> just_result( deflate() ),
-						expected_caseless_token_p("gzip")
-							>> just_result( gzip() ),
-						expected_caseless_token_p("x-gzip")
-							>> just_result( gzip() ),
-						produce< transfer_extension_t >(
-							token_p() >> to_lower() >> &transfer_extension_t::token,
-							params_with_value_p()
-									>> &transfer_extension_t::transfer_parameters
-						) >> as_result()
-					)
-				)
-			) >> &transfer_encoding_value_t::values
-		);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief An attempt to parse Transfer-Encoding HTTP-field.
@@ -140,9 +113,7 @@ struct transfer_encoding_value_t
 		transfer_encoding_value_t,
 		restinio::easy_parser::parse_error_t >
 	try_parse( string_view_t what )
-	{
-		return restinio::easy_parser::try_parse( what, make_parser() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace http_field_parsers */

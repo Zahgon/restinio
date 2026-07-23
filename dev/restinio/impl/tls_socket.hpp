@@ -50,29 +50,22 @@ class tls_socket_t
 			context_handle_t tls_context )
 			:	m_context{ std::move( tls_context ) }
 			,	m_socket{ std::make_unique< socket_t >( io_context, *m_context ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		tls_socket_t( tls_socket_t && ) = default;
 		tls_socket_t & operator = ( tls_socket_t && ) = default;
 
 		void
 		swap( tls_socket_t & sock )
-		{
-			std::swap( m_context, sock.m_context );
-			std::swap( m_socket, sock.m_socket );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		auto &
 		lowest_layer()
-		{
-			return m_socket->lowest_layer();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		const auto &
 		lowest_layer() const
-		{
-			return m_socket->lowest_layer();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * \brief Get an access to underlying Asio's socket.
@@ -85,9 +78,7 @@ class tls_socket_t
 		 */
 		socket_t &
 		asio_ssl_stream()
-		{
-			return *m_socket;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * \brief Get an access to underlying Asio's socket.
@@ -100,69 +91,49 @@ class tls_socket_t
 		 */
 		const socket_t &
 		asio_ssl_stream() const
-		{
-			return *m_socket;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		auto
 		get_executor()
-		{
-			return this->lowest_layer().get_executor();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		auto
 		remote_endpoint() const
-		{
-			return this->lowest_layer().remote_endpoint();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		auto
 		is_open() const
-		{
-			return this->lowest_layer().is_open();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template< typename... Args >
 		void
 		cancel( Args &&... args )
-		{
-			this->lowest_layer().cancel( std::forward< Args >( args )... );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template< typename... Args >
 		auto
 		async_read_some( Args &&... args )
-		{
-			return m_socket->async_read_some( std::forward< Args >( args )... );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template< typename... Args >
 		auto
 		async_write_some( Args &&... args )
-		{
-			return m_socket->async_write_some( std::forward< Args >( args )... );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template< typename... Args >
 		void
 		shutdown( Args &&... args )
-		{
-			this->lowest_layer().shutdown( std::forward< Args >( args )... );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template< typename... Args >
 		void
 		close( Args &&... args )
-		{
-			this->lowest_layer().close( std::forward< Args >( args )... );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template< typename... Args >
 		auto
 		async_handshake( Args &&... args )
-		{
-			return m_socket->async_handshake( std::forward< Args >( args )... );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		context_handle_t m_context;

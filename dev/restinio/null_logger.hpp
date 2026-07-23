@@ -25,22 +25,22 @@ class null_logger_t
 		template< typename Message_Builder >
 		constexpr void
 		trace( Message_Builder && ) const noexcept
-		{}
+		{ }
 
 		template< typename Message_Builder >
 		constexpr void
 		info( Message_Builder && ) const noexcept
-		{}
+		{ }
 
 		template< typename Message_Builder >
 		constexpr void
 		warn( Message_Builder && ) const noexcept
-		{}
+		{ }
 
 		template< typename Message_Builder >
 		constexpr void
 		error( Message_Builder && ) const noexcept
-		{}
+		{ }
 };
 
 } /* namespace restinio */

@@ -67,7 +67,7 @@ class writable_base_t
 		writable_base_t & operator = ( writable_base_t && ) = delete;
 
 		virtual ~writable_base_t()
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Move this buffer enitity to a given location.
 		//! \note storage must have a sufficient space and proper alignment.
@@ -92,7 +92,7 @@ class buf_iface_t : public writable_base_t
 class empty_buf_t final : public buf_iface_t
 {
 	public:
-		empty_buf_t() noexcept {}
+		empty_buf_t() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		empty_buf_t( const empty_buf_t & ) = delete;
 		empty_buf_t & operator = ( const empty_buf_t & ) = delete;
@@ -107,14 +107,10 @@ class empty_buf_t final : public buf_iface_t
 		*/
 		///@{
 		virtual asio_ns::const_buffer buffer() const override
-		{
-			return asio_ns::const_buffer{ nullptr, 0 };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		virtual void relocate_to( void * storage ) override
-		{
-			new( storage ) empty_buf_t{};
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		/*!
@@ -123,7 +119,7 @@ class empty_buf_t final : public buf_iface_t
 			\see buf_iface_t
 		*/
 		///@{
-		virtual std::size_t size() const override { return  0; }
+		virtual std::size_t size() const override { __builtin_trap() /* STUB: not implemented */; }
 		///@}
 };
 
@@ -136,7 +132,7 @@ class const_buf_t final : public buf_iface_t
 		constexpr const_buf_t( const void * data, std::size_t size ) noexcept
 			:	m_data{ data }
 			,	m_size{ size }
-		{}
+		{ }
 
 		const_buf_t( const const_buf_t & ) = delete;
 		const_buf_t & operator = ( const const_buf_t & ) = delete;
@@ -151,14 +147,10 @@ class const_buf_t final : public buf_iface_t
 		*/
 		///@{
 		virtual asio_ns::const_buffer buffer() const override
-		{
-			return asio_ns::const_buffer{ m_data, m_size };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		virtual void relocate_to( void * storage ) override
-		{
-			new( storage ) const_buf_t{ std::move( *this ) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		/*!
@@ -167,7 +159,7 @@ class const_buf_t final : public buf_iface_t
 			\see buf_iface_t
 		*/
 		///@{
-		virtual std::size_t size() const override { return m_size; }
+		virtual std::size_t size() const override { __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 	private:
@@ -212,7 +204,7 @@ class datasizeable_buf_t final : public buf_iface_t
 	public:
 		datasizeable_buf_t( Datasizeable buf )
 			:	m_custom_buffer{ std::move( buf ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		datasizeable_buf_t( datasizeable_buf_t && ) noexcept = default; // allow only explicit move.
 
@@ -223,16 +215,10 @@ class datasizeable_buf_t final : public buf_iface_t
 		*/
 		///@{
 		virtual asio_ns::const_buffer buffer() const override
-		{
-			return asio_ns::const_buffer{
-				m_custom_buffer.data(),
-				m_custom_buffer.size() };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		virtual void relocate_to( void * storage ) override
-		{
-			new( storage ) datasizeable_buf_t{ std::move( *this ) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		/*!
@@ -241,7 +227,7 @@ class datasizeable_buf_t final : public buf_iface_t
 			\see buf_iface_t
 		*/
 		///@{
-		virtual std::size_t size() const override { return m_custom_buffer.size(); }
+		virtual std::size_t size() const override { __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 	private:
@@ -279,7 +265,7 @@ class shared_datasizeable_buf_t final : public buf_iface_t
 
 		shared_datasizeable_buf_t( shared_ptr_t buf_ptr ) noexcept
 			:	m_buf_ptr{ std::move( buf_ptr ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		shared_datasizeable_buf_t( const shared_datasizeable_buf_t & ) = delete;
 		shared_datasizeable_buf_t & operator = ( const shared_datasizeable_buf_t & ) = delete;
@@ -294,14 +280,10 @@ class shared_datasizeable_buf_t final : public buf_iface_t
 		*/
 		///@{
 		virtual asio_ns::const_buffer buffer() const override
-		{
-			return asio_ns::const_buffer{ m_buf_ptr->data(), m_buf_ptr->size() };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		virtual void relocate_to( void * storage ) override
-		{
-			new( storage ) shared_datasizeable_buf_t{ std::move( *this ) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		/*!
@@ -310,7 +292,7 @@ class shared_datasizeable_buf_t final : public buf_iface_t
 			\see buf_iface_t
 		*/
 		///@{
-		virtual std::size_t size() const override { return m_buf_ptr->size(); }
+		virtual std::size_t size() const override { __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 	private:
@@ -330,7 +312,7 @@ struct sendfile_write_operation_t : public writable_base_t
 
 		sendfile_write_operation_t( sendfile_t && sf_opts )
 			:	m_sendfile_options{ std::make_unique< sendfile_t >( std::move( sf_opts ) ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		sendfile_write_operation_t( const sendfile_write_operation_t & ) = delete;
 		sendfile_write_operation_t & operator = ( const sendfile_write_operation_t & ) = delete;
@@ -345,17 +327,10 @@ struct sendfile_write_operation_t : public writable_base_t
 		*/
 		///@{
 		virtual void relocate_to( void * storage ) override
-		{
-			new( storage ) sendfile_write_operation_t{ std::move( *this ) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		virtual std::size_t size() const override
-		{
-			return m_sendfile_options
-				? ::restinio::utils::impl::uint64_to_size_t(
-						m_sendfile_options->size())
-				: std::size_t{ 0 };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		//! Get sendfile operation detaiols.
@@ -366,9 +341,7 @@ struct sendfile_write_operation_t : public writable_base_t
 		*/
 		sendfile_t &
 		sendfile_options() noexcept
-		{
-			return *m_sendfile_options;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! A pointer to sendfile operation details.
@@ -413,7 +386,7 @@ struct const_buffer_t
 		std::size_t size ) noexcept
 		:	m_str{ str }
 		,	m_size{ size }
-	{}
+	{ }
 
 	const void * const m_str;
 	const std::size_t m_size;
@@ -423,15 +396,11 @@ struct const_buffer_t
 ///@{
 inline constexpr const_buffer_t
 const_buffer( const void * str, std::size_t size ) noexcept
-{
-	return const_buffer_t{ str, size };
-}
+{ return {}; }
 
 inline const_buffer_t
 const_buffer( const char * str ) noexcept
-{
-	return const_buffer( str, std::strlen( str ) );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 ///@}
 
 //
@@ -528,15 +497,11 @@ class writable_item_t
 
 		writable_item_t()
 			:	m_write_type{ writable_item_type_t::trivial_write_operation }
-		{
-			new( m_storage.data() ) impl::empty_buf_t{};
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		writable_item_t( const_buffer_t const_buf )
 			:	m_write_type{ writable_item_type_t::trivial_write_operation }
-		{
-			new( m_storage.data() ) impl::const_buf_t{ const_buf.m_str, const_buf.m_size };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template <
 			typename Datasizeable,
@@ -547,79 +512,47 @@ class writable_item_t
 						Datasizeable >::value > >
 		writable_item_t( Datasizeable ds )
 			:	m_write_type{ writable_item_type_t::trivial_write_operation }
-		{
-			static_assert(
-				sizeof( impl::datasizeable_buf_t< Datasizeable > ) <= impl::needed_storage_max_size,
-				"size of type is too big" );
-
-			new( m_storage.data() ) impl::datasizeable_buf_t< Datasizeable >{ std::move( ds ) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		writable_item_t( const char * str )
 			// We can't be sure whether it is valid to consider
 			// data pointed by str a const buffer, so we make a string copy here.
 			:	writable_item_t{ std::string{ str } }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template < typename Datasizeable >
 		writable_item_t( std::shared_ptr< Datasizeable > sp )
 			:	m_write_type{ writable_item_type_t::trivial_write_operation }
-		{
-			static_assert(
-				sizeof( impl::shared_datasizeable_buf_t< Datasizeable > ) <= impl::needed_storage_max_size,
-				"size of shared_ptr on a type is too big" );
-
-			if( !sp )
-				throw exception_t{ "empty shared_ptr cannot be used as buffer" };
-
-			new( m_storage.data() ) impl::shared_datasizeable_buf_t< Datasizeable >{ std::move( sp ) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		writable_item_t( sendfile_t sf_opts )
 			:	m_write_type{ writable_item_type_t::file_write_operation }
-		{
-			new( m_storage.data() ) impl::sendfile_write_operation_t{ std::move( sf_opts ) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		writable_item_t( writable_item_t && b )
 			:	m_write_type{ b.m_write_type }
-		{
-			b.get_writable_base()->relocate_to( m_storage.data() );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		writable_item_t &
 		operator = ( writable_item_t && b )
-		{
-			if( this != &b )
-			{
-				destroy_stored_buffer();
-				m_write_type = b.m_write_type;
-				b.get_writable_base()->relocate_to( m_storage.data() );
-			}
-
-			return *this;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		~writable_item_t()
-		{
-			destroy_stored_buffer();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get a type of a stored buffer object.
 		writable_item_type_t
 		write_type() const noexcept
-		{
-			return m_write_type;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get the size of the underlying buffer object.
-		std::size_t size() const { return get_writable_base()->size(); }
+		std::size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Create a buf reference object used by ASIO.
 		/*!
 			\note Stored buffer must be of writable_item_type_t::trivial_write_operation.
 		*/
-		asio_ns::const_buffer buf() const { return get_buf()->buffer(); }
+		asio_ns::const_buffer buf() const { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get a reference to a sendfile operation.
 		/*!
@@ -630,17 +563,12 @@ class writable_item_t
 		*/
 		sendfile_t &
 		sendfile_operation()
-		{
-			return get_sfwo()->sendfile_options();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		void
 		destroy_stored_buffer()
-		{
-			using dtor_writable_base_t = impl::writable_base_t;
-			get_writable_base()->~dtor_writable_base_t();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		writable_item_type_t m_write_type;
 
@@ -651,38 +579,23 @@ class writable_item_t
 
 		//! Access as writable_base_t item.
 		const impl::writable_base_t * get_writable_base() const noexcept
-		{
-			return std::launder(
-					reinterpret_cast< const impl::writable_base_t * >( m_storage.data() ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Access as writable_base_t item.
 		impl::writable_base_t * get_writable_base() noexcept
-		{
-			return std::launder(
-					reinterpret_cast< impl::writable_base_t * >( m_storage.data() ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Access as trivial buf item.
 		const impl::buf_iface_t * get_buf() const noexcept
-		{
-			return std::launder(
-					reinterpret_cast< const impl::buf_iface_t * >( m_storage.data() ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Access as trivial buf item.
 		impl::buf_iface_t * get_buf() noexcept
-		{
-			return std::launder(
-					reinterpret_cast< impl::buf_iface_t * >( m_storage.data() ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Access as sendfile_write_operation_t item.
 		impl::sendfile_write_operation_t * get_sfwo() noexcept
-		{
-			return std::launder(
-					reinterpret_cast< impl::sendfile_write_operation_t * >( m_storage.data() ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		//! A storage for a buffer object of various types.
@@ -729,12 +642,7 @@ class write_group_t
 		//! Swap two groups.
 		friend void
 		swap( write_group_t & left, write_group_t & right ) noexcept
-		{
-			using std::swap;
-			swap( left.m_items, right.m_items );
-			swap( left.m_status_line_size, right.m_status_line_size );
-			swap( left.m_after_write_notificator, right.m_after_write_notificator );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Construct write group with a given bunch of writable items.
 		explicit write_group_t(
@@ -742,7 +650,7 @@ class write_group_t
 			writable_items_container_t items ) noexcept
 			:	m_items{ std::move( items ) }
 			,	m_status_line_size{ 0 }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/** @name Copy semantics.
 		 * @brief Not allowed.
@@ -760,18 +668,10 @@ class write_group_t
 			:	m_items{ std::move( wg.m_items ) }
 			,	m_status_line_size{ wg.m_status_line_size }
 			,	m_after_write_notificator{ std::move( wg.m_after_write_notificator ) }
-		{
-			wg.m_after_write_notificator = write_status_cb_t{}; // Make sure src is cleaned.
-			wg.m_status_line_size = 0;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		write_group_t & operator = ( write_group_t && wg ) noexcept
-		{
-			write_group_t tmp{ std::move( wg ) };
-			swap( *this, tmp );
-
-			return *this;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		//! Destruct object.
@@ -779,16 +679,7 @@ class write_group_t
 			If notificator was not called it would be invoked with error.
 		*/
 		~write_group_t() noexcept
-		{
-			if( m_after_write_notificator )
-			{
-				restinio::utils::suppress_exceptions_quietly( [&] {
-						invoke_after_write_notificator_if_exists(
-							make_asio_compaible_error(
-								asio_convertible_error_t::write_group_destroyed_passively ) );
-					} );
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/** @name Auxiliary data.
 		 * @brief Accessors for working with auxiliary data.
@@ -796,85 +687,38 @@ class write_group_t
 		///@{
 		void
 		status_line_size( std::size_t n )
-		{
-			if( std::size_t{0} != n )
-			{
-				if( m_items.empty() )
-				{
-					throw exception_t{
-						"cannot set status line size for empty write group" };
-				}
-
-				if( writable_item_type_t::trivial_write_operation !=
-					m_items.front().write_type() )
-				{
-					throw exception_t{
-						"cannot set status line size for write group: "
-						"first writable item must be 'trivial_write_operation'" };
-				}
-
-				if( m_items.front().size() < n )
-				{
-					throw exception_t{
-						"cannot set status line size for write group: "
-						"first writable item size is less than provided value" };
-				}
-
-				m_status_line_size = n;
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get status line size.
 		std::size_t
 		status_line_size() const noexcept
-		{
-			return m_status_line_size;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Set after write notificator.
 		void
 		after_write_notificator( write_status_cb_t notificator ) noexcept
-		{
-			m_after_write_notificator = std::move( notificator );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Is there an after write notificator set?
 		bool
 		has_after_write_notificator() const noexcept
-		{
-			return static_cast< bool >( m_after_write_notificator );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get after write notificator.
 		void
 		invoke_after_write_notificator_if_exists( const asio_ns::error_code & ec )
-		{
-			if( m_after_write_notificator )
-			{
-				auto tmp = std::move( m_after_write_notificator );
-
-				// Make sure we clean notificator,
-				// because on some platforms/compilers `std::move()` does not clean it.
-				m_after_write_notificator = write_status_cb_t{};
-
-				tmp( ec );
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		//! Get the count of stored items.
 		auto
 		items_count() const noexcept
-		{
-			return m_items.size();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get access to the stored items.
 		const auto &
 		items() const noexcept
-		{
-			return m_items;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get access to the stored items.
 		/*!
@@ -885,27 +729,12 @@ class write_group_t
 		*/
 		auto &
 		items() noexcept
-		{
-			return m_items;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Reset group.
 		void
 		reset() noexcept
-		{
-
-			RESTINIO_ENSURE_NOEXCEPT_CALL( m_items.clear() );
-			m_status_line_size = 0;
-
-			// This assign is expected to be noexcept.
-			// And it is on some compilers.
-			// But for some compilers std::function::operator= is not noexcept
-			// (for example for Visual C++ from VisualStudio 2017).
-			// So we have to hope that this assign won't throw.
-			// Otherwise there is no way to recover from an exception
-			// from std::function::operator= in that place.
-			m_after_write_notificator = write_status_cb_t{};
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Merges with another group.
 		/*!
@@ -914,17 +743,7 @@ class write_group_t
 		*/
 		void
 		merge( write_group_t second )
-		{
-			auto & second_items = second.m_items;
-			m_items.reserve( m_items.size() + second_items.size() );
-
-			std::move(
-				begin( second_items ),
-				end( second_items ),
-				std::back_inserter( m_items ) );
-
-			m_after_write_notificator = std::move( second.m_after_write_notificator );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! A buffer objects included in this group.

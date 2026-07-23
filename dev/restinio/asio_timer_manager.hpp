@@ -35,7 +35,7 @@ class asio_timer_manager_t final
 			std::chrono::steady_clock::duration check_period )
 			:	m_io_context{ io_context }
 			,	m_check_period{ check_period }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Timer guard for async operations.
 		class timer_guard_t final
@@ -46,24 +46,12 @@ class asio_timer_manager_t final
 					std::chrono::steady_clock::duration check_period ) noexcept
 					:	m_operation_timer{ io_context }
 					,	m_check_period{ check_period }
-				{}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! Schedule timeouts check invocation.
 				void
 				schedule( tcp_connection_ctx_weak_handle_t weak_handle )
-				{
-					m_operation_timer.expires_after( m_check_period );
-					m_operation_timer.async_wait(
-							[ weak_handle = std::move( weak_handle ) ]( const auto & ec ){
-									if( !ec )
-									{
-										if( auto h = weak_handle.lock() )
-										{
-											h->check_timeout( h );
-										}
-									}
-								} );
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! Cancel timeout guard if any.
 				/*!
@@ -72,10 +60,7 @@ class asio_timer_manager_t final
 				 */
 				void
 				cancel() noexcept
-				{
-					restinio::utils::suppress_exceptions_quietly(
-							[this]{ m_operation_timer.cancel(); } );
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 			private:
 				asio_ns::steady_timer m_operation_timer;
@@ -86,14 +71,12 @@ class asio_timer_manager_t final
 		//! Create guard for connection.
 		timer_guard_t
 		create_timer_guard() const
-		{
-			return timer_guard_t{ m_io_context, m_check_period };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! @name Start/stop timer manager.
 		///@{
-		void start() const noexcept {}
-		void stop() const noexcept {}
+		void start() const noexcept { __builtin_trap() /* STUB: not implemented */; }
+		void stop() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 		///@}
 
 		struct factory_t final
@@ -102,17 +85,15 @@ class asio_timer_manager_t final
 			const std::chrono::steady_clock::duration
 				m_check_period{ std::chrono::seconds{ 1 } };
 
-			factory_t() noexcept {}
+			factory_t() noexcept { __builtin_trap() /* STUB: not implemented */; }
 			factory_t( std::chrono::steady_clock::duration check_period ) noexcept
 				:	m_check_period{ check_period }
-			{}
+			{ __builtin_trap() /* STUB: not implemented */; }
 
 			//! Create an instance of timer manager.
 			auto
 			create( asio_ns::io_context & io_context ) const
-			{
-				return std::make_shared< asio_timer_manager_t >( io_context, m_check_period );
-			}
+			{ __builtin_trap() /* STUB: not implemented */; }
 		};
 
 	private:

@@ -78,88 +78,63 @@ public:
 
 	[[nodiscard]]
 	std::size_t
-	max_url_size() const noexcept { return m_max_url_size; }
+	max_url_size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &
 	max_url_size( std::size_t value ) & noexcept
-	{
-		m_max_url_size = value;
-		return *this;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &&
 	max_url_size( std::size_t value ) && noexcept
-	{
-		return std::move(max_url_size(value));
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	std::size_t
-	max_field_name_size() const noexcept { return m_max_field_name_size; }
+	max_field_name_size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &
 	max_field_name_size( std::size_t value ) & noexcept
-	{
-		m_max_field_name_size = value;
-		return *this;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &&
 	max_field_name_size( std::size_t value ) && noexcept
-	{
-		return std::move(max_field_name_size(value));
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	std::size_t
-	max_field_value_size() const noexcept { return m_max_field_value_size; }
+	max_field_value_size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &
 	max_field_value_size( std::size_t value ) & noexcept
-	{
-		m_max_field_value_size = value;
-		return *this;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &&
 	max_field_value_size( std::size_t value ) && noexcept
-	{
-		return std::move(max_field_value_size(value));
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	std::size_t
-	max_field_count() const noexcept { return m_max_field_count; }
+	max_field_count() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &
 	max_field_count( std::size_t value ) & noexcept
-	{
-		m_max_field_count = value;
-		return *this;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &&
 	max_field_count( std::size_t value ) && noexcept
-	{
-		return std::move(max_field_count(value));
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	std::uint64_t
-	max_body_size() const noexcept { return m_max_body_size; }
+	max_body_size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &
 	max_body_size( std::uint64_t value ) & noexcept
-	{
-		m_max_body_size = value;
-		return *this;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	incoming_http_msg_limits_t &&
 	max_body_size( std::uint64_t value ) && noexcept
-	{
-		return std::move(max_body_size(value));
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace restinio */

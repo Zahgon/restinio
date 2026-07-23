@@ -71,13 +71,7 @@ class route_params_t final
 			string_view_t match,
 			named_parameters_container_t named_parameters,
 			indexed_parameters_container_t indexed_parameters )
-		{
-			m_request_target = std::move( request_target );
-			m_key_names_buffer = std::move( key_names_buffer );
-			m_match = match;
-			m_named_parameters = std::move( named_parameters );
-			m_indexed_parameters = std::move( indexed_parameters );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	public:
 		route_params_t() = default;
@@ -89,80 +83,43 @@ class route_params_t final
 		route_params_t & operator = ( const route_params_t & ) = delete;
 
 		//! Matched route.
-		string_view_t match() const noexcept { return m_match; }
+		string_view_t match() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get named parameter.
 		string_view_t
 		operator [] ( string_view_t key ) const
-		{
-			return find_named_parameter_with_check( key ).second;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Check parameter.
 		bool
 		has( string_view_t key ) const noexcept
-		{
-			return m_named_parameters.end() != find_named_parameter( key );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get the value of a parameter if it exists.
 		//! @since v.0.4.4
 		std::optional< string_view_t >
 		get_param( string_view_t key ) const noexcept
-		{
-			const auto it = find_named_parameter( key );
-
-			return m_named_parameters.end() != it ?
-				std::optional< string_view_t >{ it->second } :
-				std::optional< string_view_t >{ std::nullopt };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get indexed parameter.
 		string_view_t
 		operator [] ( std::size_t i ) const
-		{
-			if( i >= m_indexed_parameters.size() )
-				throw exception_t{
-					fmt::format(
-						RESTINIO_FMT_FORMAT_STRING( "invalid parameter index: {}" ),
-						i )
-				};
-
-			return m_indexed_parameters.at( i );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get number of parameters.
 		//! \{
-		auto named_parameters_size() const noexcept { return m_named_parameters.size(); }
-		auto indexed_parameters_size() const noexcept { return m_indexed_parameters.size(); }
+		auto named_parameters_size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
+		auto indexed_parameters_size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 		//! \}
 
 	private:
 		named_parameters_container_t::const_iterator
 		find_named_parameter( string_view_t key ) const noexcept
-		{
-			return
-				std::find_if(
-					m_named_parameters.begin(),
-					m_named_parameters.end(),
-					[&]( const auto p ){
-						return key == p.first;
-					} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		named_parameters_container_t::const_reference
 		find_named_parameter_with_check( string_view_t key ) const
-		{
-			auto it = find_named_parameter( key );
-
-			if( m_named_parameters.end() == it )
-				throw exception_t{
-					fmt::format(
-						RESTINIO_FMT_FORMAT_STRING( "invalid parameter name: {}" ),
-						std::string{ key.data(), key.size() } ) };
-
-			return *it;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! A raw request target.
 		/*!
@@ -210,28 +167,17 @@ struct route_params_accessor_t
 		string_view_t match_,
 		route_params_t::named_parameters_container_t named_parameters,
 		route_params_t::indexed_parameters_container_t indexed_parameters )
-	{
-		rp.match(
-			std::move( request_target ),
-			std::move( key_names_buffer ),
-			match_,
-			std::move( named_parameters ),
-			std::move( indexed_parameters ) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get values containers for all parameters (used in unit tests).
 	//! \{
 	static const auto &
 	named_parameters( const route_params_t & rp ) noexcept
-	{
-		return rp.m_named_parameters;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	static const auto &
 	indexed_parameters( const route_params_t & rp ) noexcept
-	{
-		return rp.m_indexed_parameters;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 	//! \}
 };
 
@@ -248,7 +194,7 @@ class route_params_appender_t
 			route_params_t::indexed_parameters_container_t & indexed_parameters )
 			:	m_named_parameters{ named_parameters }
 			,	m_indexed_parameters{ indexed_parameters }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		route_params_appender_t( const route_params_appender_t & ) = delete;
 		route_params_appender_t( route_params_appender_t && ) = delete;
@@ -257,15 +203,11 @@ class route_params_appender_t
 
 		void
 		add_named_param( string_view_t key, string_view_t value )
-		{
-			m_named_parameters.emplace_back( key, value );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		add_indexed_param( string_view_t value )
-		{
-			m_indexed_parameters.emplace_back( value );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		route_params_t::named_parameters_container_t & m_named_parameters;
@@ -296,9 +238,7 @@ class route_matcher_t
 			:	m_route_regex{ std::move( route_regex ) }
 			,	m_named_params_buffer{ std::move( named_params_buffer ) }
 			,	m_param_appender_sequence{ std::move( param_appender_sequence ) }
-		{
-			assign( m_method_matcher, std::move(method) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * Creates matcher with a given parameters.
@@ -317,11 +257,7 @@ class route_matcher_t
 			:	m_route_regex{ std::move( route_regex ) }
 			,	m_named_params_buffer{ std::move( named_params_buffer ) }
 			,	m_param_appender_sequence{ std::move( param_appender_sequence ) }
-		{
-			assign(
-					m_method_matcher,
-					std::forward<Method_Matcher>(method_matcher) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		route_matcher_t() = default;
 		route_matcher_t( route_matcher_t && ) = default;
@@ -331,77 +267,14 @@ class route_matcher_t
 		match_route(
 			target_path_holder_t & target_path,
 			route_params_t & parameters ) const
-		{
-			match_results_t matches;
-			if( Regex_Engine::try_match(
-					target_path.view(),
-					m_route_regex,
-					matches ) )
-			{
-				assert( m_param_appender_sequence.size() + 1 >= matches.size() );
-
-				// Data for route_params_t initialization.
-
-				auto captured_params = target_path.giveout_data();
-
-				const string_view_t match{
-					captured_params.get() + Regex_Engine::submatch_begin_pos( matches[0] ),
-					Regex_Engine::submatch_end_pos( matches[0] ) -
-						Regex_Engine::submatch_begin_pos( matches[0] ) } ;
-
-				route_params_t::named_parameters_container_t named_parameters;
-				route_params_t::indexed_parameters_container_t indexed_parameters;
-
-				route_params_appender_t param_appender{ named_parameters, indexed_parameters };
-
-				// Std regex and pcre engines handle
-				// trailing groups with empty values differently.
-				// Std despite they are empty includes them in the list of match results;
-				// Pcre on the other hand does not.
-				// So the second for is for pushing empty values
-				std::size_t i = 1;
-				for( ; i < matches.size(); ++i )
-				{
-					const auto & m = matches[ i ];
-					m_param_appender_sequence[ i - 1](
-						param_appender,
-						string_view_t{
-							captured_params.get() + Regex_Engine::submatch_begin_pos( m ),
-							Regex_Engine::submatch_end_pos( m ) -
-								Regex_Engine::submatch_begin_pos( m ) } );
-				}
-
-				for( ; i < m_param_appender_sequence.size() + 1; ++i )
-				{
-					m_param_appender_sequence[ i - 1 ](
-						param_appender,
-						string_view_t{ captured_params.get(), 0 } );
-				}
-
-				// Init route parameters.
-				route_params_accessor_t::match(
-						parameters,
-						std::move( captured_params ),
-						m_named_params_buffer, // Do not move (it is used on each match).
-						std::move( match ),
-						std::move( named_parameters ),
-						std::move( indexed_parameters ) );
-
-				return true;
-			}
-
-			return false;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		inline bool
 		operator () (
 			const http_request_header_t & h,
 			target_path_holder_t & target_path,
 			route_params_t & parameters ) const
-		{
-			return m_method_matcher->match( h.method() ) &&
-					match_route( target_path, parameters );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! HTTP method to match.
@@ -499,7 +372,7 @@ class generic_express_route_entry_t
 					std::move( matcher_data.m_named_params_buffer ),
 					std::move( matcher_data.m_param_appender_sequence ) }
 			,	m_handler{ std::move( handler ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	public:
 		generic_express_route_entry_t(
@@ -526,7 +399,7 @@ class generic_express_route_entry_t
 						route_path,
 						options ),
 					std::move( handler ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template< typename Method_Matcher >
 		generic_express_route_entry_t(
@@ -538,7 +411,7 @@ class generic_express_route_entry_t
 					route_path,
 					path2regex::options_t{},
 					std::move( handler ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Checks if request header matches entry,
 		//! and if so, set route params.
@@ -548,17 +421,13 @@ class generic_express_route_entry_t
 			const http_request_header_t & h,
 			impl::target_path_holder_t & target_path,
 			route_params_t & params ) const
-		{
-			return m_matcher( h, target_path, params );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Calls a handler of given request with given params.
 		[[nodiscard]]
 		request_handling_status_t
 		handle( actual_request_handle_t rh, route_params_t rp ) const
-		{
-			return m_handler( std::move( rh ), std::move( rp ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		impl::route_matcher_t< Regex_Engine > m_matcher;
@@ -632,28 +501,7 @@ class generic_express_router_t
 		[[nodiscard]]
 		request_handling_status_t
 		operator()( actual_request_handle_t req ) const
-		{
-			impl::target_path_holder_t target_path{ req->header().path() };
-			route_params_t params;
-			for( const auto & entry : m_handlers )
-			{
-				if( entry.match( req->header(), target_path, params ) )
-				{
-					return entry.handle( std::move( req ), std::move( params ) );
-				}
-			}
-
-			// Here: none of the routes matches this handler.
-
-			if( m_non_matched_request_handler )
-			{
-				// If non matched request handler is set
-				// then call it.
-				return m_non_matched_request_handler( std::move( req ) );
-			}
-
-			return request_not_handled();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Add handlers.
 		//! \{
@@ -663,13 +511,7 @@ class generic_express_router_t
 			Method_Matcher && method_matcher,
 			string_view_t route_path,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				std::forward<Method_Matcher>(method_matcher),
-				route_path,
-				path2regex::options_t{},
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		template< typename Method_Matcher >
 		void
@@ -678,141 +520,78 @@ class generic_express_router_t
 			string_view_t route_path,
 			const path2regex::options_t & options,
 			actual_request_handler_t handler )
-		{
-			m_handlers.emplace_back(
-					std::forward<Method_Matcher>(method_matcher),
-					route_path,
-					options,
-					std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_delete(
 			string_view_t route_path,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_delete(),
-				route_path,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_delete(
 			string_view_t route_path,
 			const path2regex::options_t & options,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_delete(),
-				route_path,
-				options,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_get(
 			string_view_t route_path,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_get(),
-				route_path,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_get(
 			string_view_t route_path,
 			const path2regex::options_t & options,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_get(),
-				route_path,
-				options,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_head(
 			string_view_t route_path,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_head(),
-				route_path,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_head(
 			string_view_t route_path,
 			const path2regex::options_t & options,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_head(),
-				route_path,
-				options,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_post(
 			string_view_t route_path,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_post(),
-				route_path,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_post(
 			string_view_t route_path,
 			const path2regex::options_t & options,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_post(),
-				route_path,
-				options,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_put(
 			string_view_t route_path,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_put(),
-				route_path,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_put(
 			string_view_t route_path,
 			const path2regex::options_t & options,
 			actual_request_handler_t handler )
-		{
-			add_handler(
-				http_method_put(),
-				route_path,
-				options,
-				std::move( handler ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		//! \}
 
 		//! Set handler for requests that don't match any route.
 		void
 		non_matched_request_handler( non_matched_handler_t nmrh )
-		{
-			m_non_matched_request_handler = std::move( nmrh );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		using route_entry_t = generic_express_route_entry_t<
@@ -851,16 +630,12 @@ using express_router_t = generic_express_router_t<
 template < typename Value_Type >
 Value_Type
 get( const router::route_params_t & params, string_view_t key )
-{
-	return std::get< Value_Type >( params[ key ] );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //! Cast indexed parameter value to a given type.
 template < typename Value_Type >
 Value_Type
 get( const router::route_params_t & params, std::size_t index )
-{
-	return std::get< Value_Type >( params[ index ] );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace restinio */

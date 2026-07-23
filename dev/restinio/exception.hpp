@@ -28,15 +28,15 @@ class exception_t
 	public:
 		exception_t( const char * err )
 			:	bast_type_t{ err }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		exception_t( const std::string & err )
 			:	bast_type_t{ err }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		exception_t( string_view_t err )
 			:	bast_type_t{ std::string{ err.data(), err.size() } }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace restinio */

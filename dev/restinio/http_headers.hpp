@@ -250,300 +250,7 @@ using http_field = http_field_t;
 //! \{
 inline http_field_t
 string_to_field( string_view_t field ) noexcept
-{
-	const char * field_name = field.data();
-	const std::size_t field_name_size = field.size();
-
-#define RESTINIO_HTTP_CHECK_FOR_FIELD( field_id, candidate_field_name ) \
-	if( impl::is_equal_caseless(field_name, #candidate_field_name , field_name_size ) ) \
-		return http_field_t:: field_id;
-
-	// TODO: make most popular fields to be checked first.
-
-	switch( field_name_size )
-	{
-		case 2:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( if_,                          If )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( im,                           IM )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( te,                           TE )
-			break;
-
-		case 3:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( age,                          Age )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( dav,                          DAV )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( ext,                          Ext )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( man,                          Man )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( opt,                          Opt )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( p3p,                          P3P )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( pep,                          PEP )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( tcn,                          TCN )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( ttl,                          TTL )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( uri,                          URI )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( via,                          Via )
-			break;
-
-		case 4:
-			// Known to be more used first:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( host,                         Host )
-
-			RESTINIO_HTTP_CHECK_FOR_FIELD( a_im,                         A-IM )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( alpn,                         ALPN )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( dasl,                         DASL )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( date,                         Date )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( etag,                         ETag )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( from,                         From )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( link,                         Link )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( safe,                         Safe )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( slug,                         SLUG )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( vary,                         Vary )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( cost,                         Cost )
-			break;
-
-		case 5:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( allow,                        Allow )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( c_ext,                        C-Ext )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( c_man,                        C-Man )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( c_opt,                        C-Opt )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( c_pep,                        C-PEP )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( close,                        Close )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( depth,                        Depth )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( label,                        Label )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( meter,                        Meter )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( range,                        Range )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( topic,                        Topic )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( subok,                        SubOK )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( subst,                        Subst )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( title,                        Title )
-			break;
-
-		case 6:
-			// Known to be more used first:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept,                       Accept )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( cookie,                       Cookie )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( server,                       Server )
-
-			RESTINIO_HTTP_CHECK_FOR_FIELD( digest,                       Digest )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( expect,                       Expect )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( origin,                       Origin )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( pragma,                       Pragma )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( prefer,                       Prefer )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( public_,                      Public )
-			break;
-
-		case 7:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( alt_svc,                      Alt-Svc )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( cookie2,                      Cookie2 )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( expires,                      Expires )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( hobareg,                      Hobareg )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( referer,                      Referer )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( timeout,                      Timeout )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( trailer,                      Trailer )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( urgency,                      Urgency )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( upgrade,                      Upgrade )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( warning,                      Warning )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( version,                      Version )
-			break;
-
-		case 8:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( alt_used,                     Alt-Used )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( if_match,                     If-Match )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( if_range,                     If-Range )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( location,                     Location )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( pep_info,                     Pep-Info )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( position,                     Position )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( protocol,                     Protocol )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( optional,                     Optional )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( ua_color,                     UA-Color )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( ua_media,                     UA-Media )
-			break;
-
-		case 9:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( forwarded,                    Forwarded )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( negotiate,                    Negotiate )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( overwrite,                    Overwrite )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( ua_pixels,                    UA-Pixels )
-			break;
-
-		case 10:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( alternates,                   Alternates )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( c_pep_info,                   C-PEP-Info )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_id,                   Content-ID )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( delta_base,                   Delta-Base )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( getprofile,                   GetProfile )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( keep_alive,                   Keep-Alive )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( lock_token,                   Lock-Token )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( pics_label,                   PICS-Label )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( set_cookie,                   Set-Cookie )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( setprofile,                   SetProfile )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( soapaction,                   SoapAction )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( status_uri,                   Status-URI )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( user_agent,                   User-Agent )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( compliance,                   Compliance )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( message_id,                   Message-ID )
-			break;
-
-		case 11:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept_post,                  Accept-Post )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_md5,                  Content-MD5 )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( destination,                  Destination )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( retry_after,                  Retry-After )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( set_cookie2,                  Set-Cookie2 )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( want_digest,                  Want-Digest )
-			break;
-
-		case 12:
-			// Known to be more used first:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_type,                 Content-Type )
-
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept_patch,                 Accept-Patch )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_base,                 Content-Base )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( derived_from,                 Derived-From )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( max_forwards,                 Max-Forwards )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( mime_version,                 MIME-Version )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( schedule_tag,                 Schedule-Tag )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( redirect_ref,                 Redirect-Ref )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( variant_vary,                 Variant-Vary )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( method_check,                 Method-Check )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( referer_root,                 Referer-Root )
-			break;
-
-		case 13:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept_ranges,                Accept-Ranges )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( authorization,                Authorization )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( cache_control,                Cache-Control )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_range,                Content-Range )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( default_style,                Default-Style )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( if_none_match,                If-None-Match )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( last_modified,                Last-Modified )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( ordering_type,                Ordering-Type )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( profileobject,                ProfileObject )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( protocol_info,                Protocol-Info )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( ua_resolution,                UA-Resolution )
-			break;
-
-		case 14:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept_charset,               Accept-Charset )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( http2_settings,               HTTP2-Settings )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( protocol_query,               Protocol-Query )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( proxy_features,               Proxy-Features )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( schedule_reply,               Schedule-Reply )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( non_compliance,               Non-Compliance )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( access_control,               Access-Control )
-			break;
-
-		case 15:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept_encoding,              Accept-Encoding )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept_features,              Accept-Features )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept_language,              Accept-Language )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept_datetime,              Accept-Datetime )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_version,              Content-Version )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( differential_id,              Differential-ID )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( public_key_pins,              Public-Key-Pins )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( security_scheme,              Security-Scheme )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( x_frame_options,              X-Frame-Options )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( x_device_accept,              X-Device-Accept )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( resolution_hint,              Resolution-Hint )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( ediint_features,              EDIINT-Features )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( ua_windowpixels,              UA-Windowpixels )
-			break;
-
-		case 16:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( accept_additions,             Accept-Additions )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( caldav_timezones,             CalDAV-Timezones )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_encoding,             Content-Encoding )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_language,             Content-Language )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_location,             Content-Location )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( memento_datetime,             Memento-Datetime )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( protocol_request,             Protocol-Request )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( www_authenticate,             WWW-Authenticate )
-			break;
-
-		case 17:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( if_modified_since,            If-Modified-Since )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( proxy_instruction,            Proxy-Instruction )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( sec_websocket_key,            Sec-WebSocket-Key )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( surrogate_control,            Surrogate-Control )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( transfer_encoding,            Transfer-Encoding )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( resolver_location,            Resolver-Location )
-			break;
-
-		case 18:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_style_type,           Content-Style-Type )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( preference_applied,           Preference-Applied )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( proxy_authenticate,           Proxy-Authenticate )
-			break;
-
-		case 19:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( authentication_info,          Authentication-Info )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_disposition,          Content-Disposition )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_script_type,          Content-Script-Type )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( if_unmodified_since,          If-Unmodified-Since )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( proxy_authorization,          Proxy-Authorization )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( x_device_user_agent,          X-Device-User-Agent )
-			break;
-
-		case 20:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( sec_websocket_accept,         Sec-WebSocket-Accept )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( surrogate_capability,         Surrogate-Capability )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( method_check_expires,         Method-Check-Expires )
-			break;
-
-		case 21:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( apply_to_redirect_ref,        Apply-To-Redirect-Ref )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( if_schedule_tag_match,        If-Schedule-Tag-Match )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( sec_websocket_version,        Sec-WebSocket-Version )
-			break;
-
-		case 22:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( authentication_control,       Authentication-Control )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( sec_websocket_protocol,       Sec-WebSocket-Protocol )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( access_control_max_age,       Access-Control-Max-Age )
-			break;
-
-		case 23:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( x_device_accept_charset,      X-Device-Accept-Charset )
-			break;
-
-		case 24:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( sec_websocket_extensions,     Sec-WebSocket-Extensions )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( x_device_accept_encoding,     X-Device-Accept-Encoding )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( x_device_accept_language,     X-Device-Accept-Language )
-			break;
-
-		case 25:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( optional_www_authenticate,    Optional-WWW-Authenticate )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( proxy_authentication_info,    Proxy-Authentication-Info )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( strict_transport_security,    Strict-Transport-Security )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( content_transfer_encoding,    Content-Transfer-Encoding )
-			break;
-
-		case 27:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( public_key_pins_report_only,  Public-Key-Pins-Report-Only )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( access_control_allow_origin,  Access-Control-Allow-Origin )
-			break;
-
-		case 28:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( access_control_allow_headers, Access-Control-Allow-Headers )
-			RESTINIO_HTTP_CHECK_FOR_FIELD( access_control_allow_methods, Access-Control-Allow-Methods )
-			break;
-
-		case 29:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( access_control_request_method,    Access-Control-Request-Method )
-			break;
-
-		case 30:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( access_control_request_headers,   Access-Control-Request-Headers )
-			break;
-
-		case 32:
-			RESTINIO_HTTP_CHECK_FOR_FIELD( access_control_allow_credentials, Access-Control-Allow-Credentials )
-			break;
-	}
-
-#undef RESTINIO_HTTP_CHECK_FOR_FIELD
-
-	return http_field_t::field_unspecified;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // field_to_string()
@@ -552,21 +259,7 @@ string_to_field( string_view_t field ) noexcept
 //! Helper sunction to get method string name.
 inline const char *
 field_to_string( http_field_t f ) noexcept
-{
-	const char * result = "";
-	switch( f )
-	{
-		#define RESTINIO_HTTP_FIELD_STR_GEN( name, string_name ) \
-			case http_field_t::name: result = #string_name; break;
-
-			RESTINIO_HTTP_FIELDS_MAP( RESTINIO_HTTP_FIELD_STR_GEN )
-		#undef RESTINIO_HTTP_FIELD_STR_GEN
-
-		case http_field_t::field_unspecified: break; // Ignore.
-	}
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // http_header_field_t
@@ -585,7 +278,7 @@ class http_header_field_t
 	public:
 		http_header_field_t()
 			:	m_field_id{ http_field_t::field_unspecified }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		http_header_field_t(
 			std::string name,
@@ -593,7 +286,7 @@ class http_header_field_t
 			:	m_name{ std::move( name ) }
 			,	m_value{ std::move( value ) }
 			,	m_field_id{ string_to_field( m_name ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		http_header_field_t(
 			string_view_t name,
@@ -601,7 +294,7 @@ class http_header_field_t
 			:	m_name{ name.data(), name.size() }
 			,	m_value{ value.data(), value.size() }
 			,	m_field_id{ string_to_field( m_name ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		http_header_field_t(
 			http_field_t field_id,
@@ -609,7 +302,7 @@ class http_header_field_t
 			:	m_name{ field_to_string( field_id ) }
 			,	m_value{ std::move( value ) }
 			,	m_field_id{ field_id }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		http_header_field_t(
 			http_field_t field_id,
@@ -617,37 +310,27 @@ class http_header_field_t
 			:	m_name{ field_to_string( field_id ) }
 			,	m_value{ std::move( value ) }
 			,	m_field_id{ field_id }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
-		const std::string & name() const noexcept { return m_name; }
-		const std::string & value() const noexcept { return m_value; }
-		http_field_t field_id() const noexcept { return m_field_id; }
+		const std::string & name() const noexcept { __builtin_trap() /* STUB: not implemented */; }
+		const std::string & value() const noexcept { __builtin_trap() /* STUB: not implemented */; }
+		http_field_t field_id() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		name( std::string n )
-		{
-			m_name = std::move( n );
-			m_field_id = string_to_field( m_name );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		value( std::string v )
-		{
-			m_value = std::move( v );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		append_value( string_view_t v )
-		{
-			m_value.append( v.data(), v.size() );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		field_id( http_field_t field_id )
-		{
-			m_field_id = field_id;
-			m_name = field_to_string( m_field_id );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		std::string m_name;
@@ -728,34 +411,28 @@ class http_header_fields_t
 		};
 
 		constexpr static handling_result_t continue_enumeration() noexcept
-		{ return handling_result_t::continue_enumeration; }
+		{ return {}; }
 
 		constexpr static handling_result_t stop_enumeration() noexcept
-		{ return handling_result_t::stop_enumeration; }
+		{ return {}; }
 
 		http_header_fields_t()
-		{
-			m_fields.reserve( RESTINIO_HEADER_FIELDS_DEFAULT_RESERVE_COUNT );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		http_header_fields_t(const http_header_fields_t &) = default;
 		http_header_fields_t(http_header_fields_t &&) = default;
-		virtual ~http_header_fields_t() {}
+		virtual ~http_header_fields_t() { __builtin_trap() /* STUB: not implemented */; }
 
 		http_header_fields_t & operator=(const http_header_fields_t &) = default;
 		http_header_fields_t & operator=(http_header_fields_t &&) = default;
 
 		void
 		swap_fields( http_header_fields_t & http_header_fields )
-		{
-			std::swap( m_fields, http_header_fields.m_fields );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Check field by name.
 		bool
 		has_field( string_view_t field_name ) const noexcept
-		{
-			return m_fields.cend() != cfind( field_name );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Check field by field-id.
 		/*!
@@ -765,58 +442,19 @@ class http_header_fields_t
 		*/
 		bool
 		has_field( http_field_t field_id ) const noexcept
-		{
-			return m_fields.cend() != cfind( field_id );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Set header field via http_header_field_t.
 		void
 		set_field( http_header_field_t http_header_field )
-		{
-			fields_container_t::iterator it;
-			if( http_field_t::field_unspecified != http_header_field.field_id() )
-			{
-				// Field has a standard name.
-				// Search it by id.
-				it = find( http_header_field.field_id() );
-			}
-			else
-			{
-				// Field has a non standard name.
-				// Search it by name.
-				it = find( http_header_field.name() );
-			}
-
-			if( m_fields.end() != it )
-			{
-				*it = std::move( http_header_field );
-			}
-			else
-			{
-				m_fields.emplace_back( std::move( http_header_field ) );
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Set field with string pair.
 		void
 		set_field(
 			std::string field_name,
 			std::string field_value )
-		{
-			const auto it = find( field_name );
-
-			if( m_fields.end() != it )
-			{
-				it->name( std::move( field_name ) );
-				it->value( std::move( field_value ) );
-			}
-			else
-			{
-				m_fields.emplace_back(
-					std::move( field_name ),
-					std::move( field_value ) );
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Set field with id-value pair.
 		/*!
@@ -827,23 +465,7 @@ class http_header_fields_t
 		set_field(
 			http_field_t field_id,
 			std::string field_value )
-		{
-			if( http_field_t::field_unspecified != field_id )
-			{
-				const auto it = find( field_id );
-
-				if( m_fields.end() != it )
-				{
-					it->value( std::move( field_value ) );
-				}
-				else
-				{
-					m_fields.emplace_back(
-						field_id,
-						std::move( field_value ) );
-				}
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @brief Add a field in the form of id-value pair.
@@ -861,14 +483,7 @@ class http_header_fields_t
 		add_field(
 			http_field_t field_id,
 			std::string field_value )
-		{
-			if( http_field_t::field_unspecified != field_id )
-			{
-				m_fields.emplace_back(
-					field_id,
-					std::move( field_value ) );
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @brief Add a field in the form of name-value pair.
@@ -883,11 +498,7 @@ class http_header_fields_t
 		add_field(
 			std::string field_name,
 			std::string field_value )
-		{
-			m_fields.emplace_back(
-				std::move( field_name ),
-				std::move( field_value ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @brief Add a field in the form of http_header_field object.
@@ -900,27 +511,14 @@ class http_header_fields_t
 		 */
 		void
 		add_field( http_header_field_t http_header_field )
-		{
-			m_fields.push_back( std::move(http_header_field) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Append field with name.
 		void
 		append_field(
 			string_view_t field_name,
 			string_view_t field_value )
-		{
-			const auto it = find( field_name );
-
-			if( m_fields.end() != it )
-			{
-				it->append_value( field_value );
-			}
-			else
-			{
-				m_fields.emplace_back( field_name, field_value );
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Append field with id.
 		/*!
@@ -931,36 +529,12 @@ class http_header_fields_t
 		append_field(
 			http_field_t field_id,
 			string_view_t field_value )
-		{
-			if( http_field_t::field_unspecified != field_id )
-			{
-				const auto it = find( field_id );
-
-				if( m_fields.end() != it )
-				{
-					it->append_value( field_value );
-				}
-				else
-				{
-					m_fields.emplace_back( field_id, field_value );
-				}
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field by name.
 		const std::string &
 		get_field( string_view_t field_name ) const
-		{
-			const auto it = cfind( field_name );
-
-			if( m_fields.end() == it )
-				throw exception_t{
-					fmt::format(
-							RESTINIO_FMT_FORMAT_STRING( "field '{}' doesn't exist" ),
-							fmtlib_tools::streamed( field_name ) ) };
-
-			return it->value();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Try to get the value of a field by field name.
 		/*!
@@ -976,36 +550,12 @@ class http_header_fields_t
 		*/
 		nullable_pointer_t<const std::string>
 		try_get_field( string_view_t field_name ) const noexcept
-		{
-			const auto it = cfind( field_name );
-			if( m_fields.end() == it )
-				return nullptr;
-			else
-				return std::addressof(it->value());
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field by id.
 		const std::string &
 		get_field( http_field_t field_id ) const
-		{
-			if( http_field_t::field_unspecified == field_id )
-			{
-				throw exception_t{
-						"unspecified fields cannot be searched by id" };
-			}
-
-			const auto it = cfind( field_id );
-
-			if( m_fields.end() == it )
-			{
-				throw exception_t{
-					fmt::format(
-						RESTINIO_FMT_FORMAT_STRING( "field '{}' doesn't exist" ),
-						field_to_string( field_id ) ) };
-			}
-
-			return it->value();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Try to get the value of a field by field ID.
 		/*!
@@ -1021,16 +571,7 @@ class http_header_fields_t
 		*/
 		nullable_pointer_t<const std::string>
 		try_get_field( http_field_t field_id ) const noexcept
-		{
-			if( http_field_t::field_unspecified != field_id )
-			{
-				const auto it = cfind( field_id );
-				if( m_fields.end() != it )
-					return std::addressof(it->value());
-			}
-
-			return nullptr;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field value by field name or default value if the field not found.
 		/*!
@@ -1042,14 +583,7 @@ class http_header_fields_t
 		get_field_or(
 			string_view_t field_name,
 			string_view_t default_value ) const
-		{
-			const auto it = cfind( field_name );
-
-			if( m_fields.end() == it )
-				return std::string( default_value.data(), default_value.size() );
-
-			return it->value();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field value by field name or default value if the field not found.
 		/*!
@@ -1061,14 +595,7 @@ class http_header_fields_t
 		get_field_or(
 			string_view_t field_name,
 			std::string && default_value ) const
-		{
-			const auto it = cfind( field_name );
-
-			if( m_fields.end() == it )
-				return std::move(default_value);
-
-			return it->value();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field by name or default value if the field not found.
 		/*!
@@ -1078,9 +605,7 @@ class http_header_fields_t
 		get_field_or(
 			string_view_t field_name,
 			const char * default_value ) const
-		{
-			return this->get_field_or( field_name, string_view_t{ default_value } );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field by name or default value if the field not found.
 		/*!
@@ -1090,9 +615,7 @@ class http_header_fields_t
 		get_field_or(
 			string_view_t field_name,
 			const std::string & default_value ) const
-		{
-			return this->get_field_or( field_name, string_view_t{ default_value } );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field by id or default value if the field not found.
 		/*!
@@ -1104,17 +627,7 @@ class http_header_fields_t
 		get_field_or(
 			http_field_t field_id,
 			string_view_t default_value ) const
-		{
-			if( http_field_t::field_unspecified != field_id )
-			{
-				const auto it = cfind( field_id );
-
-				if( m_fields.end() != it )
-					return it->value();
-			}
-
-			return std::string( default_value.data(), default_value.size() );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field by id or default value if the field not found.
 		/*!
@@ -1124,9 +637,7 @@ class http_header_fields_t
 		get_field_or(
 			http_field_t field_id,
 			const char * default_value ) const
-		{
-			return this->get_field_or( field_id, string_view_t{ default_value } );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field by id or default value if the field not found.
 		/*!
@@ -1136,9 +647,7 @@ class http_header_fields_t
 		get_field_or(
 			http_field_t field_id,
 			const std::string & default_value ) const
-		{
-			return this->get_field_or( field_id, string_view_t{ default_value } );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get field by id or default value if the field not found.
 		/*!
@@ -1150,17 +659,7 @@ class http_header_fields_t
 		get_field_or(
 			http_field_t field_id,
 			std::string && default_value ) const
-		{
-			if( http_field_t::field_unspecified != field_id )
-			{
-				const auto it = cfind( field_id );
-
-				if( m_fields.end() != it )
-					return it->value();
-			}
-
-			return std::move( default_value );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Remove field by name.
 		/*!
@@ -1174,17 +673,7 @@ class http_header_fields_t
 		 */
 		bool
 		remove_field( string_view_t field_name ) noexcept
-		{
-			const auto it = find( field_name );
-
-			if( m_fields.end() != it )
-			{
-				m_fields.erase( it );
-				return true;
-			}
-
-			return false;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Remove field by id.
 		/*!
@@ -1198,20 +687,7 @@ class http_header_fields_t
 		 */
 		bool
 		remove_field( http_field_t field_id ) noexcept
-		{
-			if( http_field_t::field_unspecified != field_id )
-			{
-				const auto it = find( field_id );
-
-				if( m_fields.end() != it )
-				{
-					m_fields.erase( it );
-					return true;
-				}
-			}
-
-			return false;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Remove all occurences of a field with specified name.
 		/*!
@@ -1221,21 +697,7 @@ class http_header_fields_t
 		 */
 		std::size_t
 		remove_all_of( string_view_t field_name ) noexcept
-		{
-			std::size_t count{};
-			for( auto it = m_fields.begin(); it != m_fields.end(); )
-			{
-				if( impl::is_equal_caseless( it->name(), field_name ) )
-				{
-					it = m_fields.erase( it );
-					++count;
-				}
-				else
-					++it;
-			}
-
-			return count;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Remove all occurences of a field with specified id.
 		/*!
@@ -1245,24 +707,7 @@ class http_header_fields_t
 		 */
 		std::size_t
 		remove_all_of( http_field_t field_id ) noexcept
-		{
-			std::size_t count{};
-			if( http_field_t::field_unspecified != field_id )
-			{
-				for( auto it = m_fields.begin(); it != m_fields.end(); )
-				{
-					if( it->field_id() == field_id )
-					{
-						it = m_fields.erase( it );
-						++count;
-					}
-					else
-						++it;
-				}
-			}
-
-			return count;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		/*!
 		 * @name Getters of field value which return string_view.
@@ -1273,18 +718,14 @@ class http_header_fields_t
 		value_of(
 			//! Name of a field.
 			string_view_t name ) const
-		{
-			return { this->get_field(name) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get the value of a field or throw if the field not found.
 		string_view_t
 		value_of(
 			//! ID of a field.
 			http_field_t field_id ) const
-		{
-			return { this->get_field(field_id) };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get optional value of a field.
 		/*!
@@ -1302,14 +743,7 @@ class http_header_fields_t
 		opt_value_of(
 			//! Name of a field.
 			string_view_t name ) const noexcept
-		{
-			std::optional< string_view_t > result;
-
-			if( auto * ptr = this->try_get_field(name) )
-				result = string_view_t{ *ptr };
-
-			return result;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get optional value of a field.
 		/*!
@@ -1327,14 +761,7 @@ class http_header_fields_t
 		opt_value_of(
 			//! ID of a field.
 			http_field_t field_id ) const noexcept
-		{
-			std::optional< string_view_t > result;
-
-			if( auto * ptr = this->try_get_field(field_id) )
-				result = string_view_t{ *ptr };
-
-			return result;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		/*!
 		 * @}
 		 */
@@ -1363,10 +790,7 @@ class http_header_fields_t
 		for_each_field( Lambda && lambda ) const
 				noexcept(noexcept(lambda(
 						std::declval<const http_header_field_t &>())))
-		{
-			for( const auto & f : m_fields )
-				lambda( f );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Enumeration of each value of a field.
 		/*!
@@ -1405,24 +829,7 @@ class http_header_fields_t
 			Lambda && lambda ) const
 				noexcept(noexcept(lambda(
 						std::declval<const string_view_t &>())))
-		{
-			static_assert(
-				std::is_same<
-					handling_result_t,
-					decltype(lambda(std::declval<const string_view_t &>()))
-				>::value,
-				"lambda should return restinio::http_header_fields_t::handling_result_t" );
-
-			for( const auto & f : m_fields )
-			{
-				if( field_id == f.field_id() )
-				{
-					const handling_result_t r = lambda( f.value() );
-					if( stop_enumeration() == r )
-						break;
-				}
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Enumeration of each value of a field.
 		/*!
@@ -1461,41 +868,18 @@ class http_header_fields_t
 			Lambda && lambda ) const
 				noexcept(noexcept(lambda(
 						std::declval<const string_view_t &>())))
-		{
-			static_assert(
-				std::is_same<
-					handling_result_t,
-					decltype(lambda(std::declval<const string_view_t &>()))
-				>::value,
-				"lambda should return restinio::http_header_fields_t::handling_result_t" );
-
-			for( const auto & f : m_fields )
-			{
-				if( impl::is_equal_caseless( f.name(), field_name ) )
-				{
-					const handling_result_t r = lambda( f.value() );
-					if( stop_enumeration() == r )
-						break;
-				}
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		const_iterator
 		begin() const noexcept
-		{
-			return m_fields.cbegin();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		const_iterator
 		end() const noexcept
-		{
-			return m_fields.cend();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		auto fields_count() const noexcept
-		{
-			return m_fields.size();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Appends last added field.
@@ -1509,53 +893,23 @@ class http_header_fields_t
 		*/
 		void
 		append_last_field( string_view_t field_value )
-		{
-			m_fields.back().append_value( field_value );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		fields_container_t::iterator
 		find( string_view_t field_name ) noexcept
-		{
-			return std::find_if(
-				m_fields.begin(),
-				m_fields.end(),
-				[&]( const auto & f ){
-					return impl::is_equal_caseless( f.name(), field_name );
-				} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		fields_container_t::const_iterator
 		cfind( string_view_t field_name ) const noexcept
-		{
-			return std::find_if(
-				m_fields.cbegin(),
-				m_fields.cend(),
-				[&]( const auto & f ){
-					return impl::is_equal_caseless( f.name(), field_name );
-				} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		fields_container_t::iterator
 		find( http_field_t field_id ) noexcept
-		{
-			return std::find_if(
-				m_fields.begin(),
-				m_fields.end(),
-				[&]( const auto & f ){
-					return f.field_id() == field_id;
-				} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		fields_container_t::const_iterator
 		cfind( http_field_t field_id ) const noexcept
-		{
-			return std::find_if(
-				m_fields.cbegin(),
-				m_fields.cend(),
-				[&]( const auto & f ){
-					return f.field_id() == field_id;
-				} );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		fields_container_t m_fields;
 };
@@ -1585,57 +939,47 @@ struct http_header_common_t
 		//! \{
 		std::uint16_t
 		http_major() const noexcept
-		{ return m_http_major; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_major( std::uint16_t v ) noexcept
-		{ m_http_major = v; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		std::uint16_t
 		http_minor() const noexcept
-		{ return m_http_minor; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		http_minor( std::uint16_t v ) noexcept
-		{ m_http_minor = v; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 		//! \}
 
 		//! Length of body of an http-message.
 		std::uint64_t
 		content_length() const noexcept
-		{ return m_content_length; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		content_length( std::uint64_t l ) noexcept
-		{ m_content_length = l; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		bool
 		should_keep_alive() const noexcept
-		{
-			return http_connection_header_t::keep_alive == m_http_connection_header_field_value;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		should_keep_alive( bool keep_alive ) noexcept
-		{
-			connection( keep_alive?
-				http_connection_header_t::keep_alive :
-				http_connection_header_t::close );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get the value of 'connection' header field.
 		http_connection_header_t
 		connection() const
-		{
-			return m_http_connection_header_field_value;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Set the value of 'connection' header field.
 		void
 		connection( http_connection_header_t ch ) noexcept
-		{
-			m_http_connection_header_field_value = ch;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Http version.
@@ -1753,13 +1097,13 @@ public:
 	constexpr http_method_id_t() noexcept
 		:	m_value{ unknown_method }
 		,	m_name{ "<undefined>" }
-		{}
+		{ }
 	constexpr http_method_id_t(
 		int value,
 		const char * name ) noexcept
 		:	m_value{ value }
 		,	m_name{ name }
-		{}
+		{ }
 
 	constexpr http_method_id_t( const http_method_id_t & ) noexcept = default;
 	constexpr http_method_id_t &
@@ -1770,32 +1114,24 @@ public:
 	operator=( http_method_id_t && ) noexcept = default;
 
 	constexpr auto
-	raw_id() const noexcept { return m_value; }
+	raw_id() const noexcept { return {}; }
 
 	constexpr const char *
-	c_str() const noexcept { return m_name; }
+	c_str() const noexcept { return {}; }
 
 	friend constexpr bool
-	operator==( const http_method_id_t & a, const http_method_id_t & b ) noexcept {
-		return a.raw_id() == b.raw_id();
-	}
+	operator==( const http_method_id_t & a, const http_method_id_t & b ) noexcept { return {}; }
 
 	friend constexpr bool
-	operator!=( const http_method_id_t & a, const http_method_id_t & b ) noexcept {
-		return a.raw_id() != b.raw_id();
-	}
+	operator!=( const http_method_id_t & a, const http_method_id_t & b ) noexcept { return {}; }
 
 	friend constexpr bool
-	operator<( const http_method_id_t & a, const http_method_id_t & b ) noexcept {
-		return a.raw_id() < b.raw_id();
-	}
+	operator<( const http_method_id_t & a, const http_method_id_t & b ) noexcept { return {}; }
 };
 
 inline std::ostream &
 operator<<( std::ostream & to, const http_method_id_t & m )
-{
-	return to << m.c_str();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // Generate helper funcs.
 #define RESTINIO_HTTP_METHOD_FUNC_GEN( func_name, nodejs_code, method_name ) \
@@ -1808,9 +1144,7 @@ operator<<( std::ostream & to, const http_method_id_t & m )
 
 inline constexpr http_method_id_t
 http_method_unknown()
-{
-	return http_method_id_t{};
-}
+{ return {}; }
 
 //
 // default_http_methods_t
@@ -1835,20 +1169,7 @@ class default_http_methods_t
 public :
 	inline static constexpr http_method_id_t
 	from_nodejs( int value ) noexcept 
-	{
-		http_method_id_t result;
-		switch( value )
-		{
-#define RESTINIO_HTTP_METHOD_FUNC_GEN( func_name, nodejs_code, method_name ) \
-			case nodejs_code : result = func_name(); break;
-
-	RESTINIO_HTTP_METHOD_MAP( RESTINIO_HTTP_METHOD_FUNC_GEN )
-#undef RESTINIO_HTTP_METHOD_FUNC_GEN
-			default : ; // Nothing to do.
-		}
-
-		return result;
-	}
+	{ return {}; }
 };
 
 //
@@ -1861,12 +1182,7 @@ struct http_request_header_t final
 {
 		static std::size_t
 		memchr_helper( int chr , const char * from, std::size_t size )
-		{
-			const char * result = static_cast< const char * >(
-					std::memchr( from, chr, size ) );
-
-			return result ? static_cast< std::size_t >( result - from ) : size;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	public:
 		http_request_header_t() = default;
@@ -1875,33 +1191,23 @@ struct http_request_header_t final
 			http_method_id_t method,
 			std::string request_target_ )
 			:	m_method{ method }
-		{
-			request_target( std::move( request_target_ ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		http_method_id_t
 		method() const noexcept
-		{ return m_method; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		method( http_method_id_t m ) noexcept
-		{ m_method = m; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		const std::string &
 		request_target() const noexcept
-		{ return m_request_target; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		request_target( std::string t )
-		{
-			m_request_target.assign( std::move( t ) );
-
-			m_fragment_separator_pos =
-				memchr_helper( '#', m_request_target.data(), m_request_target.size() );
-
-			m_query_separator_pos =
-				memchr_helper( '?', m_request_target.data(), m_fragment_separator_pos );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Request URL-structure.
 		//! \{
@@ -1913,9 +1219,7 @@ struct http_request_header_t final
 		*/
 		string_view_t
 		path() const noexcept
-		{
-			return string_view_t{ m_request_target.data(), m_query_separator_pos };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get the query part of the request URL.
 		/*!
@@ -1924,14 +1228,7 @@ struct http_request_header_t final
 		*/
 		string_view_t
 		query() const noexcept
-		{
-			return
-				m_fragment_separator_pos == m_query_separator_pos ?
-				string_view_t{ nullptr, 0 } :
-				string_view_t{
-					m_request_target.data() + m_query_separator_pos + 1,
-					m_fragment_separator_pos - m_query_separator_pos - 1 };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 
 		//! Get the fragment part of the request URL.
@@ -1941,43 +1238,13 @@ struct http_request_header_t final
 		*/
 		string_view_t
 		fragment() const
-		{
-			return
-				m_request_target.size() == m_fragment_separator_pos ?
-				string_view_t{ nullptr, 0 } :
-				string_view_t{
-					m_request_target.data() + m_fragment_separator_pos + 1,
-					m_request_target.size() - m_fragment_separator_pos - 1 };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 		//! \}
 
 		//! Helpfull function for using in parser callback.
 		void
 		append_request_target( const char * at, size_t length )
-		{
-			if( m_request_target.size() == m_fragment_separator_pos )
-			{
-				// If fragment separator hadn't  already appeared,
-				// search for it in a new block.
-
-				const auto fragment_separator_pos_inc =
-					memchr_helper( '#', at, length );
-
-				m_fragment_separator_pos += fragment_separator_pos_inc;
-
-				if( m_request_target.size() == m_query_separator_pos )
-				{
-					// If request separator hadn't already appeared,
-					// search for it in a new block.
-					m_query_separator_pos +=
-						memchr_helper( '?', at, fragment_separator_pos_inc );
-				}
-			}
-			// Else fragment separator appeared
-			// (req separator is either already defined or does not exist)
-
-			m_request_target.append( at, length );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		http_method_id_t m_method{ http_method_get() };
@@ -1995,35 +1262,27 @@ class http_status_code_t
 {
 	public:
 		constexpr http_status_code_t() noexcept
-		{}
+		{ }
 
 		constexpr explicit http_status_code_t( std::uint16_t status_code ) noexcept
 			:	m_status_code{ status_code }
-		{}
+		{ }
 
 		constexpr auto
 		raw_code() const noexcept
-		{
-			return m_status_code;
-		}
+		{ return {}; }
 
 		constexpr bool
 		operator == ( const http_status_code_t & sc ) const noexcept
-		{
-			return raw_code() == sc.raw_code();
-		}
+		{ return {}; }
 
 		constexpr bool
 		operator != ( const http_status_code_t & sc ) const noexcept
-		{
-			return sc.raw_code() != sc.raw_code();
-		}
+		{ return {}; }
 
 		constexpr bool
 		operator < ( const http_status_code_t & sc ) const noexcept
-		{
-			return sc.raw_code() < sc.raw_code();
-		}
+		{ return {}; }
 
 	private:
 		//! Status code value.
@@ -2039,9 +1298,7 @@ inline std::basic_ostream<CharT, Traits> &
 operator<<(
 	std::basic_ostream<CharT, Traits> & to,
 	const http_status_code_t & status_code )
-{
-	return to << status_code.raw_code();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 namespace status_code
 {
@@ -2139,30 +1396,30 @@ class http_status_line_t
 {
 	public:
 		http_status_line_t()
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		http_status_line_t(
 			http_status_code_t sc,
 			std::string reason_phrase )
 			:	m_status_code{ sc }
 			,	m_reason_phrase{ std::move( reason_phrase ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		http_status_code_t
 		status_code() const noexcept
-		{ return m_status_code; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		status_code( http_status_code_t c ) noexcept
-		{ m_status_code = c; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		const std::string &
 		reason_phrase() const noexcept
-		{ return m_reason_phrase; }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		reason_phrase( std::string r )
-		{ m_reason_phrase.assign( std::move( r ) ); }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		http_status_code_t m_status_code{ status_code::ok };
@@ -2171,10 +1428,7 @@ class http_status_line_t
 
 inline std::ostream &
 operator << ( std::ostream & o, const http_status_line_t & status_line )
-{
-	return o << "{" << status_line.status_code().raw_code() << ", "
-			<< status_line.reason_phrase() << "}";
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /** @name RFC 2616 statuses.
  * @brief Codes defined by RFC 2616: https://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html#sec6.1.1.
@@ -2182,124 +1436,124 @@ operator << ( std::ostream & o, const http_status_line_t & status_line )
 ///@{
 
 inline http_status_line_t status_continue()
-{ return http_status_line_t{ status_code::continue_, "Continue" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_switching_protocols()
-{ return http_status_line_t{ status_code::switching_protocols, "Switching Protocols" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_ok()
-{ return http_status_line_t{ status_code::ok, "OK" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_created()
-{ return http_status_line_t{ status_code::created, "Created" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_accepted()
-{ return http_status_line_t{ status_code::accepted, "Accepted" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_non_authoritative_information()
-{ return http_status_line_t{ status_code::non_authoritative_information, "Non-Authoritative Information" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_no_content()
-{ return http_status_line_t{ status_code::no_content, "No Content" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_reset_content()
-{ return http_status_line_t{ status_code::reset_content, "Reset Content" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_partial_content()
-{ return http_status_line_t{ status_code::partial_content, "Partial Content" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_multiple_choices()
-{ return http_status_line_t{ status_code::multiple_choices, "Multiple Choices" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_moved_permanently()
-{ return http_status_line_t{ status_code::moved_permanently, "Moved Permanently" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_found()
-{ return http_status_line_t{ status_code::found, "Found" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_see_other()
-{ return http_status_line_t{ status_code::see_other, "See Other" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_not_modified()
-{ return http_status_line_t{ status_code::not_modified, "Not Modified" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_use_proxy()
-{ return http_status_line_t{ status_code::use_proxy, "Use Proxy" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_temporary_redirect()
-{ return http_status_line_t{ status_code::temporary_redirect, "Temporary Redirect" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_bad_request()
-{ return http_status_line_t{ status_code::bad_request, "Bad Request" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_unauthorized()
-{ return http_status_line_t{ status_code::unauthorized, "Unauthorized" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_payment_required()
-{ return http_status_line_t{ status_code::payment_required, "Payment Required" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_forbidden()
-{ return http_status_line_t{ status_code::forbidden, "Forbidden" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_not_found()
-{ return http_status_line_t{ status_code::not_found, "Not Found" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_method_not_allowed()
-{ return http_status_line_t{ status_code::method_not_allowed, "Method Not Allowed" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_not_acceptable()
-{ return http_status_line_t{ status_code::not_acceptable, "Not Acceptable" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_proxy_authentication_required()
-{ return http_status_line_t{status_code::proxy_authentication_required, "Proxy Authentication Required" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_request_time_out()
-{ return http_status_line_t{ status_code::request_time_out, "Request Timeout" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_conflict()
-{ return http_status_line_t{ status_code::conflict, "Conflict" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_gone()
-{ return http_status_line_t{ status_code::gone, "Gone" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_length_required()
-{ return http_status_line_t{ status_code::length_required, "Length Required" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_precondition_failed()
-{ return http_status_line_t{ status_code::precondition_failed, "Precondition Failed" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_payload_too_large()
-{ return http_status_line_t{ status_code::payload_too_large, "Payload Too Large" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_uri_too_long()
-{ return http_status_line_t{ status_code::uri_too_long, "URI Too Long" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_unsupported_media_type()
-{ return http_status_line_t{ status_code::unsupported_media_type, "Unsupported Media Type" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_requested_range_not_satisfiable()
-{ return http_status_line_t{ status_code::requested_range_not_satisfiable, "Requested Range Not Satisfiable" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_expectation_failed()
-{ return http_status_line_t{ status_code::expectation_failed, "Expectation Failed" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_internal_server_error()
-{ return http_status_line_t{ status_code::internal_server_error, "Internal Server Error" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_not_implemented()
-{ return http_status_line_t{ status_code::not_implemented, "Not Implemented" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_bad_gateway()
-{ return http_status_line_t{ status_code::bad_gateway, "Bad Gateway" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_service_unavailable()
-{ return http_status_line_t{ status_code::service_unavailable, "Service Unavailable" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_gateway_time_out()
-{ return http_status_line_t{ status_code::gateway_time_out, "Gateway Timeout" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_http_version_not_supported()
-{ return http_status_line_t{ status_code::http_version_not_supported, "HTTP Version not supported" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 ///@}
 
 /** @name Additional statuses.
@@ -2308,39 +1562,39 @@ inline http_status_line_t status_http_version_not_supported()
 ///@{
 	// RFC 7538
 inline http_status_line_t status_permanent_redirect()
-{ return http_status_line_t{ status_code::permanent_redirect, "Permanent Redirect" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 	// RFC 2518
 inline http_status_line_t status_processing()
-{ return http_status_line_t{ status_code::processing, "Processing" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_multi_status()
-{ return http_status_line_t{ status_code::multi_status, "Multi-Status" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_unprocessable_entity()
-{ return http_status_line_t{ status_code::unprocessable_entity, "Unprocessable Entity" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_locked()
-{ return http_status_line_t{ status_code::locked, "Locked" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_failed_dependency()
-{ return http_status_line_t{ status_code::failed_dependency, "Failed Dependency" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_insufficient_storage()
-{ return http_status_line_t{ status_code::insufficient_storage, "Insufficient Storage" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 	// RFC 6585
 inline http_status_line_t status_precondition_required()
-{ return http_status_line_t{ status_code::precondition_required, "Precondition Required" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_too_many_requests()
-{ return http_status_line_t{ status_code::too_many_requests, "Too Many Requests" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_request_header_fields_too_large()
-{ return http_status_line_t{ status_code::request_header_fields_too_large, "Request Header Fields Too Large" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline http_status_line_t status_network_authentication_required()
-{ return http_status_line_t{ status_code::network_authentication_required, "Network Authentication Required" }; }
+{ __builtin_trap() /* STUB: not implemented */; }
 ///@}
 
 //
@@ -2353,39 +1607,35 @@ struct http_response_header_t final
 {
 	public:
 		http_response_header_t()
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		http_response_header_t( http_status_line_t status_line )
 			:	m_status_line{ std::move( status_line ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		http_status_code_t
 		status_code() const noexcept
-		{ return m_status_line.status_code(); }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		status_code( http_status_code_t c ) noexcept
-		{ m_status_line.status_code( c ); }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		const std::string &
 		reason_phrase() const noexcept
-		{ return m_status_line.reason_phrase(); }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		reason_phrase( std::string r )
-		{ m_status_line.reason_phrase( std::move( r ) ); }
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		const http_status_line_t &
 		status_line() const noexcept
-		{
-			return m_status_line;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		void
 		status_line( http_status_line_t sl )
-		{
-			m_status_line = std::move( sl );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		http_status_line_t m_status_line;

@@ -106,17 +106,17 @@ public:
 		error_reason_t reason ) noexcept
 		:	m_position{ position }
 		,	m_reason{ reason }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the position in the input stream where error was detected.
 	[[nodiscard]]
 	std::size_t
-	position() const noexcept { return m_position; }
+	position() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the reason of the error.
 	[[nodiscard]]
 	error_reason_t
-	reason() const noexcept { return m_reason; }
+	reason() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -186,16 +186,12 @@ struct result_value_wrapper
 
 	static void
 	as_result( wrapped_type & to, result_type && what )
-	{
-		to = std::move(what);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	static result_type &&
 	unwrap_value( wrapped_type & v )
-	{
-		return std::move(v);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -261,22 +257,16 @@ struct result_value_wrapper< std::vector< T, Args... > >
 
 	static void
 	as_result( wrapped_type & to, result_type && what )
-	{
-		to = std::move(what);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	static void
 	to_container( wrapped_type & to, value_type && what )
-	{
-		to.push_back( std::move(what) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	static result_type &&
 	unwrap_value( wrapped_type & v )
-	{
-		return std::move(v);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 namespace impl
@@ -315,30 +305,16 @@ struct result_value_wrapper< std::array< T, S > >
 
 	static void
 	as_result( wrapped_type & to, result_type && what )
-	{
-		to.m_array = std::move(what);
-		to.m_index = 0u;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	static void
 	to_container( wrapped_type & to, value_type && what )
-	{
-		if( to.m_index >= S )
-			throw exception_t(
-					"index in the result std::array is out of range, "
-					"index=" + std::to_string(to.m_index) +
-					", size={}" + std::to_string(S) );
-
-		to.m_array[ to.m_index ] = std::move(what);
-		++to.m_index;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	static result_type &&
 	unwrap_value( wrapped_type & v )
-	{
-		return std::move(v.m_array);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -362,15 +338,11 @@ struct result_value_wrapper< std::basic_string< Char, Args... > >
 
 	static void
 	as_result( wrapped_type & to, result_type && what )
-	{
-		to = std::move(what);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	static void
 	to_container( wrapped_type & to, value_type && what )
-	{
-		to.push_back( what );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Special overload for the case when std::string should
@@ -387,16 +359,12 @@ struct result_value_wrapper< std::basic_string< Char, Args... > >
 	 */
 	static void
 	to_container( wrapped_type & to, wrapped_type && what )
-	{
-		to.append( what );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	static result_type &&
 	unwrap_value( wrapped_type & v )
-	{
-		return std::move(v);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 template< typename K, typename V, typename... Args >
@@ -411,22 +379,16 @@ struct result_value_wrapper< std::map< K, V, Args... > >
 
 	static void
 	as_result( wrapped_type & to, result_type && what )
-	{
-		to = std::move(what);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	static void
 	to_container( wrapped_type & to, value_type && what )
-	{
-		to.emplace( std::move(what) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	static result_type &&
 	unwrap_value( wrapped_type & v )
-	{
-		return std::move(v);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 template<>
@@ -437,17 +399,15 @@ struct result_value_wrapper< nothing_t >
 	using wrapped_type = result_type;
 
 	static void
-	as_result( wrapped_type &, result_type && ) noexcept {}
+	as_result( wrapped_type &, result_type && ) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	static void
-	to_container( wrapped_type &, value_type && ) noexcept {}
+	to_container( wrapped_type &, value_type && ) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	static result_type &&
 	unwrap_value( wrapped_type & v )
-	{
-		return std::move(v);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -490,7 +450,7 @@ public:
 	digits_to_consume_t( underlying_int_t total ) noexcept
 		:	m_min{ total }
 		,	m_max{ total }
-	{}
+	{ }
 
 	/*!
 	 * A constructor for the case when min and max are specified
@@ -502,25 +462,23 @@ public:
 		underlying_int_t max ) noexcept
 		:	m_min{ min }
 		,	m_max{ max }
-	{}
+	{ }
 
 	//! Get the minimal value.
 	[[nodiscard]]
 	constexpr auto
-	min() const noexcept { return m_min; }
+	min() const noexcept { return {}; }
 
 	//! Get the maximum value.
 	[[nodiscard]]
 	constexpr auto
-	max() const noexcept { return m_max; }
+	max() const noexcept { return {}; }
 
 	//! Get the value that means that maximum is not limited.
 	[[nodiscard]]
 	constexpr static auto
 	unlimited_max() noexcept
-	{
-		return std::numeric_limits<underlying_int_t>::max();
-	}
+	{ return {}; }
 
 	/*!
 	 * Returns `digits_to_consume_t{1, unlimited_max()}`.
@@ -528,9 +486,7 @@ public:
 	[[nodiscard]]
 	constexpr static auto
 	from_one_to_max() noexcept
-	{
-		return digits_to_consume_t{ 1, unlimited_max() };
-	}
+	{ return {}; }
 };
 
 /*!
@@ -550,9 +506,7 @@ public:
 [[nodiscard]]
 inline constexpr digits_to_consume_t
 expected_digits( digits_to_consume_t::underlying_int_t total ) noexcept
-{
-	return { total };
-}
+{ return {}; }
 
 /*!
  * @brief Create a limit for number of digits to be extracted.
@@ -573,9 +527,7 @@ inline constexpr digits_to_consume_t
 expected_digits(
 	digits_to_consume_t::underlying_int_t min,
 	digits_to_consume_t::underlying_int_t max ) noexcept
-{
-	return { min, max };
-}
+{ return {}; }
 
 namespace impl
 {
@@ -601,16 +553,12 @@ struct character_t
 [[nodiscard]]
 inline bool
 operator==( const character_t & a, const character_t & b ) noexcept
-{
-	return (a.m_eof == b.m_eof && a.m_ch == b.m_ch);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 [[nodiscard]]
 inline bool
 operator!=( const character_t & a, const character_t & b ) noexcept
-{
-	return (a.m_eof != b.m_eof || a.m_ch != b.m_ch);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief A constant for SPACE value.
@@ -636,9 +584,7 @@ constexpr char	HTAB = '\x09';
 [[nodiscard]]
 inline constexpr bool
 is_space( const char ch ) noexcept
-{
-	return ch == SP || ch == HTAB;
-}
+{ return {}; }
 
 //
 // is_space_predicate_t
@@ -654,9 +600,7 @@ struct is_space_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return is_space(actual);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -670,9 +614,7 @@ struct is_space_predicate_t
 [[nodiscard]]
 inline constexpr bool
 is_digit( const char ch ) noexcept
-{
-	return (ch >= '0' && ch <= '9');
-}
+{ return {}; }
 
 //
 // is_digit_predicate_t
@@ -687,9 +629,7 @@ struct is_digit_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return is_digit( actual );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -703,11 +643,7 @@ struct is_digit_predicate_t
 [[nodiscard]]
 inline constexpr bool
 is_hexdigit( const char ch ) noexcept
-{
-	return (ch >= '0' && ch <= '9') ||
-			(ch >= 'A' && ch <= 'F') ||
-			(ch >= 'a' && ch <= 'f');
-}
+{ return {}; }
 
 //
 // is_hexdigit_predicate_t
@@ -723,9 +659,7 @@ struct is_hexdigit_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return is_hexdigit( actual );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -756,7 +690,7 @@ public:
 	using position_t = string_view_t::size_type;
 
 	//! Initializing constructor.
-	explicit source_t( string_view_t data ) noexcept : m_data{ data } {}
+	explicit source_t( string_view_t data ) noexcept : m_data{ data } { __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the next character from the input stream.
 	/*!
@@ -766,47 +700,30 @@ public:
 	[[nodiscard]]
 	character_t
 	getch() noexcept
-	{
-		if( m_index < m_data.size() )
-		{
-			return {false, m_data[ m_index++ ]};
-		}
-		else
-			return {true, 0};
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Return one character back to the input stream.
 	void
 	putback() noexcept
-	{
-		if( m_index )
-			--m_index;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the current position in the stream.
 	[[nodiscard]]
 	position_t
 	current_position() const noexcept
-	{
-		return m_index;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Return the current position in the input stream
 	//! at the specified position.
 	void
 	backto( position_t pos ) noexcept
-	{
-		if( pos <= m_data.size() )
-			m_index = pos;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Is EOF has been reached?
 	[[nodiscard]]
 	bool
 	eof() const noexcept
-	{
-		return m_index >= m_data.size();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Return a fragment from the input stream.
 	/*!
@@ -823,9 +740,7 @@ public:
 		//! Value string_view_t::npos means the whole remaining content
 		//! of the input stream starting from position \a from.
 		string_view_t::size_type length = string_view_t::npos ) const noexcept
-	{
-		return m_data.substr( from, length );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief A helper class to automatically return acquired
@@ -864,19 +779,14 @@ public:
 		content_consumer_t( source_t & from ) noexcept
 			:	m_from{ from }
 			,	m_started_at{ from.current_position() }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		~content_consumer_t() noexcept
-		{
-			if( !m_consumed )
-				m_from.backto( m_started_at );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		position_t
 		started_at() const noexcept
-		{
-			return m_started_at;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Consume all acquired content.
 		/*!
@@ -886,9 +796,7 @@ public:
 		 */
 		void
 		commit() noexcept
-		{
-			m_consumed = true;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 	};
 };
 
@@ -1056,9 +964,7 @@ struct transformer_invoker
 		source_t &,
 		Transformer & transformer,
 		expected_t< Input_Type, parse_error_t > && input )
-	{
-		return transformer.transform( std::move(*input) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -1078,16 +984,7 @@ struct transformer_invoker< expected_t< Result_Type, error_reason_t > >
 		source_t & source,
 		Transformer & transformer,
 		expected_t< Input_Type, parse_error_t > && input )
-	{
-		auto result = transformer.transform( std::move(*input) );
-		if( result )
-			return *result;
-		else
-			return make_unexpected( parse_error_t{
-					source.current_position(),
-					result.error()
-				} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -1201,26 +1098,12 @@ public :
 		Transformer && transformer )
 		:	m_producer{ std::move(producer) }
 		,	m_transformer{ std::move(transformer) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< result_type, parse_error_t >
 	try_parse( source_t & source )
-	{
-		auto producer_result = m_producer.try_parse( source );
-		if( producer_result )
-		{
-			using transformation_result_t =
-					typename traits_checker::transformation_result_t;
-
-			return transformer_invoker< transformation_result_t >::invoke(
-					source,
-					m_transformer,
-					std::move(producer_result) );
-		}
-		else
-			return make_unexpected( producer_result.error() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -1236,11 +1119,7 @@ std::enable_if_t<
 operator>>(
 	P producer,
 	T transformer )
-{
-	using transformator_type = transformed_value_producer_t< P, T >;
-
-	return transformator_type{ std::move(producer), std::move(transformer) };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // transformer_proxy_tag
@@ -1309,16 +1188,7 @@ auto
 operator>>(
 	P producer,
 	T transformer_proxy )
-{
-	auto real_transformer = transformer_proxy.template make_transformer< 
-			typename P::result_type >();
-
-	using transformator_type = std::decay_t< decltype(real_transformer) >;
-
-	using producer_type = transformed_value_producer_t< P, transformator_type >;
-
-	return producer_type{ std::move(producer), std::move(real_transformer) };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // consumer_tag
@@ -1485,22 +1355,13 @@ public :
 	consume_value_clause_t( P && producer, C && consumer )
 		:	m_producer{ std::move(producer) }
 		,	m_consumer{ std::move(consumer) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type >
 	[[nodiscard]]
 	std::optional< parse_error_t >
 	try_process( source_t & from, Target_Type & target )
-	{
-		auto parse_result = m_producer.try_parse( from );
-		if( parse_result )
-		{
-			m_consumer.consume( target, std::move(*parse_result) );
-			return std::nullopt;
-		}
-		else
-			return parse_result.error();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -1514,9 +1375,7 @@ std::enable_if_t<
 	is_producer_v<P> && is_consumer_v<C>,
 	consume_value_clause_t< P, C > >
 operator>>( P producer, C consumer )
-{
-	return { std::move(producer), std::move(consumer) };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // top_level_clause_t
@@ -1542,14 +1401,12 @@ class top_level_clause_t
 public :
 	top_level_clause_t( Producer && producer )
 		:	m_producer{ std::move(producer) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	auto
 	try_process( source_t & from )
-	{
-		return m_producer.try_parse( from );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -1568,21 +1425,7 @@ public :
 inline std::optional< parse_error_t >
 ensure_no_remaining_content(
 	source_t & from )
-{
-	while( !from.eof() )
-	{
-		if( !is_space( from.getch().m_ch ) )
-		{
-			from.putback(); // Otherwise current_position() will be wrong.
-			return parse_error_t{
-					from.current_position(),
-					error_reason_t::unconsumed_input
-			};
-		}
-	}
-
-	return std::nullopt;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // remove_trailing_spaces
@@ -1595,12 +1438,7 @@ ensure_no_remaining_content(
 [[nodiscard]]
 inline string_view_t
 remove_trailing_spaces( string_view_t from ) noexcept
-{
-	auto s = from.size();
-	for(; s && is_space( from[ (s-1u) ] ); --s) {}
-
-	return from.substr( 0u, s );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // alternatives_clause_t
@@ -1643,48 +1481,13 @@ public :
 	alternatives_clause_t(
 		Subitems_Tuple && subitems )
 		:	m_subitems{ std::move(subitems) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type >
 	[[nodiscard]]
 	std::optional< parse_error_t >
 	try_process( source_t & from, Target_Type & target )
-	{
-		const auto starting_pos = from.current_position();
-
-		std::optional< parse_error_t > actual_parse_error;
-		const bool success = restinio::utils::tuple_algorithms::any_of(
-				m_subitems,
-				[&from, &target, &actual_parse_error]( auto && one_producer ) {
-					source_t::content_consumer_t consumer{ from };
-					Target_Type tmp_value{ target };
-
-					actual_parse_error = one_producer.try_process( from, tmp_value );
-					if( !actual_parse_error )
-					{
-						target = std::move(tmp_value);
-						consumer.commit();
-
-						return true;
-					}
-					else {
-						// Since v.0.6.7 we should check for
-						// force_only_this_alternative_failed error.
-						// In the case of that error enumeration of alternatives
-						// should be stopped.
-						return error_reason_t::force_only_this_alternative_failed ==
-								actual_parse_error->reason();
-					}
-				} );
-
-		if( !success || actual_parse_error )
-			return parse_error_t{
-					starting_pos,
-					error_reason_t::no_appropriate_alternative
-			};
-		else
-			return std::nullopt;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -1724,31 +1527,13 @@ public :
 	maybe_clause_t(
 		Subitems_Tuple && subitems )
 		:	m_subitems{ std::move(subitems) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type >
 	[[nodiscard]]
 	std::optional< parse_error_t >
 	try_process( source_t & from, Target_Type & target )
-	{
-		source_t::content_consumer_t consumer{ from };
-		Target_Type tmp_value{ target };
-
-		const bool success = restinio::utils::tuple_algorithms::all_of(
-				m_subitems,
-				[&from, &tmp_value]( auto && one_producer ) {
-					return !one_producer.try_process( from, tmp_value );
-				} );
-
-		if( success )
-		{
-			target = std::move(tmp_value);
-			consumer.commit();
-		}
-
-		// maybe_clause always returns success even if nothing consumed.
-		return std::nullopt;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -1787,36 +1572,13 @@ public :
 	not_clause_t(
 		Subitems_Tuple && subitems )
 		:	m_subitems{ std::move(subitems) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type >
 	[[nodiscard]]
 	std::optional< parse_error_t >
 	try_process( source_t & from, Target_Type & )
-	{
-		// NOTE: will always return the current position back.
-		source_t::content_consumer_t consumer{ from };
-
-		Target_Type dummy_value;
-
-		const auto success = !restinio::utils::tuple_algorithms::all_of(
-				m_subitems,
-				[&from, &dummy_value]( auto && one_producer ) {
-					return !one_producer.try_process( from, dummy_value );
-				} );
-
-		// This is contra-intuitive but: we return pattern_not_found in
-		// the case when pattern is actually found in the input.
-		if( !success )
-			return parse_error_t{
-					consumer.started_at(),
-					//FIXME: maybe a more appropriate error_reason can
-					//be used here?
-					error_reason_t::pattern_not_found
-			};
-		else
-			return std::nullopt;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -1855,32 +1617,13 @@ public :
 	and_clause_t(
 		Subitems_Tuple && subitems )
 		:	m_subitems{ std::move(subitems) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type >
 	[[nodiscard]]
 	std::optional< parse_error_t >
 	try_process( source_t & from, Target_Type & )
-	{
-		// NOTE: will always return the current position back.
-		source_t::content_consumer_t consumer{ from };
-
-		Target_Type dummy_value;
-
-		const bool success = restinio::utils::tuple_algorithms::all_of(
-				m_subitems,
-				[&from, &dummy_value]( auto && one_producer ) {
-					return !one_producer.try_process( from, dummy_value );
-				} );
-
-		if( !success )
-			return parse_error_t{
-					consumer.started_at(),
-					error_reason_t::pattern_not_found
-			};
-		else
-			return std::nullopt;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -1916,34 +1659,13 @@ public :
 	sequence_clause_t(
 		Subitems_Tuple && subitems )
 		:	m_subitems{ std::move(subitems) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type >
 	[[nodiscard]]
 	std::optional< parse_error_t >
 	try_process( source_t & from, Target_Type & target )
-	{
-		source_t::content_consumer_t consumer{ from };
-		Target_Type tmp_value{ target };
-
-		// We should store actual parse error from subitems to return it.
-		std::optional< parse_error_t > result;
-
-		const bool success = restinio::utils::tuple_algorithms::all_of(
-				m_subitems,
-				[&from, &tmp_value, &result]( auto && one_producer ) {
-					result = one_producer.try_process( from, tmp_value );
-					return !result;
-				} );
-
-		if( success )
-		{
-			target = std::move(tmp_value);
-			consumer.commit();
-		}
-
-		return result;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -1972,21 +1694,7 @@ public :
 	[[nodiscard]]
 	std::optional< parse_error_t >
 	try_process( source_t & from, Target_Type & target )
-	{
-		const auto starting_pos = from.current_position();
-
-		if( base_type_t::try_process( from, target ) )
-		{
-			// The forced clause is not parsed correctly.
-			// So the special error code should be returned in that case.
-			return parse_error_t{
-					starting_pos,
-					error_reason_t::force_only_this_alternative_failed
-			};
-		}
-		else
-			return std::nullopt;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2019,27 +1727,12 @@ public :
 	produce_t(
 		Subitems_Tuple && subitems )
 		:	m_subitems{ std::move(subitems) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< Target_Type, parse_error_t >
 	try_parse( source_t & from )
-	{
-		typename value_wrapper_t::wrapped_type tmp_value{};
-		std::optional< parse_error_t > error;
-
-		const bool success = restinio::utils::tuple_algorithms::all_of(
-				m_subitems,
-				[&from, &tmp_value, &error]( auto && one_clause ) {
-					error = one_clause.try_process( from, tmp_value );
-					return !error;
-				} );
-
-		if( success )
-			return value_wrapper_t::unwrap_value( tmp_value );
-		else
-			return make_unexpected( *error );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2075,46 +1768,13 @@ public :
 		:	m_min_occurences{ min_occurences }
 		,	m_max_occurences{ max_occurences }
 		,	m_subitems{ std::move(subitems) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type >
 	[[nodiscard]]
 	std::optional< parse_error_t >
 	try_process( source_t & from, Target_Type & dest )
-	{
-		source_t::content_consumer_t whole_consumer{ from };
-
-		std::size_t count{};
-		bool failure_detected{ false };
-		for(; !failure_detected && count != m_max_occurences; )
-		{
-			source_t::content_consumer_t item_consumer{ from };
-
-			failure_detected = !restinio::utils::tuple_algorithms::all_of(
-					m_subitems,
-					[&from, &dest]( auto && one_clause ) {
-						return !one_clause.try_process( from, dest );
-					} );
-
-			if( !failure_detected )
-			{
-				// Another item successfully parsed and should be stored.
-				item_consumer.commit();
-				++count;
-			}
-		}
-
-		if( count >= m_min_occurences )
-		{
-			whole_consumer.commit();
-			return std::nullopt;
-		}
-
-		return parse_error_t{
-				from.current_position(),
-				error_reason_t::pattern_not_found
-		};
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2138,33 +1798,12 @@ public:
 	template< typename... Args >
 	symbol_producer_template_t( Args &&... args )
 		:	 Predicate{ std::forward<Args>(args)... }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< char, parse_error_t >
 	try_parse( source_t & from ) const noexcept
-	{
-		const auto ch = from.getch();
-		if( !ch.m_eof )
-		{
-			// A call to predicate.
-			if( (*this)(ch.m_ch) )
-				return ch.m_ch;
-			else
-			{
-				from.putback();
-				return make_unexpected( parse_error_t{
-						from.current_position(),
-						error_reason_t::unexpected_character
-				} );
-			}
-		}
-		else
-			return make_unexpected( parse_error_t{
-					from.current_position(),
-					error_reason_t::unexpected_eof
-			} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2183,9 +1822,7 @@ struct any_symbol_predicate_t
 	[[nodiscard]]
 	constexpr bool
 	operator()( const char ) const noexcept
-	{
-		return true;
-	}
+	{ return {}; }
 };
 
 //
@@ -2204,9 +1841,7 @@ struct particular_symbol_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return m_expected == actual;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2225,9 +1860,7 @@ struct not_particular_symbol_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return m_sentinel != actual;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2245,14 +1878,12 @@ struct caseless_particular_symbol_predicate_t
 
 	caseless_particular_symbol_predicate_t( char v ) noexcept
 		:	m_expected{ restinio::impl::to_lower_case( v ) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return m_expected == restinio::impl::to_lower_case(actual);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2274,9 +1905,7 @@ struct symbol_from_range_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return ( actual >= m_left && actual <= m_right );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2299,7 +1928,7 @@ class symbol_producer_t
 public:
 	symbol_producer_t( char expected )
 		:	base_type_t{ particular_symbol_predicate_t{expected} }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2322,7 +1951,7 @@ class any_symbol_if_not_producer_t
 public:
 	any_symbol_if_not_producer_t( char sentinel )
 		:	base_type_t{ not_particular_symbol_predicate_t{sentinel} }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2348,7 +1977,7 @@ class caseless_symbol_producer_t
 public:
 	caseless_symbol_producer_t( char expected )
 		:	base_type_t{ caseless_particular_symbol_predicate_t{expected} }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2371,7 +2000,7 @@ class symbol_from_range_producer_t
 public:
 	symbol_from_range_producer_t( char left, char right )
 		:	base_type_t{ symbol_from_range_predicate_t{left, right} }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2389,7 +2018,7 @@ class digit_producer_t
 	: public symbol_producer_template_t< is_digit_predicate_t >
 {
 public:
-	digit_producer_t() {}
+	digit_producer_t() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2407,7 +2036,7 @@ class hexdigit_producer_t
 	: public symbol_producer_template_t< is_hexdigit_predicate_t >
 {
 public:
-	hexdigit_producer_t() {}
+	hexdigit_producer_t() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2441,46 +2070,7 @@ try_parse_digits_with_digits_limit(
 	source_t & from,
 	digits_to_consume_t digits_limit,
 	Value_Accumulator acc ) noexcept
-{
-	source_t::content_consumer_t consumer{ from };
-
-	digits_to_consume_t::underlying_int_t symbols_processed{};
-
-	for( auto ch = from.getch(); !ch.m_eof; ch = from.getch() )
-	{
-		if( is_digit(ch.m_ch) )
-		{
-			acc.next_digit( static_cast<T>(ch.m_ch - '0') );
-
-			if( acc.overflow_detected() )
-				return make_unexpected( parse_error_t{
-						consumer.started_at(),
-						error_reason_t::illegal_value_found
-				} );
-
-			++symbols_processed;
-			if( symbols_processed == digits_limit.max() )
-				break;
-		}
-		else
-		{
-			from.putback();
-			break;
-		}
-	}
-
-	if( symbols_processed < digits_limit.min() )
-		// Not all required digits are extracted.
-		return make_unexpected( parse_error_t{
-				from.current_position(),
-				error_reason_t::pattern_not_found
-		} );
-	else
-	{
-		consumer.commit();
-		return acc.value();
-	}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // try_parse_hexdigits_with_digits_limit
@@ -2505,58 +2095,7 @@ try_parse_hexdigits_with_digits_limit(
 	source_t & from,
 	digits_to_consume_t digits_limit,
 	Value_Accumulator acc ) noexcept
-{
-	const auto ch_to_digit = []( char ch ) -> std::pair<bool, T> {
-		if( ch >= '0' && ch <= '9' )
-			return std::make_pair( true, static_cast<T>(ch - '0') );
-		else if( ch >= 'A' && ch <= 'F' )
-			return std::make_pair( true, static_cast<T>(10 + (ch - 'A')) );
-		else if( ch >= 'a' && ch <= 'f' )
-			return std::make_pair( true, static_cast<T>(10 + (ch - 'a')) );
-		else
-			return std::make_pair( false, static_cast<T>(0) );
-	};
-
-	source_t::content_consumer_t consumer{ from };
-
-	digits_to_consume_t::underlying_int_t symbols_processed{};
-
-	for( auto ch = from.getch(); !ch.m_eof; ch = from.getch() )
-	{
-		const auto d = ch_to_digit( ch.m_ch );
-		if( d.first )
-		{
-			acc.next_digit( d.second );
-
-			if( acc.overflow_detected() )
-				return make_unexpected( parse_error_t{
-						consumer.started_at(),
-						error_reason_t::illegal_value_found
-				} );
-
-			++symbols_processed;
-			if( symbols_processed == digits_limit.max() )
-				break;
-		}
-		else
-		{
-			from.putback();
-			break;
-		}
-	}
-
-	if( symbols_processed < digits_limit.min() )
-		// Not all required digits are extracted.
-		return make_unexpected( parse_error_t{
-				from.current_position(),
-				error_reason_t::pattern_not_found
-		} );
-	else
-	{
-		consumer.commit();
-		return acc.value();
-	}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // non_negative_decimal_number_producer_t
@@ -2576,12 +2115,7 @@ public:
 	[[nodiscard]]
 	expected_t< T, parse_error_t >
 	try_parse( source_t & from ) const noexcept
-	{
-		return try_parse_digits_with_digits_limit< T >(
-				from,
-				digits_to_consume_t::from_one_to_max(),
-				restinio::impl::overflow_controlled_integer_accumulator_t<T, 10>{} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2607,17 +2141,12 @@ public:
 	non_negative_decimal_number_producer_with_digits_limit_t(
 		digits_to_consume_t digits_limit )
 		:	m_digits_limit{ digits_limit }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< T, parse_error_t >
 	try_parse( source_t & from ) const noexcept
-	{
-		return try_parse_digits_with_digits_limit< T >(
-				from,
-				m_digits_limit,
-				restinio::impl::overflow_controlled_integer_accumulator_t<T, 10>{} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2641,12 +2170,7 @@ public:
 	[[nodiscard]]
 	expected_t< T, parse_error_t >
 	try_parse( source_t & from ) const noexcept
-	{
-		return try_parse_hexdigits_with_digits_limit< T >(
-				from,
-				digits_to_consume_t::from_one_to_max(),
-				restinio::impl::overflow_controlled_integer_accumulator_t<T, 16>{} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2672,17 +2196,12 @@ public:
 	hexadecimal_number_producer_with_digits_limit_t(
 		digits_to_consume_t digits_limit )
 		:	m_digits_limit{ digits_limit }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< T, parse_error_t >
 	try_parse( source_t & from ) const noexcept
-	{
-		return try_parse_hexdigits_with_digits_limit< T >(
-				from,
-				m_digits_limit,
-				restinio::impl::overflow_controlled_integer_accumulator_t<T, 16>{} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2708,12 +2227,7 @@ public:
 	[[nodiscard]]
 	try_parse_result_type
 	try_parse( source_t & from ) const noexcept
-	{
-		return try_parse_impl( from,
-				[]() noexcept {
-					return digits_to_consume_t::from_one_to_max();
-				} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 protected:
 	template< typename Digits_Limit_Maker >
@@ -2722,28 +2236,7 @@ protected:
 	try_parse_impl(
 		source_t & from,
 		Digits_Limit_Maker && digits_limit_maker ) const noexcept
-	{
-		source_t::content_consumer_t consumer{ from };
-
-		auto sign_ch = from.getch();
-		if( !sign_ch.m_eof )
-		{
-			const auto r = try_parse_with_this_first_symbol(
-					from,
-					sign_ch.m_ch,
-					std::forward<Digits_Limit_Maker>(digits_limit_maker) );
-
-			if( r )
-				consumer.commit();
-
-			return r;
-		}
-		else
-			return make_unexpected( parse_error_t{
-					from.current_position(),
-					error_reason_t::pattern_not_found
-			} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 private:
 	template< typename Digits_Limit_Maker >
@@ -2753,47 +2246,7 @@ private:
 		source_t & from,
 		char first_symbol,
 		Digits_Limit_Maker && digits_limit_maker ) noexcept
-	{
-		using restinio::impl::overflow_controlled_integer_accumulator_t;
-		using restinio::impl::check_negative_extremum;
-
-		if( '-' == first_symbol )
-		{
-			const auto r = try_parse_digits_with_digits_limit< T >(
-					from,
-					digits_limit_maker(),
-					overflow_controlled_integer_accumulator_t<
-							T,
-							10,
-							check_negative_extremum >{} );
-			if( r )
-				return static_cast< T >( -(*r) ); // This static_cast is required
-					// for clang compiler that warns that if type of *r is `short`,
-					// then -(*r) will have type `int`.
-			else
-				return r;
-		}
-		else if( '+' == first_symbol )
-		{
-			return try_parse_digits_with_digits_limit< T >(
-					from,
-					digits_limit_maker(),
-					overflow_controlled_integer_accumulator_t< T, 10 >{} );
-		}
-		else if( is_digit(first_symbol) )
-		{
-			from.putback();
-			return try_parse_digits_with_digits_limit< T >(
-					from,
-					digits_limit_maker(),
-					overflow_controlled_integer_accumulator_t< T, 10 >{} );
-		}
-
-		return make_unexpected( parse_error_t{
-				from.current_position(),
-				error_reason_t::pattern_not_found
-		} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2819,16 +2272,12 @@ public:
 	decimal_number_producer_with_digits_limit_t(
 		digits_to_consume_t digits_limit )
 		:	m_digits_limit{ digits_limit }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	auto
 	try_parse( source_t & from ) const noexcept
-	{
-		return this->try_parse_impl(
-				from,
-				[this]() noexcept { return m_digits_limit; } );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2846,7 +2295,7 @@ struct any_value_skipper_t : public consumer_tag
 {
 	template< typename Target_Type, typename Value >
 	void
-	consume( Target_Type &, Value && ) const noexcept {}
+	consume( Target_Type &, Value && ) const noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2874,10 +2323,7 @@ struct as_result_consumer_t : public consumer_tag
 	template< typename Target_Type, typename Value >
 	void
 	consume( Target_Type & dest, Value && src ) const
-	{
-		result_wrapper_for_t<Target_Type>::as_result(
-				dest, std::forward<Value>(src) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2904,26 +2350,19 @@ class just_result_consumer_t : public consumer_tag
 	Result_Type
 	make_copy_of_result() const
 		noexcept(noexcept(Result_Type{m_result}))
-	{
-		return m_result;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 public :
 	template< typename Result_Arg >
 	just_result_consumer_t( Result_Arg && result )
 		noexcept(noexcept(Result_Type{std::forward<Result_Arg>(result)}))
 		:	m_result{ std::forward<Result_Arg>(result) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type, typename Value >
 	void
 	consume( Target_Type & dest, Value && ) const
-	{
-		result_wrapper_for_t<Target_Type>::as_result(
-				dest,
-				// NOTE: use a copy of m_result.
-				make_copy_of_result() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2944,15 +2383,13 @@ class custom_consumer_t : public consumer_tag
 	C m_consumer;
 
 public :
-	custom_consumer_t( C && consumer ) : m_consumer{std::move(consumer)} {}
+	custom_consumer_t( C && consumer ) : m_consumer{std::move(consumer)} { __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Target_Type, typename Value >
 	void
 	consume( Target_Type & dest, Value && src ) const
 		noexcept(noexcept(m_consumer(dest, std::forward<Value>(src))))
-	{
-		m_consumer( dest, std::forward<Value>(src) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -2975,7 +2412,7 @@ class field_setter_consumer_t : public consumer_tag
 	pointer_t m_ptr;
 
 public :
-	field_setter_consumer_t( pointer_t ptr ) noexcept : m_ptr{ptr} {}
+	field_setter_consumer_t( pointer_t ptr ) noexcept : m_ptr{ptr} { __builtin_trap() /* STUB: not implemented */; }
 
 	// NOTE: it seems that this method won't be compiled if
 	// result_value_wrapper::result_type differs from
@@ -2986,9 +2423,7 @@ public :
 	void
 	consume( C & to, F && value ) const
 		noexcept(noexcept(to.*m_ptr = std::move(value)))
-	{
-		to.*m_ptr = std::move(value);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -3003,12 +2438,7 @@ std::enable_if_t<
 	is_producer_v<P>,
 	consume_value_clause_t< P, field_setter_consumer_t<F,C> > >
 operator>>( P producer, F C::*member_ptr )
-{
-	return {
-			std::move(producer),
-			field_setter_consumer_t<F,C>{ member_ptr }
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // tuple_item_consumer_t
@@ -3031,10 +2461,7 @@ struct tuple_item_consumer_t : public consumer_tag
 	template< typename Target_Type, typename Value >
 	void
 	consume( Target_Type && to, Value && value )
-	{
-		std::get<Index>(std::forward<Target_Type>(to)) =
-				std::forward<Value>(value);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -3058,15 +2485,7 @@ struct to_lower_transformer_t< std::string >
 	[[nodiscard]]
 	result_type
 	transform( input_type && input ) const noexcept
-	{
-		result_type result{ std::move(input) };
-		std::transform( result.begin(), result.end(), result.begin(),
-			[]( unsigned char ch ) -> char {
-				return restinio::impl::to_lower_case(ch);
-			} );
-
-		return result;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -3084,9 +2503,7 @@ struct to_lower_transformer_t< char >
 	[[nodiscard]]
 	result_type
 	transform( input_type && input ) const noexcept
-	{
-		return restinio::impl::to_lower_case(input);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 /*!
@@ -3105,15 +2522,7 @@ struct to_lower_transformer_t< std::array< char, S > >
 	[[nodiscard]]
 	typename base_type::result_type
 	transform( input_type && input ) const noexcept
-	{
-		typename base_type::result_type result;
-		std::transform( input.begin(), input.end(), result.begin(),
-			[]( unsigned char ch ) -> char {
-				return restinio::impl::to_lower_case(ch);
-			} );
-
-		return result;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -3130,9 +2539,7 @@ struct to_lower_transformer_proxy_t : public transformer_proxy_tag
 	[[nodiscard]]
 	auto
 	make_transformer() const noexcept
-	{
-		return to_lower_transformer_t< Input_Type >{};
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -3152,15 +2559,13 @@ class just_value_transformer_t : public transformer_tag< T >
 public :
 	just_value_transformer_t( T v ) noexcept(noexcept(T{std::move(v)}))
 		: m_value{ std::move(v) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Input >
 	[[nodiscard]]
 	T
 	transform( Input && ) const noexcept(noexcept(T{m_value}))
-	{
-		return m_value;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -3182,7 +2587,7 @@ public :
 	convert_transformer_t( Convert_Arg && converter )
 		noexcept(noexcept(Converter{std::forward<Convert_Arg>(converter)}))
 		: m_converter{ std::forward<Convert_Arg>(converter) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Performs the transformation by calling the converter.
@@ -3197,18 +2602,7 @@ public :
 	auto
 	transform( Input && input ) const
 		noexcept(noexcept(m_converter(std::forward<Input>(input))))
-	{
-		using actual_result_t = std::decay_t< decltype(
-				m_converter(std::forward<Input>(input))
-			) >;
-
-		static_assert(
-				is_appropriate_transformer_result_type<actual_result_t>::value,
-				"the return value of converter should be either Output_Type or "
-				"expected_t<Output_Type, error_reason_t>" );
-
-		return m_converter(std::forward<Input>(input));
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -3278,31 +2672,21 @@ public :
 	convert_transformer_proxy_t( Convert_Arg && converter )
 		noexcept(noexcept(Converter{std::forward<Convert_Arg>(converter)}))
 		: m_converter{ std::forward<Convert_Arg>(converter) }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Input_Type >
 	[[nodiscard]]
 	auto
 	make_transformer() const &
 		noexcept(noexcept(Converter{m_converter}))
-	{
-		using output_t = output<Input_Type>;
-
-		return convert_transformer_t< output_t, Converter >{ m_converter };
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	template< typename Input_Type >
 	[[nodiscard]]
 	auto
 	make_transformer() &&
 		noexcept(noexcept(Converter{std::move(m_converter)}))
-	{
-		using output_t = output<Input_Type>;
-
-		return convert_transformer_t< output_t, Converter >{
-				std::move(m_converter)
-		};
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -3314,32 +2698,7 @@ template< typename It >
 [[nodiscard]]
 expected_t< bool, parse_error_t >
 try_parse_exact_fragment( source_t & from, It begin, It end )
-{
-	assert( begin != end );
-
-	source_t::content_consumer_t consumer{ from };
-
-	for( auto ch = from.getch(); !ch.m_eof; ch = from.getch() )
-	{
-		if( ch.m_ch != *begin )
-			return make_unexpected( parse_error_t{
-					consumer.started_at(),
-					error_reason_t::pattern_not_found
-				} );
-		if( ++begin == end )
-			break;
-	}
-
-	if( begin != end )
-		return make_unexpected( parse_error_t{
-				consumer.started_at(),
-				error_reason_t::unexpected_eof
-			} );
-
-	consumer.commit();
-
-	return true;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // exact_fixed_size_fragment_producer_t
@@ -3364,18 +2723,12 @@ class exact_fixed_size_fragment_producer_t
 
 public:
 	exact_fixed_size_fragment_producer_t( const char (&f)[Size] )
-	{
-		// NOTE: last zero-byte is discarded.
-		std::copy( &f[ 0 ], &f[ m_fragment.size() ], m_fragment.data() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< bool, parse_error_t >
 	try_parse( source_t & from )
-	{
-		return try_parse_exact_fragment( from,
-				m_fragment.begin(), m_fragment.end() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -3395,19 +2748,12 @@ class exact_fragment_producer_t
 public:
 	exact_fragment_producer_t( std::string fragment )
 		:	m_fragment{ std::move(fragment) }
-	{
-		if( m_fragment.empty() )
-			throw exception_t( "'fragment' value for exact_fragment_producer_t "
-					"can't be empty!" );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< bool, parse_error_t >
 	try_parse( source_t & from )
-	{
-		return try_parse_exact_fragment( from,
-				m_fragment.begin(), m_fragment.end() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -3420,32 +2766,7 @@ template< typename It >
 [[nodiscard]]
 expected_t< bool, parse_error_t >
 try_parse_caseless_exact_fragment( source_t & from, It begin, It end )
-{
-	assert( begin != end );
-
-	source_t::content_consumer_t consumer{ from };
-
-	for( auto ch = from.getch(); !ch.m_eof; ch = from.getch() )
-	{
-		if( restinio::impl::to_lower_case(ch.m_ch) != *begin )
-			return make_unexpected( parse_error_t{
-					consumer.started_at(),
-					error_reason_t::pattern_not_found
-				} );
-		if( ++begin == end )
-			break;
-	}
-
-	if( begin != end )
-		return make_unexpected( parse_error_t{
-				consumer.started_at(),
-				error_reason_t::unexpected_eof
-			} );
-
-	consumer.commit();
-
-	return true;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // caseless_exact_fixed_size_fragment_producer_t
@@ -3472,24 +2793,12 @@ class caseless_exact_fixed_size_fragment_producer_t
 
 public:
 	caseless_exact_fixed_size_fragment_producer_t( const char (&f)[Size] )
-	{
-		// Content should be converted to lower-case.
-		// NOTE: last zero-byte is discarded.
-		std::transform(
-				&f[ 0 ], &f[ m_fragment.size() ],
-				m_fragment.data(),
-				[]( const char src ) {
-					return restinio::impl::to_lower_case( src );
-				} );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< bool, parse_error_t >
 	try_parse( source_t & from )
-	{
-		return try_parse_caseless_exact_fragment( from,
-				m_fragment.begin(), m_fragment.end() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -3511,23 +2820,12 @@ class caseless_exact_fragment_producer_t
 public:
 	caseless_exact_fragment_producer_t( std::string fragment )
 		:	m_fragment{ std::move(fragment) }
-	{
-		if( m_fragment.empty() )
-			throw exception_t( "'fragment' value for exact_fragment_producer_t "
-					"can't be empty!" );
-
-		// Content should be converted to lower-case.
-		for( auto & ch : m_fragment )
-			ch = restinio::impl::to_lower_case( ch );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	expected_t< bool, parse_error_t >
 	try_parse( source_t & from )
-	{
-		return try_parse_caseless_exact_fragment( from,
-				m_fragment.begin(), m_fragment.end() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace impl */
@@ -3555,20 +2853,7 @@ template<
 [[nodiscard]]
 auto
 produce( Clauses &&... clauses )
-{
-	static_assert( 0 != sizeof...(clauses),
-			"list of clauses can't be empty" );
-	static_assert( meta::all_of_v< impl::is_clause, Clauses... >,
-			"all arguments for produce() should be clauses" );
-
-	using producer_type_t = impl::produce_t<
-			Target_Type,
-			impl::tuple_of_entities_t<Clauses...> >;
-
-	return producer_type_t{
-			std::make_tuple(std::forward<Clauses>(clauses)...)
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // alternatives
@@ -3596,19 +2881,7 @@ template< typename... Clauses >
 [[nodiscard]]
 auto
 alternatives( Clauses &&... clauses )
-{
-	static_assert( 0 != sizeof...(clauses),
-			"list of clauses can't be empty" );
-	static_assert( meta::all_of_v< impl::is_clause, Clauses... >,
-			"all arguments for alternatives() should be clauses" );
-
-	using clause_type_t = impl::alternatives_clause_t<
-			impl::tuple_of_entities_t< Clauses... > >;
-
-	return clause_type_t{
-			std::make_tuple(std::forward<Clauses>(clauses)...)
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // maybe
@@ -3635,19 +2908,7 @@ template< typename... Clauses >
 [[nodiscard]]
 auto
 maybe( Clauses &&... clauses )
-{
-	static_assert( 0 != sizeof...(clauses),
-			"list of clauses can't be empty" );
-	static_assert( meta::all_of_v< impl::is_clause, Clauses... >,
-			"all arguments for maybe() should be clauses" );
-
-	using clause_type_t = impl::maybe_clause_t<
-			impl::tuple_of_entities_t<Clauses...> >;
-
-	return clause_type_t{
-			std::make_tuple(std::forward<Clauses>(clauses)...)
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // not_clause
@@ -3677,19 +2938,7 @@ template< typename... Clauses >
 [[nodiscard]]
 auto
 not_clause( Clauses &&... clauses )
-{
-	static_assert( 0 != sizeof...(clauses),
-			"list of clauses can't be empty" );
-	static_assert( meta::all_of_v< impl::is_clause, Clauses... >,
-			"all arguments for not_clause() should be clauses" );
-
-	using clause_type_t = impl::not_clause_t<
-			impl::tuple_of_entities_t<Clauses...> >;
-
-	return clause_type_t{
-			std::make_tuple(std::forward<Clauses>(clauses)...)
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // and_clause
@@ -3719,19 +2968,7 @@ template< typename... Clauses >
 [[nodiscard]]
 auto
 and_clause( Clauses &&... clauses )
-{
-	static_assert( 0 != sizeof...(clauses),
-			"list of clauses can't be empty" );
-	static_assert( meta::all_of_v< impl::is_clause, Clauses... >,
-			"all arguments for sequence() should be clauses" );
-
-	using clause_type_t = impl::and_clause_t<
-			impl::tuple_of_entities_t<Clauses...> >;
-
-	return clause_type_t{
-			std::make_tuple(std::forward<Clauses>(clauses)...)
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // sequence
@@ -3759,19 +2996,7 @@ template< typename... Clauses >
 [[nodiscard]]
 auto
 sequence( Clauses &&... clauses )
-{
-	static_assert( 0 != sizeof...(clauses),
-			"list of clauses can't be empty" );
-	static_assert( meta::all_of_v< impl::is_clause, Clauses... >,
-			"all arguments for sequence() should be clauses" );
-
-	using clause_type_t = impl::sequence_clause_t<
-			impl::tuple_of_entities_t< Clauses... > >;
-
-	return clause_type_t{
-			std::make_tuple(std::forward<Clauses>(clauses)...)
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // force_only_this_alternative
@@ -3822,20 +3047,7 @@ template< typename... Clauses >
 [[nodiscard]]
 auto
 force_only_this_alternative( Clauses &&... clauses )
-{
-	static_assert( 0 != sizeof...(clauses),
-			"list of clauses can't be empty" );
-	static_assert( meta::all_of_v< impl::is_clause, Clauses... >,
-			"all arguments for force_only_this_alternative() should "
-			"be clauses" );
-
-	using clause_type_t = impl::forced_alternative_clause_t<
-			impl::tuple_of_entities_t< Clauses... > >;
-
-	return clause_type_t{
-			std::make_tuple(std::forward<Clauses>(clauses)...)
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // repeat
@@ -3888,21 +3100,7 @@ repeat(
 	std::size_t max_occurences,
 	//! The sequence of clauses to be repeated.
 	Clauses &&... clauses )
-{
-	static_assert( 0 != sizeof...(clauses),
-			"list of clauses can't be empty" );
-	static_assert( meta::all_of_v< impl::is_clause, Clauses... >,
-			"all arguments for repeat() should be clauses" );
-
-	using producer_type_t = impl::repeat_clause_t<
-			impl::tuple_of_entities_t<Clauses...> >;
-
-	return producer_type_t{
-			min_occurences,
-			max_occurences,
-			std::make_tuple(std::forward<Clauses>(clauses)...)
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // skip
@@ -3922,7 +3120,7 @@ repeat(
  */
 [[nodiscard]]
 inline auto
-skip() noexcept { return impl::any_value_skipper_t{}; }
+skip() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 //
 // any_symbol_p
@@ -3938,9 +3136,7 @@ skip() noexcept { return impl::any_value_skipper_t{}; }
 [[nodiscard]]
 inline auto
 any_symbol_p() noexcept
-{
-	return impl::symbol_producer_template_t<impl::any_symbol_predicate_t>{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // symbol_p
@@ -3956,9 +3152,7 @@ any_symbol_p() noexcept
 [[nodiscard]]
 inline auto
 symbol_p( char expected ) noexcept
-{
-	return impl::symbol_producer_t{expected};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // any_symbol_if_not_p
@@ -3974,9 +3168,7 @@ symbol_p( char expected ) noexcept
 [[nodiscard]]
 inline auto
 any_symbol_if_not_p( char sentinel ) noexcept
-{
-	return impl::any_symbol_if_not_producer_t{sentinel};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // caseless_symbol_p
@@ -3994,9 +3186,7 @@ any_symbol_if_not_p( char sentinel ) noexcept
 [[nodiscard]]
 inline auto
 caseless_symbol_p( char expected ) noexcept
-{
-	return impl::caseless_symbol_producer_t{expected};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // symbol_from_range_p
@@ -4012,9 +3202,7 @@ caseless_symbol_p( char expected ) noexcept
 [[nodiscard]]
 inline auto
 symbol_from_range_p( char left, char right ) noexcept
-{
-	return impl::symbol_from_range_producer_t{left, right};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // symbol
@@ -4033,9 +3221,7 @@ symbol_from_range_p( char left, char right ) noexcept
 [[nodiscard]]
 inline auto
 symbol( char expected ) noexcept
-{
-	return symbol_p(expected) >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // caseless_symbol
@@ -4056,9 +3242,7 @@ symbol( char expected ) noexcept
 [[nodiscard]]
 inline auto
 caseless_symbol( char expected ) noexcept
-{
-	return caseless_symbol_p(expected) >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // symbol_from_range
@@ -4077,9 +3261,7 @@ caseless_symbol( char expected ) noexcept
 [[nodiscard]]
 inline auto
 symbol_from_range( char left, char right ) noexcept
-{
-	return symbol_from_range_p(left, right) >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // space_p
@@ -4095,9 +3277,7 @@ symbol_from_range( char left, char right ) noexcept
 [[nodiscard]]
 inline auto
 space_p() noexcept
-{
-	return impl::symbol_producer_template_t< impl::is_space_predicate_t >{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // space
@@ -4116,9 +3296,7 @@ space_p() noexcept
 [[nodiscard]]
 inline auto
 space() noexcept
-{
-	return space_p() >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // digit_p
@@ -4134,9 +3312,7 @@ space() noexcept
 [[nodiscard]]
 inline auto
 digit_p() noexcept
-{
-	return impl::digit_producer_t{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // digit
@@ -4155,9 +3331,7 @@ digit_p() noexcept
 [[nodiscard]]
 inline auto
 digit() noexcept
-{
-	return digit_p() >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // hexdigit_p
@@ -4173,9 +3347,7 @@ digit() noexcept
 [[nodiscard]]
 inline auto
 hexdigit_p() noexcept
-{
-	return impl::hexdigit_producer_t{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // hexdigit
@@ -4194,9 +3366,7 @@ hexdigit_p() noexcept
 [[nodiscard]]
 inline auto
 hexdigit() noexcept
-{
-	return hexdigit_p() >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // non_negative_decimal_number_p
@@ -4219,9 +3389,7 @@ template< typename T >
 [[nodiscard]]
 inline auto
 non_negative_decimal_number_p() noexcept
-{
-	return impl::non_negative_decimal_number_producer_t<T>{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // non_negative_decimal_number_p
@@ -4258,11 +3426,7 @@ template< typename T >
 [[nodiscard]]
 inline auto
 non_negative_decimal_number_p( digits_to_consume_t digits_limit ) noexcept
-{
-	return impl::non_negative_decimal_number_producer_with_digits_limit_t<T>{
-			digits_limit
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // hexadecimal_number_p
@@ -4288,9 +3452,7 @@ template< typename T >
 [[nodiscard]]
 inline auto
 hexadecimal_number_p() noexcept
-{
-	return impl::hexadecimal_number_producer_t<T>{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // hexadecimal_number_p
@@ -4330,11 +3492,7 @@ template< typename T >
 [[nodiscard]]
 inline auto
 hexadecimal_number_p( digits_to_consume_t digits_limit ) noexcept
-{
-	return impl::hexadecimal_number_producer_with_digits_limit_t<T>{
-			digits_limit
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // decimal_number_p
@@ -4368,12 +3526,7 @@ template< typename T >
 [[nodiscard]]
 inline auto
 decimal_number_p() noexcept
-{
-	static_assert( std::is_signed<T>::value,
-			"decimal_number_p() can be used only for signed numeric types" );
-
-	return impl::decimal_number_producer_t<T>{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // decimal_number_p
@@ -4421,14 +3574,7 @@ template< typename T >
 [[nodiscard]]
 inline auto
 decimal_number_p( digits_to_consume_t digits_limit ) noexcept
-{
-	static_assert( std::is_signed<T>::value,
-			"decimal_number_p() can be used only for signed numeric types" );
-
-	return impl::decimal_number_producer_with_digits_limit_t<T>{
-			digits_limit
-	};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // as_result
@@ -4450,7 +3596,7 @@ decimal_number_p( digits_to_consume_t digits_limit ) noexcept
  */
 [[nodiscard]]
 inline auto
-as_result() noexcept { return impl::as_result_consumer_t{}; }
+as_result() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 //
 // custom_consumer
@@ -4497,11 +3643,7 @@ template< typename F >
 [[nodiscard]]
 auto
 custom_consumer( F consumer )
-{
-	using actual_consumer_t = impl::custom_consumer_t< F >;
-
-	return actual_consumer_t{ std::move(consumer) };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 namespace impl
 {
@@ -4525,10 +3667,7 @@ struct to_container_consumer_t : public consumer_tag
 	template< typename Container, typename Item >
 	void
 	consume( Container & to, Item && item )
-	{
-		using container_adaptor_type = result_wrapper_for_t<Container>;
-		container_adaptor_type::to_container( to, std::move(item) );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace impl */
@@ -4564,9 +3703,7 @@ struct to_container_consumer_t : public consumer_tag
 [[nodiscard]]
 inline auto
 to_container()
-{
-	return impl::to_container_consumer_t();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // to_lower
@@ -4590,7 +3727,7 @@ to_container()
  */
 [[nodiscard]]
 inline auto
-to_lower() noexcept { return impl::to_lower_transformer_proxy_t{}; }
+to_lower() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 //
 // just
@@ -4616,9 +3753,7 @@ template< typename T >
 [[nodiscard]]
 auto
 just( T value ) noexcept(noexcept(impl::just_value_transformer_t<T>{value}))
-{
-	return impl::just_value_transformer_t<T>{value};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // just_result
@@ -4646,9 +3781,7 @@ template< typename T >
 auto
 just_result( T value )
 	noexcept(noexcept(impl::just_result_consumer_t<T>{value}))
-{
-	return impl::just_result_consumer_t<T>{value};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // convert
@@ -4718,14 +3851,7 @@ template< typename Converter >
 [[nodiscard]]
 auto
 convert( Converter && converter )
-{
-	using converter_type = std::decay_t<Converter>;
-
-	using transformer_proxy_type = impl::convert_transformer_proxy_t<
-			converter_type >;
-
-	return transformer_proxy_type{ std::forward<Converter>(converter) };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // exact_p
@@ -4749,11 +3875,7 @@ convert( Converter && converter )
 [[nodiscard]]
 inline auto
 exact_p( string_view_t fragment )
-{
-	return impl::exact_fragment_producer_t{
-			std::string{ fragment.data(), fragment.size() }
-		};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief A factory function that creates an instance of
@@ -4793,9 +3915,7 @@ template< std::size_t Size >
 [[nodiscard]]
 auto
 exact_p( const char (&fragment)[Size] )
-{
-	return impl::exact_fixed_size_fragment_producer_t<Size>{ fragment };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // exact
@@ -4814,11 +3934,7 @@ exact_p( const char (&fragment)[Size] )
 [[nodiscard]]
 inline auto
 exact( string_view_t fragment )
-{
-	return impl::exact_fragment_producer_t{
-			std::string{ fragment.data(), fragment.size() }
-		} >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief A factory function that creates an instance of
@@ -4852,9 +3968,7 @@ template< std::size_t Size >
 [[nodiscard]]
 auto
 exact( const char (&fragment)[Size] )
-{
-	return impl::exact_fixed_size_fragment_producer_t<Size>{ fragment } >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // caseless_exact_p
@@ -4878,11 +3992,7 @@ exact( const char (&fragment)[Size] )
 [[nodiscard]]
 inline auto
 caseless_exact_p( string_view_t fragment )
-{
-	return impl::caseless_exact_fragment_producer_t{
-			std::string{ fragment.data(), fragment.size() }
-		};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief A factory function that creates an instance of
@@ -4922,9 +4032,7 @@ template< std::size_t Size >
 [[nodiscard]]
 auto
 caseless_exact_p( const char (&fragment)[Size] )
-{
-	return impl::caseless_exact_fixed_size_fragment_producer_t<Size>{ fragment };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // caseless_exact
@@ -4943,11 +4051,7 @@ caseless_exact_p( const char (&fragment)[Size] )
 [[nodiscard]]
 inline auto
 caseless_exact( string_view_t fragment )
-{
-	return impl::caseless_exact_fragment_producer_t{
-			std::string{ fragment.data(), fragment.size() }
-		} >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 /*!
  * @brief A factory function that creates an instance of
@@ -4981,9 +4085,7 @@ template< std::size_t Size >
 [[nodiscard]]
 auto
 caseless_exact( const char (&fragment)[Size] )
-{
-	return impl::caseless_exact_fixed_size_fragment_producer_t<Size>{ fragment } >> skip();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // try_parse
@@ -5025,27 +4127,7 @@ expected_t< typename Producer::result_type, parse_error_t >
 try_parse(
 	string_view_t from,
 	Producer producer )
-{
-	static_assert( impl::is_producer_v<Producer>,
-			"Producer should be a value producer type" );
-
-	from = impl::remove_trailing_spaces( from );
-	impl::source_t source{ from };
-
-	auto result = impl::top_level_clause_t< Producer >{ std::move(producer) }
-			.try_process( source );
-
-	if( result )
-	{
-		// We should ensure that all content has been consumed.
-		const auto all_content_check =
-				impl::ensure_no_remaining_content( source );
-		if( all_content_check )
-			return make_unexpected( *all_content_check );
-	}
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // make_error_description
@@ -5086,97 +4168,7 @@ inline std::string
 make_error_description(
 	const parse_error_t & error,
 	string_view_t from )
-{
-	const auto append_quote = [&]( std::string & dest ) {
-		constexpr std::size_t max_quote_size = 16u;
-		if( error.position() > 0u )
-		{
-			// How many chars we can get from right of error position?
-			const auto prefix_size = error.position() > max_quote_size ?
-					max_quote_size : error.position();
-
-			dest.append( 1u, '"' );
-			dest.append(
-					&from[ error.position() ] - prefix_size,
-					prefix_size );
-			dest.append( "\" >>> " );
-		}
-
-		const char problematic_symbol = error.position() < from.size() ?
-				from[ error.position() ] : '?';
-		dest.append( 1u, '\'' );
-		if( problematic_symbol >= '\x00' && problematic_symbol < ' ' )
-		{
-			constexpr char hex_digits[] = "0123456789abcdef";
-
-			dest.append( "\\x" );
-			dest.append( 1u, hex_digits[
-					static_cast<unsigned char>(problematic_symbol) >> 4 ] );
-			dest.append( 1u, hex_digits[
-					static_cast<unsigned char>(problematic_symbol) & 0xfu ] );
-		}
-		else
-			dest.append( 1u, problematic_symbol );
-
-		dest.append( 1u, '\'' );
-
-		if( error.position() + 1u < from.size() )
-		{
-			// How many chars we can get from the right of error position?
-			const auto suffix_size =
-					error.position() + 1u + max_quote_size < from.size() ?
-					max_quote_size : from.size() - error.position() - 1u;
-
-			dest.append( " <<< \"" );
-			dest.append( &from[ error.position() + 1u ], suffix_size );
-			dest.append( 1u, '"' );
-		}
-	};
-
-	std::string result;
-
-	const auto basic_reaction = [&](const char * msg) {
-		result += msg;
-		result += " at ";
-		result += std::to_string( error.position() );
-		result += ": ";
-		append_quote( result );
-	};
-
-	switch( error.reason() )
-	{
-		case error_reason_t::unexpected_character:
-			basic_reaction( "unexpected character" );
-		break;
-
-		case error_reason_t::unexpected_eof:
-			result += "unexpected EOF at ";
-			result += std::to_string( error.position() );
-		break;
-
-		case error_reason_t::no_appropriate_alternative:
-			basic_reaction( "appropriate alternative can't found" );
-		break;
-
-		case error_reason_t::pattern_not_found:
-			basic_reaction( "expected pattern is not found" );
-		break;
-
-		case error_reason_t::unconsumed_input:
-			basic_reaction( "unconsumed input found" );
-		break;
-
-		case error_reason_t::illegal_value_found:
-			basic_reaction( "some illegal value found" );
-		break;
-
-		case error_reason_t::force_only_this_alternative_failed:
-			basic_reaction( "forced selection alternative failed" );
-		break;
-	}
-
-	return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace easy_parser */
 

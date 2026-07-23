@@ -176,17 +176,7 @@ class fixed_size_chain_t
 		typename... Tail >
 	void
 	store_to( std::size_t index, Head && head, Tail && ...tail )
-	{
-		m_handlers[ index ] =
-			[handler = std::move(head)]
-			( const actual_request_handle_t & req ) -> request_handling_status_t
-			{
-				return handler( req );
-			};
-
-		if constexpr( 0u != sizeof...(tail) )
-			store_to( index + 1u, std::forward<Tail>(tail)... );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 public:
 	/*!
@@ -206,37 +196,12 @@ public:
 	 */
 	template< typename... Handlers >
 	fixed_size_chain_t( Handlers && ...handlers )
-	{
-		static_assert( Size == sizeof...(handlers),
-				"Wrong number of parameters for the constructor of "
-				"fixed_size_chain_t<Size>. Exact `Size` parameters expected" );
-
-		store_to( 0u, std::forward<Handlers>(handlers)... );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	[[nodiscard]]
 	request_handling_status_t
 	operator()( const actual_request_handle_t & req ) const
-	{
-		for( auto & h : m_handlers )
-		{
-			const request_handling_status_t result = h( req );
-
-			switch( result )
-			{
-				case request_handling_status_t::accepted:
-				case request_handling_status_t::rejected:
-					// There is no need to try next handler.
-					return result;
-
-				case request_handling_status_t::not_handled:
-					// Nothing to do. The next handler should be tried.
-					break;
-			}
-		}
-
-		return request_not_handled();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace sync_chain */

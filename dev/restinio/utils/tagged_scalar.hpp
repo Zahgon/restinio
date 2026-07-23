@@ -60,11 +60,11 @@ class tagged_scalar_t
 public:
 	constexpr explicit tagged_scalar_t( Scalar value ) noexcept
 		:	m_value{ value }
-	{}
+	{ }
 
 	[[nodiscard]]
 	constexpr Scalar
-	value() const noexcept { return m_value; }
+	value() const noexcept { return {}; }
 };
 
 } /* namespace utils */

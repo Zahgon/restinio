@@ -82,11 +82,7 @@ class write_group_output_ctx_t
 	//! gather write operation.
 	static constexpr auto
 	max_iov_len() noexcept
-	{
-		using len_t = decltype( asio_ns::detail::max_iov_len );
-		return static_cast< asio_bufs_container_t::size_type >(
-				std::min< len_t >( asio_ns::detail::max_iov_len, 64 ) );
-	}
+	{ return {}; }
 
 	public:
 		//! Contruct an object.
@@ -94,9 +90,7 @@ class write_group_output_ctx_t
 			Space for m_asio_bufs is reserved to be ready to store max_iov_len() asio bufs.
 		*/
 		write_group_output_ctx_t()
-		{
-			m_asio_bufs.reserve( max_iov_len() );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Trivial write operaton.
 		/*!
@@ -113,7 +107,7 @@ class write_group_output_ctx_t
 					std::size_t total_size ) noexcept
 					:	m_asio_bufs{ &asio_bufs }
 					,	m_total_size{ total_size }
-				{}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 			public:
 				trivial_write_operation_t( const trivial_write_operation_t & ) = default;
@@ -125,12 +119,10 @@ class write_group_output_ctx_t
 				//! Get buffer "iovec" for performing gather write.
 				const std::vector< asio_ns::const_buffer > &
 				get_trivial_bufs() const noexcept
-				{
-					return *m_asio_bufs;
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! The size of data within this operation.
-				auto size() const noexcept { return m_total_size; }
+				auto size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 			private:
 				const asio_bufs_container_t * m_asio_bufs;
@@ -147,7 +139,7 @@ class write_group_output_ctx_t
 					sendfile_operation_shared_ptr_t & sendfile_operation ) noexcept
 					:	m_sendfile{ &sendfile }
 					,	m_sendfile_operation{ &sendfile_operation }
-				{}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 			public:
 				file_write_operation_t( const file_write_operation_t & ) = default;
@@ -168,34 +160,12 @@ class write_group_output_ctx_t
 					default_asio_executor executor,
 					Socket & socket,
 					After_Write_CB after_sendfile_cb )
-				{
-					assert( m_sendfile->is_valid() );
-
-					if( !m_sendfile->is_valid() )
-					{
-						// This must never happen.
-						throw exception_t{ "invalid file descriptor in sendfile operation." };
-					}
-
-					auto sendfile_operation =
-						std::make_shared< sendfile_operation_runner_t< Socket > >(
-							*m_sendfile,
-							std::move( executor ),
-							socket,
-							std::move( after_sendfile_cb ) );
-
-					*m_sendfile_operation = std::move( sendfile_operation );
-					(*m_sendfile_operation)->start();
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! Get the timelimit on this sendfile operation.
 				auto
 				timelimit() const noexcept
-				{
-					assert( m_sendfile->is_valid() );
-
-					return m_sendfile->timelimit();
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! Reset write operation context.
 				/*!
@@ -204,12 +174,10 @@ class write_group_output_ctx_t
 				 */
 				void
 				reset() noexcept
-				{
-					RESTINIO_ENSURE_NOEXCEPT_CALL( m_sendfile_operation->reset() );
-				}
+				{ __builtin_trap() /* STUB: not implemented */; }
 
 				//! Get the size of sendfile operation.
-				auto size() const noexcept { return m_sendfile->size(); }
+				auto size() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 			private:
 				//! A pointer to sendfile.
@@ -232,14 +200,12 @@ class write_group_output_ctx_t
 		struct none_write_operation_t {};
 
 		//! Check if data is trunsmitting now
-		bool transmitting() const noexcept { return static_cast< bool >( m_current_wg ); }
+		bool transmitting() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 		//! Start handlong next write group.
 		void
 		start_next_write_group( std::optional< write_group_t > next_wg ) noexcept
-		{
-			m_current_wg = std::move( next_wg );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! An alias for variant holding write operation specifics.
 		using solid_write_operation_variant_t =
@@ -251,119 +217,38 @@ class write_group_output_ctx_t
 		//! Get an object with next write operation to perform.
 		solid_write_operation_variant_t
 		extract_next_write_operation()
-		{
-			assert( m_current_wg );
-
-			solid_write_operation_variant_t result{ none_write_operation_t{} };
-
-			if( m_next_writable_item_index < m_current_wg->items_count() )
-			{
-				// Has writable items.
-				const auto next_wi_type =
-					m_current_wg->items()[ m_next_writable_item_index ].write_type();
-
-				if( writable_item_type_t::trivial_write_operation == next_wi_type )
-				{
-					// Trivial buffers.
-					result = prepare_trivial_buffers_wo();
-				}
-				else
-				{
-					// Sendfile.
-					assert( writable_item_type_t::file_write_operation == next_wi_type );
-					result = prepare_sendfile_wo();
-				}
-			}
-
-			return result;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Handle current group write process failed.
 		void
 		fail_write_group( const asio_ns::error_code & ec )
-		{
-			assert( m_current_wg );
-
-			invoke_after_write_notificator_if_necessary( ec );
-			m_current_wg.reset();
-			m_sendfile_operation.reset();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Finish writing group normally.
 		void
 		finish_write_group()
-		{
-			assert( m_current_wg );
-
-			invoke_after_write_notificator_if_necessary( asio_ns::error_code{} );
-			reset_write_group();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		//! Reset the write group and associated context.
 		void
 		reset_write_group()
-		{
-			m_current_wg.reset();
-			m_next_writable_item_index = 0;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Execute notification callback if necessary.
 		void
 		invoke_after_write_notificator_if_necessary( const asio_ns::error_code & ec )
-		{
-			try
-			{
-				m_current_wg->invoke_after_write_notificator_if_exists( ec );
-			}
-			catch( const std::exception & ex )
-			{
-				// Actualy no need to reset m_current_wg as a thrown exception
-				// will break working circle of connection.
-				// But as it is used as flag for transmitting()
-				// we reset the object.
-				reset_write_group();
-
-				throw exception_t{
-					fmt::format(
-						RESTINIO_FMT_FORMAT_STRING( "after write callback failed: {}" ),
-						ex.what() ) };
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Prepare write operation for trivial buffers.
 		trivial_write_operation_t
 		prepare_trivial_buffers_wo()
-		{
-			m_asio_bufs.clear();
-
-			const auto & items = m_current_wg->items();
-			std::size_t total_size{ 0 };
-
-			for( ;m_next_writable_item_index < items.size() &&
-				writable_item_type_t::trivial_write_operation ==
-					items[ m_next_writable_item_index ].write_type() &&
-				max_iov_len() > m_asio_bufs.size();
-				++m_next_writable_item_index )
-			{
-				const auto & item = items[ m_next_writable_item_index ];
-				m_asio_bufs.emplace_back( item.buf() );
-				total_size += item.size();
-			}
-
-			assert( !m_asio_bufs.empty() );
-			return trivial_write_operation_t{ m_asio_bufs, total_size };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Prepare write operation for sendfile.
 		file_write_operation_t
 		prepare_sendfile_wo()
-		{
-			auto & sf =
-				m_current_wg->items()[ m_next_writable_item_index++ ].sendfile_operation();
-
-			return file_write_operation_t{ sf, m_sendfile_operation };
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Real buffers with data.
 		std::optional< write_group_t > m_current_wg;

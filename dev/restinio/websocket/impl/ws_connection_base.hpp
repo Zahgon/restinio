@@ -40,7 +40,7 @@ class ws_connection_base_t
 	public:
 		ws_connection_base_t( connection_id_t id )
 			:	tcp_connection_ctx_base_t{ id }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Shutdown websocket.
 		virtual void

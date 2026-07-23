@@ -63,20 +63,14 @@ struct cmd_line_arg_t
 		,	m_short_name{ short_name }
 		,	m_long_name{ long_name }
 		,	m_description_fmt_line{ description_fmt_line }
-	{}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	// Should be called after parsing to move parsed value (if it's present)
 	// into the target field.
 	// If this method isn't called the parsed value will be lost.
 	void
 	commit()
-	{
-		if( m_value_taken.has_value() )
-		{
-			m_value_ref = std::move(*m_value_taken);
-			m_value_taken.reset();
-		}
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Helper for printing description of one command-line argument.
@@ -92,19 +86,7 @@ struct cmd_line_arg_t
 template< typename T >
 std::ostream &
 operator<<( std::ostream & to, const cmd_line_arg_t< T > & what )
-{
-	to << "\n" << fmt::format(
-			restinio::fmtlib_tools::runtime_format_string( "{:<30} {}" ),
-			fmt::format(
-					restinio::fmtlib_tools::runtime_format_string( "{}, {}" ),
-					what.m_short_name,
-					what.m_long_name ),
-			fmt::format(
-					restinio::fmtlib_tools::runtime_format_string(
-							what.m_description_fmt_line ),
-					what.m_value_ref ) );
-	return to;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 namespace process_cmd_line_args_impl
 {
@@ -115,10 +97,7 @@ bool
 is_this_arg(
 	const cmd_line_arg_t< T > & value_receiver,
 	const char ** current )
-{
-	return (0 == std::strcmp( *current, value_receiver.m_short_name ) ||
-			0 == std::strcmp( *current, value_receiver.m_long_name ));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // If current != last_arg then tries to parse value of an argument.
 // If parse fails then an exception will be thrown.
@@ -131,30 +110,7 @@ take_and_shift_current(
 	cmd_line_arg_t< T > & value_receiver,
 	const char ** current,
 	const char ** last_arg )
-{
-	const char ** prev = current;
-	const char ** arg = ++current;
-
-	if( arg == last_arg )
-		throw std::runtime_error(
-				std::string( "argument '" ) + *prev + "' requires value" );
-
-	std::stringstream ss;
-	ss << *arg;
-	ss.seekg(0);
-
-	T r;
-	ss >> r;
-
-	if( !ss || !ss.eof() )
-		throw std::runtime_error(
-				std::string( "unable to parse value for argument '" ) + *prev +
-				"': '" + *arg + "'" );
-
-	value_receiver.m_value_taken = std::move(r);
-
-	return current;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // Special case for boolean argument: there is no need to extract
 // a value for it (the presence of the argument sets the value to `true`).
@@ -166,11 +122,7 @@ take_and_shift_current< bool >(
 	cmd_line_arg_t< bool > & value_receiver,
 	const char ** current,
 	const char ** /*last_arg*/ )
-{
-	value_receiver.m_value_taken = true;
-
-	return current;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // Helper that calls `is_this_arg` and (if necessary) `take_and_shift_current`
@@ -187,19 +139,7 @@ try_process_current_argument(
 	const char ** current, const char ** last_arg,
 	Arg_Head && arg_head,
 	Args && ...arg_tail )
-{
-	if( is_this_arg( arg_head, current ) )
-		return { take_and_shift_current( arg_head, current, last_arg ), true };
-	else
-	{
-		if constexpr( 0 == sizeof...(arg_tail) )
-			return { current, false };
-		else
-			return try_process_current_argument(
-					current, last_arg,
-					std::forward<Args>(arg_tail)... );
-	}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* process_cmd_line_args_impl */
 
@@ -215,48 +155,7 @@ process_cmd_line_args(
 	const char * argv[],
 	Result & result,
 	Args && ...args )
-{
-	using namespace process_cmd_line_args_impl;
-
-	constexpr std::string_view arg_help_short{ "-h" };
-	constexpr std::string_view arg_help_long{ "--help" };
-
-	for( const char ** current = &argv[ 1 ], **last_arg = argv + argc;
-			current != last_arg;
-			++current )
-	{
-		bool current_value_processed{ false };
-
-		if( *current == arg_help_short || *current == arg_help_long )
-		{
-			result.m_help = true;
-			current_value_processed = true;
-		}
-		else
-		{
-			std::tie(current, current_value_processed) =
-					try_process_current_argument( current, last_arg,
-							std::forward<Args>(args)... );
-		}
-
-		if( !current_value_processed )
-			throw std::runtime_error(
-					std::string( "unknown argument: " ) + *current );
-	}
-
-	if( result.m_help )
-	{
-		std::cout << argv[ 0 ] << " [<options>]\n\noptions:\n";
-
-		(std::cout << ... << args);
-
-		std::cout << "\n\nOr -h, --help to show this message" << std::endl;
-	}
-	else
-	{
-		(args.commit(), ...);
-	}
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace restinio_helpers */
 

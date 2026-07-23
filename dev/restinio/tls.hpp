@@ -32,7 +32,7 @@ class tls_accessor_t
 	tls_socket_t & m_tls_socket;
 
 public:
-	tls_accessor_t( tls_socket_t & tls_socket ) : m_tls_socket{tls_socket} {}
+	tls_accessor_t( tls_socket_t & tls_socket ) : m_tls_socket{tls_socket} { __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief Get the access to native handle behind Asio's ssl_stream.
@@ -87,9 +87,7 @@ public:
 	 */
 	[[nodiscard]]
 	auto native_handle() const noexcept
-	{
-		return m_tls_socket.asio_ssl_stream().native_handle();
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -99,31 +97,17 @@ public:
 template< typename Lambda >
 void
 accepted_t::try_inspect_tls( Lambda && lambda ) const
-{
-	if( m_tls_socket )
-		lambda( tls_accessor_t{*m_tls_socket} );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Lambda >
 decltype(auto)
 accepted_t::inspect_tls_or_throw( Lambda && lambda ) const
-{
-	if( !m_tls_socket )
-		throw exception_t{ "an attempt to call inspect_tls for "
-				"non-TLS-connection" };
-
-	return lambda( tls_accessor_t{*m_tls_socket} );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template< typename Lambda, typename T >
 T
 accepted_t::inspect_tls_or_default( Lambda && lambda, T && default_value ) const
-{
-	if( m_tls_socket )
-		return lambda( tls_accessor_t{*m_tls_socket} );
-
-	return default_value;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace connection_state */
 
@@ -164,18 +148,7 @@ prepare_connection_and_start_read(
 	Connection & con,
 	Start_Read_CB start_read_cb,
 	Failed_CB failed_cb )
-{
-	socket.async_handshake(
-		asio_ns::ssl::stream_base::server,
-		[ start_read_cb = std::move( start_read_cb ),
-			failed_cb = std::move( failed_cb ),
-			con = con.shared_from_this() ]( const asio_ns::error_code & ec ){
-			if( !ec )
-				start_read_cb();
-			else
-				failed_cb( ec );
-		} );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // socket_type_dependent_settings_t
@@ -200,19 +173,13 @@ public:
 		Settings &
 		tls_context(
 			asio_ns::ssl::context context ) &
-		{
-			m_tls_context = std::make_shared< asio_ns::ssl::context >(
-					std::move( context ) );
-			return upcast_reference();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Setup an exclusive TLS-context for server's settings.
 		Settings &&
 		tls_context(
 			asio_ns::ssl::context context ) &&
-		{
-			return std::move( this->tls_context( std::move( context ) ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Setup a shared TLS-context for server's settings.
 		/*!
@@ -246,10 +213,7 @@ public:
 		Settings &
 		tls_context(
 			std::shared_ptr< asio_ns::ssl::context > shared_context ) &
-		{
-			m_tls_context = std::move( shared_context );
-			return upcast_reference();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Setup a shared TLS-context for server's settings.
 		/*!
@@ -287,9 +251,7 @@ public:
 		Settings &&
 		tls_context(
 			std::shared_ptr< asio_ns::ssl::context > shared_context ) &&
-		{
-			return std::move( this->tls_context( std::move(shared_context) ) );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! Get away the TLS-context from settings.
 		/*!
@@ -300,16 +262,12 @@ public:
 		 */
 		std::shared_ptr< asio_ns::ssl::context >
 		giveaway_tls_context()
-		{
-			return std::move(m_tls_context);
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		Settings &
 		upcast_reference()
-		{
-			return static_cast< Settings & >( *this );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		std::shared_ptr< asio_ns::ssl::context > m_tls_context{
 				std::make_shared< asio_ns::ssl::context >(
@@ -324,9 +282,7 @@ namespace impl
 inline tls_socket_t *
 make_tls_socket_pointer_for_state_listener(
 	tls_socket_t & socket ) noexcept
-{
-	return &socket;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // socket_supplier_t
@@ -343,14 +299,7 @@ class socket_supplier_t< tls_socket_t >
 			asio_ns::io_context & io_context )
 			:	m_tls_context{ settings.giveaway_tls_context() }
 			,	m_io_context{ io_context }
-		{
-			m_sockets.reserve( settings.concurrent_accepts_count() );
-
-			while( m_sockets.size() < settings.concurrent_accepts_count() )
-			{
-				m_sockets.emplace_back( m_io_context, m_tls_context );
-			}
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		virtual ~socket_supplier_t() = default;
 
@@ -358,27 +307,19 @@ class socket_supplier_t< tls_socket_t >
 		socket(
 			//! Index of a socket in the pool.
 			std::size_t idx )
-		{
-			return m_sockets.at( idx );
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		auto
 		move_socket(
 			//! Index of a socket in the pool.
 			std::size_t idx )
-		{
-			tls_socket_t res{ m_io_context, m_tls_context };
-			std::swap( res, m_sockets.at( idx ) );
-			return res;
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 		//! The number of sockets that can be used for
 		//! cuncurrent accept operations.
 		auto
 		concurrent_accept_sockets_count() const
-		{
-			return m_sockets.size();
-		}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
 	private:
 		std::shared_ptr< asio_ns::ssl::context > m_tls_context;

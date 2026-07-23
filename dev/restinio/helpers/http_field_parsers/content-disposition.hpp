@@ -49,25 +49,7 @@ public:
 	[[nodiscard]]
 	expected_t< result_type, parse_error_t >
 	try_parse( ep_impl::source_t & from ) const
-	{
-		ep_impl::source_t::content_consumer_t consumer{ from };
-		const auto result = hfp_impl::token_producer_t::try_parse( from );
-		if( result )
-		{
-			if( '*' == *(result->rbegin()) )
-			{
-				// Regular token can't have the trailing '*'.
-				return make_unexpected( parse_error_t{
-						consumer.started_at() + result->size() - 1,
-						error_reason_t::unexpected_character
-					} );
-			}
-
-			consumer.commit();
-		}
-
-		return result;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -91,25 +73,7 @@ public:
 	[[nodiscard]]
 	expected_t< result_type, parse_error_t >
 	try_parse( ep_impl::source_t & from ) const
-	{
-		ep_impl::source_t::content_consumer_t consumer{ from };
-		const auto result = hfp_impl::token_producer_t::try_parse( from );
-		if( result )
-		{
-			if( '*' != *(result->rbegin()) )
-			{
-				// Extended token should have the trailing '*'.
-				return make_unexpected( parse_error_t{
-						consumer.started_at(),
-						error_reason_t::pattern_not_found
-					} );
-			}
-
-			consumer.commit();
-		}
-
-		return result;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -128,24 +92,7 @@ struct mime_charsetc_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return hfp_impl::is_alpha(actual)
-				|| hfp_impl::is_digit(actual)
-				|| '!' == actual
-				|| '#' == actual
-				|| '$' == actual
-				|| '%' == actual
-				|| '&' == actual
-				|| '+' == actual
-				|| '-' == actual
-				|| '^' == actual
-				|| '_' == actual
-				|| '`' == actual
-				|| '{' == actual
-				|| '}' == actual
-				|| '~' == actual
-				;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -161,9 +108,7 @@ struct mime_charsetc_predicate_t
 [[nodiscard]]
 inline auto
 mime_charsetc_symbol_p()
-{
-	return ep_impl::symbol_producer_template_t< mime_charsetc_predicate_t >{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // language_predicate_t
@@ -186,12 +131,7 @@ struct language_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return hfp_impl::is_alpha(actual)
-				|| hfp_impl::is_digit(actual)
-				|| '-' == actual
-				;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -205,9 +145,7 @@ struct language_predicate_t
 [[nodiscard]]
 inline auto
 language_symbol_p()
-{
-	return ep_impl::symbol_producer_template_t< language_predicate_t >{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // attr_char_predicate_t
@@ -225,23 +163,7 @@ struct attr_char_predicate_t
 	[[nodiscard]]
 	bool
 	operator()( const char actual ) const noexcept
-	{
-		return hfp_impl::is_alpha(actual)
-				|| hfp_impl::is_digit(actual)
-				|| '!' == actual
-				|| '#' == actual
-				|| '$' == actual
-				|| '&' == actual
-				|| '+' == actual
-				|| '-' == actual
-				|| '.' == actual
-				|| '^' == actual
-				|| '_' == actual
-				|| '`' == actual
-				|| '|' == actual
-				|| '~' == actual
-				;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -257,9 +179,7 @@ struct attr_char_predicate_t
 [[nodiscard]]
 inline auto
 attr_char_symbol_p()
-{
-	return ep_impl::symbol_producer_template_t< attr_char_predicate_t >{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //
 // ext_parameter_value_producer
@@ -297,20 +217,7 @@ attr-char     = ALPHA / DIGIT
 [[nodiscard]]
 inline auto
 ext_parameter_value_p()
-{
-	return produce< std::string >(
-			repeat( 1, N, mime_charsetc_symbol_p() >> to_container() ),
-			symbol_p( '\'' ) >> to_container(),
-			repeat( 0, N, language_symbol_p() >> to_container() ),
-			symbol_p( '\'' ) >> to_container(),
-			repeat( 0, N,
-				alternatives(
-					attr_char_symbol_p() >> to_container(),
-					hfp_details::pct_encoded_symbols_p() >>
-							hfp_details::pct_encoded_symbols_consumer_t{} )
-			)
-		);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace content_disposition_details */
 
@@ -350,40 +257,7 @@ struct content_disposition_value_t
 	[[nodiscard]]
 	static auto
 	make_parser()
-	{
-		using namespace content_disposition_details;
-
-		return produce< content_disposition_value_t >(
-			token_p() >> to_lower()
-					>> &content_disposition_value_t::value,
-			produce< parameter_container_t >(
-				repeat( 0, N,
-					produce< parameter_t >(
-						ows(),
-						symbol(';'),
-						ows(),
-						alternatives(
-							sequence(
-								regular_token_producer_t{}
-										>> to_lower() >> &parameter_t::first,
-								symbol('='),
-								alternatives(
-									token_p() >> &parameter_t::second,
-									quoted_string_p() >> &parameter_t::second
-								)
-							),
-							sequence(
-								ext_token_producer_t{}
-										>> to_lower() >> &parameter_t::first,
-								symbol('='),
-								ext_parameter_value_p() >> &parameter_t::second
-							)
-						)
-					) >> to_container()
-				)
-			) >> &content_disposition_value_t::parameters
-		);
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	/*!
 	 * @brief An attempt to parse Content-Disposition HTTP-field.
@@ -393,9 +267,7 @@ struct content_disposition_value_t
 	[[nodiscard]]
 	static expected_t< content_disposition_value_t, restinio::easy_parser::parse_error_t >
 	try_parse( string_view_t what )
-	{
-		return restinio::easy_parser::try_parse( what, make_parser() );
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace http_field_parsers */

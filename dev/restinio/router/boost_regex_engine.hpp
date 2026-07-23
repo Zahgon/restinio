@@ -29,11 +29,7 @@ struct boost_regex_engine_t
 
 	static constexpr std::size_t
 	max_capture_groups()
-	{
-		// The size of match results for standard regexes cannot be reserved
-		// and grows as needed, so no limits beforehand.
-		return std::numeric_limits< std::size_t >::max();
-	}
+	{ return {}; }
 
 	//! Create compiled regex object for a given route.
 	static auto
@@ -42,16 +38,7 @@ struct boost_regex_engine_t
 		string_view_t r,
 		//! Option for case sensativity.
 		bool is_case_sensative )
-	{
-		compiled_regex_t::flag_type regex_flags = boost::regex::ECMAScript;
-
-		if( !is_case_sensative )
-		{
-			regex_flags |= boost::regex::icase;
-		}
-
-		return compiled_regex_t{ r.data(), r.size(), regex_flags };
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Wrapper function for matching logic invokation.
 	static auto
@@ -59,43 +46,17 @@ struct boost_regex_engine_t
 		string_view_t target_path,
 		const compiled_regex_t & r,
 		match_results_t & match_results )
-	{
-		boost::cmatch matches;
-		if(
-			boost::regex_search(
-				target_path.data(),
-				target_path.data() + target_path.size(),
-				matches,
-				r ) )
-		{
-			match_results.reserve( matches.size() );
-
-			std::transform(
-				matches.begin(),
-				matches.end(),
-				std::back_inserter( match_results ),
-				[ begin = target_path.data() ]( const auto & m ){
-					return matched_item_descriptor_t{ m.first - begin, m.second - begin };
-				} );
-
-			return true;
-		}
-		return false;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the beginning of a submatch.
 	static auto
 	submatch_begin_pos( const matched_item_descriptor_t & m )
-	{
-		return m.first;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 
 	//! Get the end of a submatch.
 	static auto
 	submatch_end_pos( const matched_item_descriptor_t & m )
-	{
-		return m.second;
-	}
+	{ __builtin_trap() /* STUB: not implemented */; }
 };
 
 } /* namespace router */

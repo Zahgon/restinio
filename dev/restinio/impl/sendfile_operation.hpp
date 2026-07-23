@@ -64,9 +64,9 @@ class sendfile_operation_runner_base_t
 			,	m_executor{ std::move( executor )}
 			,	m_socket{ socket }
 			,	m_after_sendfile_cb{ std::move( after_sendfile_cb ) }
-		{}
+		{ __builtin_trap() /* STUB: not implemented */; }
 
-		auto expires_after() const noexcept { return m_expires_after; }
+		auto expires_after() const noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 	protected:
 		file_descriptor_t m_file_descriptor;
@@ -86,9 +86,7 @@ class sendfile_operation_runner_base_t
 template<typename Error_Type>
 auto
 make_error_code( const Error_Type & e ) noexcept
-{
-	return asio_ns::error_code{ static_cast<int>(e), asio_ns::error::get_system_category() };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } /* namespace impl */
 
